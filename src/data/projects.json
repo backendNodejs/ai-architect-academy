@@ -1,0 +1,155 @@
+[
+  {
+    "id": "01",
+    "title": [
+      "Бронирование переговорных",
+      "Meeting room booking"
+    ],
+    "task": [
+      "Соберите приложение FastAPI + PostgreSQL + React. Два пользователя одновременно запрашивают один слот. Проверьте, что сохраняется ровно одна бронь, второй пользователь видит конфликт, а после отмены слот снова доступен.",
+      "Build a booking API and web interface. When two users ask for the same slot, only one reservation may succeed."
+    ],
+    "refs": []
+  },
+  {
+    "id": "02",
+    "title": [
+      "Обмен с учебной базой 1С",
+      "1C sandbox integration"
+    ],
+    "task": [
+      "Согласуйте JSON-контракт каталога товаров. Реализуйте загрузку из тестового HTTP-сервиса 1С в Python. Повторный запуск обновляет изменённые позиции, не создаёт дубликатов и отдельно регистрирует ошибочные строки.",
+      "Read a synthetic product catalog via HTTP. A second import must update records without duplicates. Log invalid entries separately."
+    ],
+    "refs": []
+  },
+  {
+    "id": "03",
+    "title": [
+      "Энергопотребление дома",
+      "Home energy use"
+    ],
+    "task": [
+      "Возьмите данные UCI об электропотреблении. Обработайте их через пайплайн модуля 12. Постройте графики потребления и пропусков. Покажите, как способ обработки пропусков влияет на вывод о пиковых нагрузках. Приложите тест на 100 строк, отчёт о качестве реальных данных и команду повторного запуска.",
+      "Analyze energy data and explain how handling missing values changes estimated peaks. Reproduce the results from raw input."
+    ],
+    "refs": [
+      "https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption"
+    ]
+  },
+  {
+    "id": "04",
+    "title": [
+      "Прогноз спроса интернет-магазина",
+      "Online retail demand forecasting"
+    ],
+    "task": [
+      "Используйте UCI Online Retail и пример временной валидации. Предскажите продажи выбранных товаров на следующую неделю. Отделите отмены, учитывайте только известные на дату прогноза признаки. Сравните с продажами предыдущей недели на одинаковых будущих периодах. Покажите ошибки по товарам, даже если простое правило победило.",
+      "Forecast product demand using historical sales. Compare your forecast with a baseline on a later period."
+    ],
+    "refs": [
+      "https://archive.ics.uci.edu/dataset/352/online+retail",
+      "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html"
+    ]
+  },
+  {
+    "id": "05",
+    "title": [
+      "Аномалии в данных 1С",
+      "Anomalies in 1C data"
+    ],
+    "task": [
+      "Создайте тестовую выгрузку движения товаров с известными аномалиями. Сравните простые ограничения и Isolation Forest. Посчитайте долю найденных аномалий и число ложных тревог. Объясните, какие записи передавать на ручную проверку.",
+      "Generate sample inventory movements with known anomalies. Compare simple rules with a model and report missed cases."
+    ],
+    "refs": []
+  },
+  {
+    "id": "06",
+    "title": [
+      "Обнаружение дефектов на фото",
+      "Visual defect detection"
+    ],
+    "task": [
+      "Выберите одну категорию MVTec AD. Постройте эталон по изображениям исправных изделий, измерьте отклонение признаков новых снимков от эталона. Порог задайте на отдельной части исправных примеров до проверки на тесте. Покажите пропуски дефектов и ложные тревоги. Соблюдайте условия использования набора.",
+      "Use images of normal products to detect defects. Evaluate results with different lighting and viewpoints."
+    ],
+    "refs": [
+      "https://www.mvtec.com/company/research/datasets/mvtec-ad"
+    ]
+  },
+  {
+    "id": "07",
+    "title": [
+      "Классификация обращений",
+      "Support ticket classification"
+    ],
+    "task": [
+      "Возьмите несколько близких категорий из BANKING77. Сравните TF-IDF с логистической регрессией и признаки готового трансформера на одинаковых примерах. Представьте метрику macro-F1, пары часто путаемых классов и пример передачи неясного случая оператору.",
+      "Compare a text baseline and a transformer on similar support categories. Analyze the most frequent errors."
+    ],
+    "refs": [
+      "https://huggingface.co/datasets/PolyAI/banking77"
+    ]
+  },
+  {
+    "id": "08",
+    "title": [
+      "Поиск по технической документации",
+      "Technical documentation search"
+    ],
+    "task": [
+      "Объедините открытые инструкции и вымышленные служебные документы. Для каждого вопроса заранее укажите пользователя, допустимые источники и ожидаемый ответ или отказ. В каждом закрытом документе разместите уникальную контрольную фразу.",
+      "Build a search service for public instructions and fictional internal reports. Check two organizations, two roles and permission revocation. Verify every retrieved passage against an access list."
+    ],
+    "refs": []
+  },
+  {
+    "id": "09",
+    "title": [
+      "Извлечение данных из документов",
+      "Document data extraction"
+    ],
+    "task": [
+      "Соберите сервис разбора сканов и PDF с таблицами характеристик оборудования. Сравните извлечение текста обычным парсером и мультимодальной моделью. В результате укажите страницу, значение и единицу измерения. Измерьте ошибки по каждому полю, конфликтующие значения передавайте человеку.",
+      "Extract fields from PDF files and scans, compare the results with labels and flag uncertain fields for review."
+    ],
+    "refs": []
+  },
+  {
+    "id": "10",
+    "title": [
+      "Агент для ревью кода 1С",
+      "1C code review agent"
+    ],
+    "task": [
+      "На собственном учебном модуле агент изучает изменения в Git, читает описание метаданных через MCP и предлагает проверки. Подготовьте известные ошибки и корректные фрагменты. Посчитайте пропуски и ложные замечания. Каждое замечание должно вести к строке кода и проверяемому сценарию. Рабочую базу не подключайте.",
+      "Review changes to fictional 1C code. Every finding must cite a line of code and a test. Count false positives."
+    ],
+    "refs": []
+  },
+  {
+    "id": "11",
+    "title": [
+      "Агент исследователя",
+      "Research assistant"
+    ],
+    "task": [
+      "Соберите отчёт по открытым документам из разных источников. Агент ищет сведения и сверяет противоречия. Проверьте, что он различает версии публикаций, сохраняет ссылки и запрашивает уточнение при нехватке данных. Сравните одного агента и двух на одном наборе задач. Вернитесь к стенду оценки.",
+      "Check conflicting sources and publication versions. Compare one agent with a team using the same questions."
+    ],
+    "refs": []
+  },
+  {
+    "id": "12",
+    "title": [
+      "Выпуск и откат AI-сервиса",
+      "AI service rollout and rollback"
+    ],
+    "task": [
+      "Возьмите проект 08, 09 или 11. Добавьте автоматическую сборку, проверку из модуля 30 и журнал версий. Проверьте блокировку выпуска при нарушении прав, недоступность модели и восстановление после отката.",
+      "Automate a release for project 08, 09 or 11. Block failures, simulate downtime and verify a rollback."
+    ],
+    "refs": []
+  }
+]

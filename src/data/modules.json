@@ -1,0 +1,507 @@
+[
+  {
+    "id": "01",
+    "title": [
+      "Linux и Bash",
+      "Linux and Bash"
+    ],
+    "task": [
+      "Напишите скрипт, который находит ошибки в журнале, выводит их число и возвращает понятную ошибку при отсутствии файла.",
+      "Build a Bash script that counts errors in a log and reports a clear error if the file is missing."
+    ],
+    "refs": [
+      "https://missing.csail.mit.edu/2020/course-shell/"
+    ]
+  },
+  {
+    "id": "02",
+    "title": [
+      "Git и GitHub",
+      "Git and GitHub"
+    ],
+    "task": [
+      "Создайте ветку, внесите два изменения, разрешите конфликт, откройте запрос на слияние и отмените ошибочный коммит без потери истории.",
+      "Create a branch with two commits, resolve a conflict, open a pull request and revert a change while preserving history."
+    ],
+    "refs": [
+      "https://git-scm.com/book/ru/v2"
+    ]
+  },
+  {
+    "id": "03",
+    "title": [
+      "Python и асинхронность",
+      "Python and async programming"
+    ],
+    "task": [
+      "Создайте виртуальное окружение. Разберите функции, коллекции, классы, аннотации типов и исключения. Научитесь читать и записывать JSON. Сравните последовательное и асинхронное чтение трёх имитаторов API. Обработайте задержку одного из них.",
+      "Set up a virtual environment. Practice functions, classes, type hints, exceptions and JSON. Compare sequential and concurrent requests to three mock APIs. Handle a timeout."
+    ],
+    "refs": [
+      "https://education.yandex.ru/handbook/python",
+      "https://docs.python.org/3/library/asyncio-task.html",
+      "https://docs.python.org/3/library/venv.html"
+    ]
+  },
+  {
+    "id": "04",
+    "title": [
+      "Алгоритмы и структуры данных",
+      "Algorithms and data structures"
+    ],
+    "task": [
+      "Сравните поиск дубликатов списком и множеством на выборках разного размера. Представьте зависимости задач графом, найдите цикл и объясните сложность обхода.",
+      "Compare duplicate detection with a list and a set. Model task dependencies as a graph, detect a cycle and discuss complexity."
+    ],
+    "refs": [
+      "https://education.yandex.ru/handbook/algorithms"
+    ]
+  },
+  {
+    "id": "05",
+    "title": [
+      "SQL и PostgreSQL",
+      "SQL and PostgreSQL"
+    ],
+    "task": [
+      "Создайте схему заказов. Посчитайте выручку, сравните план запроса до и после индекса. Вызовите ошибку записи и проверьте откат транзакции.",
+      "Create an order schema. Compute revenue, compare query plans before and after indexing, then verify transaction rollback."
+    ],
+    "refs": [
+      "https://www.postgresql.org/docs/current/tutorial.html"
+    ]
+  },
+  {
+    "id": "06",
+    "title": [
+      "Backend и API",
+      "Back end and APIs"
+    ],
+    "task": [
+      "Опишите REST API с проверкой полей через Pydantic. Подключите PostgreSQL. Протестируйте неверный JSON, повтор запроса и отсутствие записи. Для обновлений в реальном времени попробуйте WebSocket.",
+      "Create a REST API with validation and PostgreSQL. Test malformed JSON, retries and missing records. Try WebSocket updates."
+    ],
+    "refs": [
+      "https://fastapi.tiangolo.com/ru/tutorial/"
+    ]
+  },
+  {
+    "id": "07",
+    "title": [
+      "TypeScript и веб-интерфейс",
+      "TypeScript and web interfaces"
+    ],
+    "task": [
+      "Покажите данные API, загрузку, пустой ответ и сбой сети. Проверьте, что компилятор выявляет несовместимые типы.",
+      "Build a typed interface with loading, empty and error states. Verify that the compiler catches incompatible types."
+    ],
+    "refs": [
+      "https://developer.mozilla.org/ru/docs/Web/JavaScript/Guide",
+      "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html",
+      "https://ru.react.dev/learn"
+    ]
+  },
+  {
+    "id": "08",
+    "title": [
+      "Тесты и разработка с ИИ",
+      "Testing and AI-assisted development"
+    ],
+    "task": [
+      "Разделите бизнес-правила и доступ к БД. Поручите Claude Code или Codex одно изменение. Проверьте разницу в Git и поймайте ошибку независимым тестом.",
+      "Separate business rules from database access. Ask an AI assistant for one change, review the diff and write an independent regression test."
+    ],
+    "refs": [
+      "https://docs.pytest.org/en/stable/getting-started.html",
+      "https://code.claude.com/docs/en/best-practices"
+    ]
+  },
+  {
+    "id": "09",
+    "title": [
+      "Линейная алгебра",
+      "Linear algebra"
+    ],
+    "task": [
+      "Вручную и в NumPy вычислите скалярное произведение и косинусную близость трёх векторов. Увеличьте длину одного ненулевого вектора вдвое. Объясните, почему скалярное произведение меняется, а косинусная близость сохраняется.",
+      "Calculate dot products and cosine similarity by hand and in NumPy. Double one non-zero vector and explain what changes."
+    ],
+    "refs": [
+      "https://d2l.ai/chapter_preliminaries/linear-algebra.html"
+    ]
+  },
+  {
+    "id": "10",
+    "title": [
+      "Производная и оптимизация",
+      "Derivatives and optimization"
+    ],
+    "task": [
+      "Напишите градиентный спуск для линейной регрессии. Постройте график ошибки для трёх шагов обучения и объясните расходимость.",
+      "Implement gradient descent for linear regression. Plot the loss at three learning rates and explain divergence."
+    ],
+    "refs": [
+      "https://d2l.ai/chapter_preliminaries/calculus.html"
+    ]
+  },
+  {
+    "id": "11",
+    "title": [
+      "Вероятность и статистика",
+      "Probability and statistics"
+    ],
+    "task": [
+      "Сравните среднее и медиану с выбросом. На повторных выборках оцените разброс доли ошибок и проверьте, убедительно ли различие двух моделей.",
+      "Compare the mean and median with an outlier. Use repeated samples to estimate uncertainty in the difference between two models."
+    ],
+    "refs": [
+      "https://d2l.ai/chapter_preliminaries/probability.html"
+    ]
+  },
+  {
+    "id": "12",
+    "title": [
+      "Пайплайны подготовки и фильтрации данных",
+      "Data pipelines"
+    ],
+    "task": [
+      "Напишите и проверьте функции загрузки, валидации, нормализации, удаления дубликатов и фильтрации данных. Соберите процесс в Prefect и сохраните версии данных в DVC.",
+      "Write and test Python functions for loading, validation, normalization, deduplication and filtering. Combine them in Prefect and track data versions using DVC."
+    ],
+    "refs": [
+      "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html",
+      "https://docs.prefect.io/v3/get-started/quickstart",
+      "https://dvc.org/doc/start/data-management/data-versioning"
+    ]
+  },
+  {
+    "id": "13",
+    "title": [
+      "Постановка задачи ML",
+      "Defining an ML problem"
+    ],
+    "task": [
+      "Выберите признаки и целевую переменную. Разделите данные до обучения преобразований. Удалите признак, который раскрывает правильный ответ.",
+      "Choose features and a target. Split the data before fitting transformations. Remove any feature that leaks the outcome."
+    ],
+    "refs": [
+      "https://education.yandex.ru/handbook/ml",
+      "https://scikit-learn.org/stable/common_pitfalls.html"
+    ]
+  },
+  {
+    "id": "14",
+    "title": [
+      "Классические алгоритмы",
+      "Classical ML algorithms"
+    ],
+    "task": [
+      "Решите задачи регрессии, классификации и кластеризации на небольших наборах. Объясните различия между линейной моделью, деревом решений и группировкой без меток.",
+      "Solve regression, classification and clustering tasks. Explain how predicting a value or class differs from grouping observations."
+    ],
+    "refs": [
+      "https://scikit-learn.org/stable/getting_started.html"
+    ]
+  },
+  {
+    "id": "15",
+    "title": [
+      "Ансамбли моделей",
+      "Ensemble methods"
+    ],
+    "task": [
+      "Сравните случайный лес и градиентный бустинг. Подберите параметры на проверочной выборке. Для дополнительного сравнения можно использовать XGBoost.",
+      "Compare a random forest and gradient boosting. Tune on a validation split and optionally benchmark XGBoost."
+    ],
+    "refs": [
+      "https://catboost.ai/docs/en/concepts/python-quickstart"
+    ]
+  },
+  {
+    "id": "16",
+    "title": [
+      "Оценка ML-моделей",
+      "Evaluating ML models"
+    ],
+    "task": [
+      "Для прогноза посчитайте среднюю абсолютную ошибку (MAE). Для классификации сравните точность и полноту при двух порогах. Примените кросс-валидацию с учётом структуры данных.",
+      "Calculate MAE for a forecast and compare precision and recall at two thresholds. Choose cross-validation appropriate for your data."
+    ],
+    "refs": [
+      "https://education.yandex.ru/handbook/ml",
+      "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=ru"
+    ]
+  },
+  {
+    "id": "17",
+    "title": [
+      "Обучение нейросети",
+      "Training a neural network"
+    ],
+    "task": [
+      "Разберите слои, функции активации, функцию потерь и обратное распространение ошибки. Рассчитайте одно обновление весов вручную и сверьте с autograd.",
+      "Perform a forward pass and update a weight by hand. Check your gradient with autograd."
+    ],
+    "refs": [
+      "https://education.yandex.ru/handbook/ml",
+      "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html"
+    ]
+  },
+  {
+    "id": "18",
+    "title": [
+      "PyTorch",
+      "PyTorch"
+    ],
+    "task": [
+      "Обучите сеть, постройте кривые ошибки, сохраните веса и повторите прогноз после перезапуска. Укажите, какие операции выполнялись на CPU или GPU.",
+      "Train a network, plot loss, save weights and reproduce predictions after reloading. Identify which operations ran on the CPU and GPU."
+    ],
+    "refs": [
+      "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+    ]
+  },
+  {
+    "id": "19",
+    "title": [
+      "Компьютерное зрение",
+      "Computer vision"
+    ],
+    "task": [
+      "Сравните признаки свёрточной сети и подход Vision Transformer. Примените одну готовую модель, проверьте влияние освещения и масштаба изображения.",
+      "Compare a convolutional network and a Vision Transformer. Test a pretrained model under different lighting and viewpoints."
+    ],
+    "refs": [
+      "https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html"
+    ]
+  },
+  {
+    "id": "20",
+    "title": [
+      "Текст и Transformer",
+      "Text and Transformers"
+    ],
+    "task": [
+      "Разберите токенизацию, эмбеддинги, механизм внимания, кодировщик и декодер. Проследите путь одного текста от токенов до результата классификации.",
+      "Trace text through tokenization, embeddings, attention and the final classification step."
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/ru/chapter1/4"
+    ]
+  },
+  {
+    "id": "21",
+    "title": [
+      "Большие языковые модели (LLM)",
+      "Large language models"
+    ],
+    "task": [
+      "Сравните две модели на одном наборе запросов. Измерьте время ответа, длину контекста и долю ошибок. Сохраните параметры генерации и версии моделей.",
+      "Compare two models on identical prompts. Measure latency, context size and errors. Record model versions and decoding parameters."
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/ru/chapter1/1",
+      "https://huggingface.co/docs/transformers/main/en/llm_tutorial"
+    ]
+  },
+  {
+    "id": "22",
+    "title": [
+      "Инструкции, контекст и API",
+      "Instructions, context and APIs"
+    ],
+    "task": [
+      "Соберите клиент с тайм-аутом, ограничением повторов и проверкой JSON по схеме. Разделите системную инструкцию, запрос пользователя и ненадёжный текст документа. Проверьте ответ с верной структурой и неверным значением.",
+      "Implement timeouts, limited retries and JSON validation. Keep instructions, queries and untrusted text separate. Test a valid structure with the wrong value."
+    ],
+    "refs": [
+      "https://docs.ollama.com/capabilities/structured-outputs"
+    ]
+  },
+  {
+    "id": "23",
+    "title": [
+      "RAG и поиск с учётом прав доступа",
+      "RAG and retrieval pipelines"
+    ],
+    "task": [
+      "Соберите RAG на Python и PostgreSQL. Сравните поиск по словам, по смыслу и их сочетание. Проверьте версии источников, права доступа, обоснованность ответа и попадание в первую тройку.",
+      "Build retrieval in Python and PostgreSQL. Compare keyword, vector and hybrid search. Track document versions, filter by permissions, verify citations and test recall at three."
+    ],
+    "refs": [
+      "https://learn.microsoft.com/ru-ru/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+      "https://github.com/pgvector/pgvector",
+      "https://learn.microsoft.com/ru-ru/azure/search/search-document-level-access-overview",
+      "https://qdrant.tech/documentation/concepts/hybrid-queries/",
+      "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+    ]
+  },
+  {
+    "id": "24",
+    "title": [
+      "Дообучение",
+      "Fine-tuning"
+    ],
+    "task": [
+      "Подготовьте примеры «запрос — эталонный ответ» для обучения с учителем (SFT). Дообучите небольшую модель через LoRA и сравните с исходной на отложенных данных. Объясните, когда полезнее изменить инструкцию или обновить индекс.",
+      "Prepare reference answers, fine-tune a small model with LoRA and evaluate on held-out data. Compare with instruction and index updates."
+    ],
+    "refs": [
+      "https://huggingface.co/learn/llm-course/ru/chapter3/1",
+      "https://huggingface.co/docs/peft/en/quicktour",
+      "https://huggingface.co/docs/peft/developer_guides/quantization"
+    ]
+  },
+  {
+    "id": "25",
+    "title": [
+      "Мультимодальные модели",
+      "Multimodal models"
+    ],
+    "task": [
+      "Извлеките поля из скана и таблицы. Сверьте результат с ручной разметкой. Для аудио или видео разберите вариант с расшифровкой и ссылкой на временную отметку.",
+      "Extract fields from a scan and a table. Compare with manual labels. For audio or video, link a transcript to timestamps."
+    ],
+    "refs": [
+      "https://huggingface.co/docs/transformers/chat_templating_multimodal"
+    ]
+  },
+  {
+    "id": "26",
+    "title": [
+      "Устройство AI-агента",
+      "AI agent internals"
+    ],
+    "task": [
+      "Реализуйте цикл вызова инструментов на Python с проверкой аргументов и лимитами шагов и затрат. Повторите с LangChain. Затем сравните поиск LlamaIndex с проектом 08.",
+      "Build a Python tool loop with argument validation and step and cost limits. Repeat with LangChain, then compare retrieval in LlamaIndex against project 08."
+    ],
+    "refs": [
+      "https://huggingface.co/learn/agents-course/en/unit1/introduction",
+      "https://docs.langchain.com/oss/python/langchain/overview",
+      "https://developers.llamaindex.ai/python/framework/understanding/rag/querying/"
+    ]
+  },
+  {
+    "id": "27",
+    "title": [
+      "Краткосрочная память, долгосрочная память и кэш",
+      "Short-term and long-term memory and caching"
+    ],
+    "task": [
+      "Разделите историю диалога, долгосрочные предпочтения пользователя и кэш. Проверьте поведение после отзыва прав в проекте 08.",
+      "Separate short-term state, persistent user preferences and cached results. Repeat access revocation tests from project 08."
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langgraph/add-memory",
+      "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
+      "https://redis.io/docs/latest/develop/use-cases/semantic-cache/"
+    ]
+  },
+  {
+    "id": "28",
+    "title": [
+      "Интеграции через MCP",
+      "MCP integrations"
+    ],
+    "task": [
+      "Опишите инструмент чтения и отдельную операцию записи на тестовом стенде. Сверьте результаты вызовов через API и MCP. Проверьте ошибочные параметры и отсутствие права записи.",
+      "Implement a read tool and a write operation in a sandbox. Compare API and MCP outputs and test bad inputs and missing permissions."
+    ],
+    "refs": [
+      "https://modelcontextprotocol.io/docs/learn/architecture",
+      "https://modelcontextprotocol.io/docs/develop/build-server"
+    ]
+  },
+  {
+    "id": "29",
+    "title": [
+      "Оркестрация агентов",
+      "Agent orchestration"
+    ],
+    "task": [
+      "Сравните фиксированный процесс, одного агента и связку «исполнитель + проверяющий». В LangGraph сохраните состояние до подтверждения и возобновите процесс без повторной записи.",
+      "Compare a fixed workflow, a single agent and two agents. In LangGraph checkpoint before approval and resume without duplicate writes."
+    ],
+    "refs": [
+      "https://docs.langchain.com/oss/python/langgraph/workflows-agents"
+    ]
+  },
+  {
+    "id": "30",
+    "title": [
+      "AI Evaluation",
+      "AI evaluation"
+    ],
+    "task": [
+      "Создайте общую команду проверки поиска, генерации и действий агента. Нарушение прав должно останавливать выпуск. Сравните качество, время и стоимость для двух версий.",
+      "Create one evaluation command for retrieval, generation and agents. Fail on access violations. Report quality, latency and cost for two versions."
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/genai/eval-monitor/",
+      "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"
+    ]
+  },
+  {
+    "id": "31",
+    "title": [
+      "Безопасность и контроль действий",
+      "Security and action controls"
+    ],
+    "task": [
+      "Ограничьте инструменты, проверяйте права вне модели и запрашивайте подтверждение для значимых действий. На учебных примерах проверьте утечку между пользователями, недоверенный текст и отмену операции.",
+      "Check permissions outside the model. Test cross-user isolation, untrusted input and cancellation before a consequential action."
+    ],
+    "refs": [
+      "https://genai.owasp.org/llm-top-10/",
+      "https://genai.owasp.org/llm2026/llm032026-excessive-agency/"
+    ]
+  },
+  {
+    "id": "32",
+    "title": [
+      "Контейнеры, облака и CI/CD",
+      "Containers, cloud and CI/CD"
+    ],
+    "task": [
+      "Соберите образ, запустите приложение с БД через Compose, затем выполните пробное развёртывание в локальном кластере. Добавьте тесты при изменении кода.",
+      "Build a container image, start the app and its database with Compose, and try a local cluster. Run checks on code changes."
+    ],
+    "refs": [
+      "https://docs.docker.com/get-started/",
+      "https://docs.github.com/en/actions/tutorials/build-and-test-code/python",
+      "https://kubernetes.io/ru/docs/tutorials/kubernetes-basics/"
+    ]
+  },
+  {
+    "id": "33",
+    "title": [
+      "MLOps, LLMOps и наблюдаемость",
+      "MLOps, LLMOps and observability"
+    ],
+    "task": [
+      "Свяжите версии данных, модели, индекса, кода и инструкций. Отслеживайте задержки, ошибки и сдвиг данных. Проверьте качество свежей выборки после изменения входного потока.",
+      "Connect model, prompt, code, index and data versions in traces. Monitor latency, errors and input drift. Test fresh samples."
+    ],
+    "refs": [
+      "https://mlflow.org/docs/latest/ml/tracking/",
+      "https://opentelemetry.io/docs/languages/python/getting-started/"
+    ]
+  },
+  {
+    "id": "34",
+    "title": [
+      "Инфраструктура и запуск моделей",
+      "Model infrastructure and serving"
+    ],
+    "task": [
+      "Сравните две конфигурации одной модели по памяти, пропускной способности, качеству и времени до первого токена. Изучите пакетную обработку и квантизацию. При отсутствии подходящей GPU выполните замеры на CPU с небольшой моделью, возможности GPU опишите отдельно.",
+      "Compare memory, throughput, latency and time to first token for two configurations. Try batching and quantization. Use a small CPU model if necessary."
+    ],
+    "refs": [
+      "https://docs.vllm.ai/en/stable/getting_started/quickstart/",
+      "https://docs.vllm.ai/en/stable/cli/bench/serve/",
+      "https://onnxruntime.ai/docs/get-started/with-python.html"
+    ]
+  }
+]

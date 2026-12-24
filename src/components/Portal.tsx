@@ -1,0 +1,645 @@
+import React, { useEffect, useState } from 'react';
+import {
+  LayoutGrid,
+  BookOpen,
+  FolderClosed,
+  FlaskConical,
+  Lightbulb,
+  Globe,
+  Moon,
+  Sun,
+  ArrowRight,
+  ArrowLeft,
+  ChevronRight,
+  ClipboardCheck,
+  Download,
+  Check,
+  LockKeyhole,
+  SlidersHorizontal,
+  Layers3,
+  Search,
+  GraduationCap,
+} from 'lucide-react';
+import Visibility from './Visibility';
+import Author from './Author';
+import Calendar from './Calendar';
+import Study, { External } from './Study';
+import {
+  capstone,
+  environments,
+  limits,
+  modules,
+  projects,
+  projectStages,
+  stages,
+  stageFor,
+  type Mode,
+  type Translate,
+  type Item,
+} from '../lib/course';
+import { lessons } from '../data/lessons';
+import { completed, download, here, initial, record, type Action, type Journal } from '../lib/progress';
+
+const prefix = 'academy.v2.';
+function read(key: string) {
+  try {
+    return localStorage.getItem(prefix + key);
+  } catch {
+    return null;
+  }
+}
+function write(key: string, value: string) {
+  try {
+    localStorage.setItem(prefix + key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+const routes = ['home', 'course', 'projects', 'labs', 'guide'];
+const glyphs = [LayoutGrid, BookOpen, FolderClosed, FlaskConical, Lightbulb];
+function Header({
+  view,
+  english,
+  flip,
+  dark,
+  toggle,
+  t,
+}: {
+  view: string;
+  english: boolean;
+  flip: () => void;
+  dark: boolean;
+  toggle: () => void;
+  t: Translate;
+}) {
+  const labels = [
+    t('Обзор', 'Overview'),
+    t('Программа', 'Curriculum'),
+    t('Проекты', 'Projects'),
+    t('Лаборатории', 'Labs'),
+    t('Памятка', 'Guide'),
+  ];
+  const tab = view === 'module' ? 'course' : view === 'project' ? 'projects' : view;
+  return (
+    <header className="top">
+      <div className="bar flex split">
+        <a className="brand flex" href="#home">
+          <svg aria-hidden="true" viewBox="0 0 42 46">
+            <path fill="#6554ed" d="M21 1 41 12 21 23 1 12Z" />
+            <path fill="#9184ff" d="M1 17 21 28 41 17V24L21 35 1 24Z" />
+            <path fill="#5847d9" d="M1 29 21 40 41 29V36L21 46 1 36Z" />
+          </svg>
+          <span>
+            AI Solutions Architect<em>Academy</em>
+          </span>
+        </a>
+        <nav className="flex">
+          {routes.map((r, i) => {
+            const Icon = glyphs[i];
+            return (
+              <a key={r} className="navlink" aria-current={tab === r ? 'page' : undefined} href={'#' + r}>
+                <Icon />
+                {labels[i]}
+              </a>
+            );
+          })}
+        </nav>
+        <div className="flex tools">
+          <button
+            className="lang"
+            onClick={flip}
+            aria-label={t('Switch to English', 'Переключить на русский')}
+          >
+            <Globe />
+            {english ? 'EN' : 'RU'}
+          </button>
+          <button
+            className="icon"
+            aria-label={dark ? t('Светлая тема', 'Light mode') : t('Тёмная тема', 'Dark mode')}
+            onClick={toggle}
+          >
+            {dark ? <Sun /> : <Moon />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+function Row({
+  item,
+  t,
+  project = false,
+  journal,
+}: {
+  item: Item;
+  t: Translate;
+  project?: boolean;
+  journal: Journal;
+}) {
+  const cap = item.id === 'capstone',
+    state = cap ? journal.capstone : (project ? journal.projects : journal.modules)[item.id];
+  const i = project ? FolderClosed : BookOpen,
+    Icon = cap ? GraduationCap : i;
+  return (
+    <a className="item" href={'#' + (project ? 'project' : 'module') + '/' + item.id}>
+      <span className="tile">
+        <Icon />
+      </span>
+      <span className="fill">
+        <b>{t(item.title[0], item.title[1])}</b>
+        <small>
+          {cap
+            ? t('Итоговая работа', 'Final project')
+            : (project ? t('Проект ', 'Project ') : t('Модуль ', 'Module ')) + item.id}
+          {!project && lessons[item.id] ? ' · ' + t('Урок и тест', 'Lesson and quiz') : ''}
+        </small>
+      </span>
+      {state === 'completed' ? (
+        <span className="tag good">
+          <Check />
+          {t('Готово', 'Done')}
+        </span>
+      ) : state === 'in_progress' ? (
+        <span className="tag">{t('В работе', 'In progress')}</span>
+      ) : (
+        <ChevronRight />
+      )}
+    </a>
+  );
+}
+function Curriculum({ t, journal }: { t: Translate; journal: Journal }) {
+  const [query, search] = useState('');
+  const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
+  const q = norm(query.trim()),
+    match = (m: Item) =>
+      norm(
+        [...m.title, m.id, ...m.task, m.id === '23' ? 'policy-aware retrieval права доступа' : ''].join(' '),
+      ).includes(q);
+  const next = modules.find((m) => journal.modules[m.id] !== 'completed');
+  let found = false;
+  const sections = stages.map((s, i) => {
+    const all = norm(s.join(' ')).includes(q);
+    const list = modules.slice(limits[i], limits[i + 1]).filter((x) => all || match(x));
+    const work = (i === 7 ? [capstone] : projects.filter((_, k) => projectStages[k] === i)).filter(
+      (x) => all || match(x),
+    );
+    if (!list.length && !work.length) return null;
+    found = true;
+    return (
+      <details key={i + q} className="card" open={!!q || i === (next ? stageFor(next.id) : 7)}>
+        <summary>
+          <span className="index">{String(i + 1).padStart(2, '0')}</span> {t(...s)}
+        </summary>
+        {list.map((m) => (
+          <Row key={m.id} item={m} t={t} journal={journal} />
+        ))}
+        {work.map((m) => (
+          <Row key={'p' + m.id} item={m} t={t} journal={journal} project />
+        ))}
+      </details>
+    );
+  });
+  return (
+    <>
+      <div className="heading flex split wrap">
+        <h1>{t('Программа', 'Curriculum')}</h1>
+        <label className="search">
+          <Search />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => search(e.target.value)}
+            placeholder={t('Найти модуль или проект', 'Search modules and projects')}
+            aria-label={t('Поиск', 'Search')}
+          />
+        </label>
+      </div>
+      <div className="stack">
+        {found ? sections : <p>{t('Совпадений нет. Попробуйте «RAG».', 'No matches. Try “RAG”.')}</p>}
+      </div>
+    </>
+  );
+}
+function Guide({ t, personal }: { t: Translate; personal: boolean }) {
+  return (
+    <>
+      <h1 className="heading">{t('Памятка', 'Guide')}</h1>
+      <div className="stack">
+        <section className="card stack">
+          <h2>{t('Как заниматься', 'How to study')}</h2>
+          <p>
+            {t(
+              'Откройте модуль и прочитайте указанные разделы первоисточников. Воспроизведите пример, закройте подсказку и измените одно условие. Проверьте обычный случай и ошибку. В конце этапа выполните мини-проект.',
+              'Read the linked sections, run an example, then hide the solution and change one condition. Check both success and failure. Complete a mini project at the end of each stage.',
+            )}
+          </p>
+          <a className="link" href="#module/01">
+            {t('К первому модулю', 'First module')}
+            <ArrowRight />
+          </a>
+        </section>
+        <section className="card stack">
+          <h2>{t('Перевод и оригинал', 'Translation and original')}</h2>
+          <p>
+            {t(
+              'Язык меню переключается вверху страницы. Для сравнения абзацев выберите RU + EN внутри урока. Код и команды остаются в оригинале. Для открытой документации можно установить Immersive Translate, указать русский как язык перевода и нажать «Перевести» в меню расширения.',
+              'Use the top bar to switch the interface language. Select RU + EN in a lesson to compare paragraphs. Code and commands stay unchanged. For public documentation, install Immersive Translate, select Russian as the target language and click Translate in the extension menu.',
+            )}
+          </p>
+          <External
+            label="Immersive Translate"
+            url={'https://immersivetranslate.com/' + t('ru/', '') + 'docs/features/webpage/'}
+          />
+        </section>
+        <section className="card stack">
+          <h2>{t('Перед запуском практики', 'Before starting a lab')}</h2>
+          <p>
+            {t(
+              'Проверьте доступную квоту. Используйте открытые или вымышленные данные. Для задач с 1С используйте учебную базу либо имитатор. Не включайте рабочие данные и ключи в репозиторий.',
+              'Check your quota. Use public or fictional data. For 1C tasks use a training database or mock service. Keep workplace data and credentials out of the repository.',
+            )}
+          </p>
+          <a className="link" href="#labs">
+            {t('К лабораториям', 'Open labs')}
+            <ArrowRight />
+          </a>
+        </section>
+        {personal && (
+          <section className="card stack">
+            <h2>{t('Ваш журнал', 'Your journal')}</h2>
+            <p>
+              {t(
+                'Занятия хранятся в этом браузере. Время вносится вручную по волгоградскому времени после занятия, включая работу вне сайта. Не учитывайте перерывы. Цвет дня меняется на 1, 30, 60 и 120 минутах. Контур обозначает будущие даты, точка — событие без записанного времени. Серия учитывает дни подряд с ненулевым временем. Сохраните копию журнала перед очисткой браузера.',
+                'Study records stay in this browser. Log time manually in the Volgograd time zone, including off-site work and excluding breaks. Color levels begin at 1, 30, 60 and 120 minutes. Outlines mark future dates and dots mark events without logged time. Your streak counts consecutive days with recorded time. Export before clearing browser data.',
+              )}
+            </p>
+          </section>
+        )}
+      </div>
+    </>
+  );
+}
+function Labs({ t, index }: { t: Translate; index: string }) {
+  const entries = environments.map((lab, i) => ({ lab, i }));
+  if (index) entries.sort((a, b) => Number(b.i === +index) - Number(a.i === +index));
+  return (
+    <>
+      <h1 className="heading">{t('Лаборатории', 'Labs')}</h1>
+      <div className="stack">
+        {entries.map(({ lab, i }) => (
+          <section className="card stack" key={lab.name}>
+            <h2>{lab.name}</h2>
+            <p>{t(lab.description[0], lab.description[1])}</p>
+            <div className="flex wrap">
+              <External label={t('Открыть сервис', 'Open service')} url={lab.url} />
+              <a className="secondary" href={['#module/01', '#module/12', '#project/11'][i]}>
+                {t('К заданию', 'View assignment')}
+                <ArrowRight />
+              </a>
+            </div>
+            <small>{t(lab.fallback[0], lab.fallback[1])}</small>
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}
+type Personal = {
+  t: Translate;
+  journal: Journal;
+  save?: (act: Action) => void;
+  today: string;
+  art: string;
+  authorHref: string;
+};
+function Dashboard({ t, journal, save, today, art, authorHref }: Personal) {
+  const n = completed(journal.modules),
+    p = completed(journal.projects);
+  const upcoming =
+    modules.find((m) => journal.modules[m.id] === 'in_progress') ??
+    modules.find((m) => journal.modules[m.id] !== 'completed');
+  const proj = projects.find((m) => journal.projects[m.id] !== 'completed') ?? capstone;
+  const next = upcoming ?? proj;
+  const current = upcoming
+    ? stageFor(upcoming.id)
+    : proj === capstone
+      ? 7
+      : projectStages[Number(proj.id) - 1];
+  const quizzes = Object.entries(journal.days)
+    .sort(([a], [b]) => b.localeCompare(a))
+    .flatMap(([date, d]) =>
+      d.quizAttempts
+        .slice()
+        .reverse()
+        .map((v) => ({ ...v, date })),
+    );
+  const pct = Math.round((n * 100) / modules.length);
+  const target = upcoming ? '#module/' + next.id : '#project/' + next.id;
+  const recent = save ? quizzes.slice(0, 3) : [];
+  return (
+    <>
+      <div className="heading flex split wrap">
+        <h1>
+          {save ? t('Моё обучение', 'My learning') : t('Программа AI Engineer', 'AI Engineer curriculum')}
+        </h1>
+        {save ? (
+          <div className="flex wrap">
+            <a
+              className="icon"
+              aria-label={t('Видимость результатов', 'Result visibility')}
+              title={t('Видимость результатов', 'Result visibility')}
+              href="#settings"
+            >
+              <SlidersHorizontal />
+            </a>
+            <button
+              className="link"
+              onClick={() => download('progress.json', JSON.stringify(journal, null, 2) + '\n')}
+            >
+              <Download />
+              {t('Скачать прогресс', 'Export progress')}
+            </button>
+          </div>
+        ) : (
+          <span className="tag">2027</span>
+        )}
+      </div>
+      <div className="grid">
+        <section className="card hero">
+          <img src={art} alt="" className="art" />
+          <div className="over flex wrap">
+            <span className="tag">AI Engineer</span>
+            <span>
+              {t('Этап ', 'Stage ')}
+              {current + 1}　/　
+              {next === capstone
+                ? t('Диплом', 'Capstone')
+                : (upcoming ? t('Модуль ', 'Module ') : t('Проект ', 'Project ')) + next.id}
+            </span>
+          </div>
+          <h2>{t(next.title[0], next.title[1])}</h2>
+          <a className="primary white" href={target}>
+            {n === 0 && journal.modules[next.id] !== 'in_progress'
+              ? t('Начать обучение', 'Start learning')
+              : t('Продолжить', 'Continue')}{' '}
+            <ArrowRight />
+          </a>
+        </section>
+        <section className="card progressBox stack">
+          <h2>{save ? t('Прогресс курса', 'Course progress') : t('Структура курса', 'Course structure')}</h2>
+          <div className="flex split prog">
+            {save ? (
+              <div
+                className="ring"
+                style={{ background: 'conic-gradient(var(--a) ' + pct + '%,var(--square) 0)' }}
+              >
+                <b>{pct}%</b>
+              </div>
+            ) : (
+              <div className="tile big">
+                <Layers3 />
+              </div>
+            )}
+            <div className="fill stack stats">
+              {[t('Модули', 'Modules'), t('Проекты', 'Projects'), t('Диплом', 'Capstone')].map((k, i) => (
+                <div className="flex split" key={i}>
+                  <span>{k}</span>
+                  <b>
+                    {save ? [n, p, Number(journal.capstone === 'completed')][i] + ' / ' : ''}
+                    {[modules.length, projects.length, 1][i]}
+                  </b>
+                </div>
+              ))}
+            </div>
+          </div>
+          <a className="link borderTop" href="#course">
+            {t('Перейти к программе', 'View curriculum')}
+            <ArrowRight />
+          </a>
+        </section>
+      </div>
+      {save && <Calendar journal={journal} today={today} t={t} save={save} />}
+      <div className="lower">
+        <section className="card">
+          <div className="flex split">
+            <h2>
+              {save ? t('Последние тесты', 'Recent quizzes') : t('Уроки с практикой', 'Hands-on lessons')}
+            </h2>
+            <a className="link" href={save ? '#tests' : '#course'}>
+              {t('Все', 'All')}
+              <ArrowRight />
+            </a>
+          </div>
+          {save && recent.length === 0 && (
+            <p className="hint">
+              {t(
+                'Здесь появятся результаты после первого теста.',
+                'Your first quiz result will appear here.',
+              )}
+            </p>
+          )}
+          {recent.length
+            ? recent.map((q, i) => (
+                <a key={i} href={'#module/' + q.id} className="item">
+                  <span className="tile">
+                    <ClipboardCheck />
+                  </span>
+                  <span className="fill">
+                    {t(modules[+q.id - 1].title[0], modules[+q.id - 1].title[1])}
+                    <small>{q.date}</small>
+                  </span>
+                  <b>{q.scorePercent}%</b>
+                </a>
+              ))
+            : modules
+                .filter((m) => lessons[m.id])
+                .slice(0, 3)
+                .map((m) => <Row key={m.id} item={m} t={t} journal={journal} />)}
+        </section>
+        <section className="card">
+          <div className="flex split">
+            <h2>{t('Мини-проекты', 'Mini projects')}</h2>
+            <a className="link" href="#projects">
+              {t('Все', 'All')}
+              <ArrowRight />
+            </a>
+          </div>
+          {projects.slice(0, 3).map((x) => (
+            <Row key={x.id} item={x} t={t} journal={journal} project />
+          ))}
+        </section>
+      </div>
+      <footer className="flex split wrap">
+        <span>
+          {save ? (
+            <>
+              <LockKeyhole />
+              {t('Локальный журнал · без синхронизации', 'Local journal · no sync')}
+            </>
+          ) : (
+            'AI Solutions Architect Academy'
+          )}
+        </span>
+        <a href={authorHref}>{t('Об авторе', 'About the author')}</a>
+      </footer>
+    </>
+  );
+}
+
+type Props = { personal?: boolean; art?: string };
+export default function Portal({ personal = false, art = './terminal.svg' }: Props) {
+  const [route, navigate] = useState('home'),
+    [english, setEnglish] = useState(false),
+    [dark, setDark] = useState(false),
+    [mode, setMode] = useState<Mode>('ru');
+  const [journal, setJournal] = useState<Journal>(initial),
+    [error, fail] = useState(false),
+    [ready, markReady] = useState(false);
+  const t: Translate = (ru, en) => (english ? en : ru);
+  useEffect(() => {
+    const handle = () => {
+      navigate(location.hash.slice(1) || 'home');
+      window.scrollTo(0, 0);
+    };
+    setEnglish(read('ui') === 'en');
+    setDark(read('theme') === 'dark');
+    const chosen = read('mode');
+    if (chosen === 'both' || chosen === 'en') setMode(chosen);
+    if (personal) {
+      try {
+        const raw = read('progress');
+        if (raw) {
+          const data = JSON.parse(raw);
+          if (data.version !== 1 || !data.modules || !data.days || !data.projects) throw Error();
+          setJournal(data);
+        }
+      } catch {
+        fail(true);
+      }
+    }
+    handle();
+    markReady(true);
+    window.addEventListener('hashchange', handle);
+    return () => window.removeEventListener('hashchange', handle);
+  }, [personal]);
+  useEffect(() => {
+    if (ready) document.documentElement.lang = english ? 'en' : 'ru';
+  }, [ready, english]);
+  const [view, id = ''] = route.split('/');
+  if (personal && view === 'author') return <Author />;
+  const today = here(journal.timeZone);
+  const persist = (next: Journal) => {
+    setJournal(next);
+    if (!error && !write('progress', JSON.stringify(next))) fail(true);
+  };
+  const save = personal ? (act: Action) => persist(record(journal, act, here(journal.timeZone))) : undefined;
+  const module = modules.find((m) => m.id === id),
+    project = [...projects, capstone].find((p) => p.id === id);
+  const item = view === 'module' ? module : view === 'project' ? project : null;
+  const heading = t('Вернуться на главную', 'Back to overview');
+  return (
+    <div className={'aca' + (dark ? ' dark' : '')} lang={english ? 'en' : 'ru'}>
+      <Header
+        view={view}
+        t={t}
+        dark={dark}
+        english={english}
+        flip={() => {
+          write('ui', english ? 'ru' : 'en');
+          setEnglish(!english);
+        }}
+        toggle={() => {
+          write('theme', dark ? 'light' : 'dark');
+          setDark(!dark);
+        }}
+      />
+      <main className="shell">
+        {error && (
+          <p role="alert">
+            {t(
+              'Хранилище недоступно. Скачайте прогресс перед закрытием.',
+              'Storage is unavailable. Export progress before closing.',
+            )}
+          </p>
+        )}
+        {route === 'home' ? (
+          <Dashboard
+            t={t}
+            journal={journal}
+            today={today}
+            save={save}
+            art={art}
+            authorHref={personal ? '#author' : './author/'}
+          />
+        ) : personal && (view === 'guest' || view === 'settings') ? (
+          <Visibility
+            journal={journal}
+            today={today}
+            t={t}
+            preview={view === 'guest'}
+            onChange={(sharing) => persist({ ...journal, sharing })}
+          />
+        ) : view === 'course' ? (
+          <Curriculum t={t} journal={journal} />
+        ) : view === 'projects' ? (
+          <>
+            <h1 className="heading">{t('Проекты', 'Projects')}</h1>
+            <div className="card">
+              {[...projects, capstone].map((x) => (
+                <Row key={x.id} item={x} t={t} journal={journal} project />
+              ))}
+            </div>
+          </>
+        ) : view === 'labs' ? (
+          <Labs t={t} index={id} />
+        ) : view === 'guide' ? (
+          <Guide t={t} personal={personal} />
+        ) : item ? (
+          <Study
+            key={route}
+            t={t}
+            item={item}
+            isProject={view === 'project'}
+            mode={mode}
+            changeMode={(m) => {
+              write('mode', m);
+              setMode(m);
+            }}
+            journal={journal}
+            save={save}
+          />
+        ) : view === 'tests' && personal ? (
+          <>
+            <h1 className="heading">{t('Результаты тестов', 'Quiz scores')}</h1>
+            <div className="card">
+              {modules
+                .filter((m) => lessons[m.id])
+                .map((m) => (
+                  <section key={m.id}>
+                    <Row item={m} journal={journal} t={t} />
+                    {Object.entries(journal.days)
+                      .sort(([a], [b]) => b.localeCompare(a))
+                      .map(([d, v]) =>
+                        v.quizAttempts
+                          .filter((q) => q.id === m.id)
+                          .map((q, i) => (
+                            <p key={d + i}>
+                              {d} · {q.scorePercent}%
+                            </p>
+                          )),
+                      )}
+                  </section>
+                ))}
+            </div>
+          </>
+        ) : (
+          <a className="link heading" href="#home">
+            <ArrowLeft />
+            {heading}
+          </a>
+        )}
+      </main>
+    </div>
+  );
+}

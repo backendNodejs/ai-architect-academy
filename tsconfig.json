@@ -1,0 +1,10 @@
+{
+  "extends": "@docusaurus/tsconfig",
+  "compilerOptions": {
+    "strict": true,
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "types": ["node", "@docusaurus/module-type-aliases"]
+  },
+  "include": ["src", "tests", "docusaurus.config.ts"]
+}
