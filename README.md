@@ -1,4 +1,8 @@
 # ai-architect-academy
+
+[![Code License: Proprietary](https://img.shields.io/badge/Code_License-Proprietary-red)](LICENSE.md)
+[![Content License: CC BY-NC-ND 4.0](https://img.shields.io/badge/Content_License-CC_BY--NC--ND_4.0-blue)](LICENSE-CONTENT.md)
+
 AI Solutions Architect Academy — from fundamentals to Enterprise AI Architecture
 
 ## Автор и основатель
