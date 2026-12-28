@@ -1,11 +1,12 @@
 import { build } from 'esbuild';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const art = 'data:image/svg+xml;base64,' + readFileSync('static/terminal.svg').toString('base64');
+const orion = 'data:image/jpeg;base64,' + readFileSync('static/orion.jpg').toString('base64');
 const { outputFiles } = await build({
   stdin: {
     contents: `import {createRoot} from 'react-dom/client';
     import Portal from './src/components/Portal';
-    createRoot(document.getElementById('portal')).render(<Portal personal art="${art}"/>);`,
+    createRoot(document.getElementById('portal')).render(<Portal personal art="${art}" orion="${orion}"/>);`,
     resolveDir: process.cwd(),
     loader: 'tsx',
   },
