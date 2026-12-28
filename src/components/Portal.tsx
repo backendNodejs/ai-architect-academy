@@ -487,8 +487,8 @@ function Dashboard({ t, journal, save, today, art, authorHref }: Personal) {
   );
 }
 
-type Props = { personal?: boolean; art?: string };
-export default function Portal({ personal = false, art = './terminal.svg' }: Props) {
+type Props = { personal?: boolean; art?: string; orion?: string };
+export default function Portal({ personal = false, art = './terminal.svg', orion }: Props) {
   const [route, navigate] = useState('home'),
     [english, setEnglish] = useState(false),
     [dark, setDark] = useState(false),
@@ -527,7 +527,7 @@ export default function Portal({ personal = false, art = './terminal.svg' }: Pro
     if (ready) document.documentElement.lang = english ? 'en' : 'ru';
   }, [ready, english]);
   const [view, id = ''] = route.split('/');
-  if (personal && view === 'author') return <Author />;
+  if (personal && view === 'author') return <Author english={english} background={orion} />;
   const today = here(journal.timeZone);
   const persist = (next: Journal) => {
     setJournal(next);
@@ -570,7 +570,7 @@ export default function Portal({ personal = false, art = './terminal.svg' }: Pro
             today={today}
             save={save}
             art={art}
-            authorHref={personal ? '#author' : './author/'}
+            authorHref={personal ? '#author' : t('./author/', './author/?lang=en')}
           />
         ) : personal && (view === 'guest' || view === 'settings') ? (
           <Visibility

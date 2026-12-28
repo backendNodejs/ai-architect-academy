@@ -20,4 +20,8 @@
 - `src/data/modules.json` и `src/data/projects.json` содержат задания на двух языках.
 - `src/data/lessons.ts` содержит развёрнутые уроки с тестами. Код примера общий для обеих языковых версий.
 - `src/lib/course.ts` задаёт этапы программы, связь проектов с этапами и варианты диплома.
-- Компонент `Author` содержит только ссылки на два профиля. Переход на страницу доступен внизу главной.
+- Компонент `Author` содержит ссылки на GitHub, LinkedIn и репозиторий проекта. Чтобы поблагодарить автора, посетитель сам нажимает Star на GitHub. Переход на страницу доступен внизу главной.
+
+## Фотография
+
+Фон страницы «Об авторе» — [туманность Ориона](https://www.nasa.gov/wp-content/uploads/2026/12/orion-crop.jpg?w=1024), космический телескоп Nancy Grace Roman, [публикация NASA от 7 декабря 2026 года](https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/). Файл `static/orion.jpg` предоставлен NASA, STScI, Caltech/IPAC. Обработка — Joseph DePasquale, Robert Hurt, Alyssa Pagan, Dario Fadda, Maxime Rizzo. Лицензии проекта на этот снимок не распространяются.

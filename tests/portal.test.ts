@@ -33,13 +33,18 @@ const click = async (css: string) => {
     el.click();
   });
 };
-test('Exactly two links on author page', async () => {
+test('Two profiles and a GitHub Star link on the author page', async () => {
   await act(async () => root.render(createElement(Author)));
   assert.deepEqual(
     [...doc.links].map((el) => el.href),
-    ['https://github.com/backendNodejs', 'https://www.linkedin.com/in/yuriy-kim-6b732916b'],
+    [
+      'https://github.com/backendNodejs',
+      'https://www.linkedin.com/in/yuriy-kim-6b732916b',
+      'https://github.com/backendNodejs/ai-architect-academy',
+    ],
   );
-  assert.equal(doc.body.textContent?.trim(), 'GitHubLinkedIn');
+  assert.equal(doc.querySelector('.authorStar')?.textContent, 'Поблагодарить автора');
+  assert.equal(doc.querySelector('.authorSky')?.getAttribute('alt'), '');
 });
 test('Public portal only links to the author from home. No personal data.', async () => {
   await act(async () => root.render(createElement(Portal, { key: 'public' })));
@@ -88,6 +93,7 @@ test('Local preview can read bilingually, answer, record progress and navigate b
   assert.equal(doc.querySelector('.ring')?.textContent, '3%');
   assert.equal(doc.querySelector('footer a')?.textContent, 'About the author');
   await go('author');
-  assert.equal(doc.body.textContent?.trim(), 'GitHubLinkedIn');
+  assert.equal(doc.querySelector('.authorStar')?.textContent, 'Thank the author');
+  assert.equal(doc.querySelector('main')?.lang, 'en');
   await act(async () => root.unmount());
 });
