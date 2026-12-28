@@ -1,3 +1,5 @@
+import FirstLaunch, { finished } from './FirstLaunch';
+import { ids, route as lessonRoute, title as lessonTitle } from '../data/firstLaunch';
 import { Planner, PaceCard } from './Workload';
 import { Catalog, Outline } from './Catalog';
 import { base, parseWorkload, core, type Workload } from '../lib/workload';
@@ -85,7 +87,7 @@ function Header({
     t('Лаборатории', 'Labs'),
     t('Памятка', 'Guide'),
   ];
-  const tab = ['module', 'outline', 'examples'].includes(view)
+  const tab = ['module', 'outline', 'examples', 'lesson'].includes(view)
     ? 'course'
     : view === 'project'
       ? 'projects'
@@ -248,12 +250,12 @@ function Guide({ t, personal }: { t: Translate; personal: boolean }) {
           <h2>{t('Как заниматься', 'How to study')}</h2>
           <p>
             {t(
-              'Выберите нагрузку и откройте курс. Сейчас доступны план, темы, практика и критерии проверки. Полные уроки будут добавляться с основ Linux и Bash. Четыре демонстрационных примера с тестами доступны отдельно.',
-              'Choose your schedule, then open a course. Topics, practice briefs and assessment criteria are available in Russian. Full lessons will start with Linux and Bash. Four sample exercises with quizzes are separate.',
+              'Выберите нагрузку и откройте курс. Сейчас доступны план, темы, практика и критерии проверки. Начните с «Первого запуска» на главной. Прочитайте объяснение, наберите команду в тренажёре и ответьте на вопрос. После седьмого урока выполните практику в Linux. Четыре демонстрационных примера с тестами доступны отдельно.',
+              'Choose your schedule, then open a course. Topics, practice briefs and assessment criteria are available in Russian. Start with First launch on the dashboard. Read, type a command, answer the question and finish with real Linux practice. Four sample exercises with quizzes are separate.',
             )}
           </p>
-          <a className="link" href="#outline/01.01">
-            {t('К первому курсу', 'First course')}
+          <a className="link" href={lessonRoute(0)}>
+            {t('К первому уроку', 'First lesson')}
             <ArrowRight />
           </a>
         </section>
@@ -311,7 +313,7 @@ function Labs({ t, index }: { t: Translate; index: string }) {
             <p>{t(lab.description[0], lab.description[1])}</p>
             <div className="flex wrap">
               <External label={t('Открыть сервис', 'Open service')} url={lab.url} />
-              <a className="secondary" href={['#module/01', '#module/12', '#project/11'][i]}>
+              <a className="secondary" href={[lessonRoute(3), '#module/12', '#project/11'][i]}>
                 {t('К заданию', 'View assignment')}
                 <ArrowRight />
               </a>
@@ -341,7 +343,15 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
         .reverse()
         .map((v) => ({ ...v, date })),
     );
+  const complete = finished(journal);
+  const resume = ids.findIndex((id) => !complete.has(id));
   const demos = completed(journal.modules);
+  const scoreTitle = (id: string) => {
+    const n = ids.indexOf(id);
+    if (n >= 0) return t(...lessonTitle(n));
+    const m = modules.find((m) => m.id === id);
+    return m ? t(m.title[0], m.title[1]) : id;
+  };
   const recent = save ? quizzes.slice(0, 3) : [];
   return (
     <>
@@ -376,11 +386,20 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
           <img src={art} alt="" className="art" />
           <div className="over flex wrap">
             <span className="tag">AI Engineer</span>
-            <span>{t('Курс 01.01 · План', 'Course 01.01 · Outline')}</span>
+            <span>
+              {t('Первый запуск', 'First launch') +
+                ' · ' +
+                (save ? complete.size + '/' + ids.length : ids.length + t(' уроков', ' lessons'))}
+            </span>
           </div>
           <h2>{t(core[0].title, 'Linux and command line basics')}</h2>
-          <a className="primary white" href="#outline/01.01">
-            {t('Открыть план курса', 'View outline')} <ArrowRight />
+          <a className="primary white" href={lessonRoute(resume === -1 ? ids.length - 1 : resume)}>
+            {resume < 0
+              ? t('К итоговой практике', 'Final practice')
+              : complete.size
+                ? t('Продолжить', 'Continue')
+                : t('Начать первый урок', 'Start first lesson')}{' '}
+            <ArrowRight />
           </a>
         </section>
         <section className="card progressBox stack">
@@ -431,12 +450,12 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
           )}
           {recent.length
             ? recent.map((q, i) => (
-                <a key={i} href={'#module/' + q.id} className="item">
+                <a key={i} href={ids.includes(q.id) ? '#lesson/' + q.id : '#module/' + q.id} className="item">
                   <span className="tile">
                     <ClipboardCheck />
                   </span>
                   <span className="fill">
-                    {t(modules[+q.id - 1].title[0], modules[+q.id - 1].title[1])}
+                    {scoreTitle(q.id)}
                     <small>{q.date}</small>
                   </span>
                   <b>{q.scorePercent}%</b>
@@ -596,6 +615,19 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
               setSaved(write('workload', JSON.stringify(w)));
             }}
           />
+        ) : view === 'lesson' ? (
+          <FirstLaunch
+            key={id}
+            id={id}
+            t={t}
+            mode={mode}
+            changeMode={(m) => {
+              write('mode', m);
+              setMode(m);
+            }}
+            journal={journal}
+            save={save}
+          />
         ) : view === 'outline' ? (
           <Outline key={id} id={id} t={t} />
         ) : view === 'examples' ? (
@@ -632,11 +664,31 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
             <h1 className="heading">{t('Результаты тестов', 'Quiz scores')}</h1>
             <p className="hint">
               {t(
-                'Пока доступны демонстрационные тесты. Они не влияют на прогноз нагрузки.',
-                'These sample quizzes do not change your schedule forecast.',
+                'Каждый ответ в разделе «Первый запуск» записывается отдельно. Прогноз нагрузки не меняется.',
+                'Each First launch answer is recorded separately. Scores do not change your schedule forecast.',
               )}
             </p>
             <div className="card">
+              {ids.map((key, i) => (
+                <section key={key}>
+                  <a className="item" href={lessonRoute(i)}>
+                    {key} · {t(...lessonTitle(i))}
+                    <ArrowRight />
+                  </a>
+                  {Object.entries(journal.days)
+                    .sort(([a], [b]) => b.localeCompare(a))
+                    .flatMap(([date, d]) =>
+                      d.quizAttempts
+                        .filter((q) => q.id === key)
+                        .map((q, n) => (
+                          <p key={date + n}>
+                            {date} · {q.scorePercent}%
+                          </p>
+                        )),
+                    )}
+                </section>
+              ))}
+              <h2>{t('Демонстрационные задания', 'Sample exercises')}</h2>
               {modules
                 .filter((m) => lessons[m.id])
                 .map((m) => (

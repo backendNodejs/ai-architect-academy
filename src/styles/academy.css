@@ -1221,3 +1221,207 @@
     font-size: 12px;
   }
 }
+.aca .openLesson {
+  color: var(--a);
+  font-weight: 600;
+}
+.aca .openLesson:hover span {
+  text-decoration: underline;
+}
+.launchLayout {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.aca .launchLayout aside {
+  position: sticky;
+  top: 15px;
+  padding: 20px;
+}
+.launchLayout nav {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+}
+.aca .launchLayout nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 10px;
+}
+.launchLayout nav a span {
+  font-weight: 600;
+  font-size: 13px;
+  width: 19px;
+  flex-shrink: 0;
+  text-align: center;
+  color: var(--muted);
+}
+.aca .launchLayout nav [aria-current='step'] {
+  background: var(--tint);
+  font-weight: 600;
+  color: var(--a);
+}
+.launchLayout nav a svg {
+  color: var(--green);
+}
+.aca .launchLayout .card.stack {
+  padding: clamp(18px, 3vw, 36px);
+  line-height: 1.65;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.aca .launchLayout h1 {
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.2;
+}
+.aca .launchLayout h2 {
+  font-size: 20px;
+}
+.launchGoal {
+  background: var(--tint);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+.launchLayout summary {
+  cursor: pointer;
+  color: var(--a);
+  font-size: 15px;
+  font-weight: 600;
+}
+.launchLayout details {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.aca .launchLayout details > * + * {
+  margin-top: 12px;
+}
+.aca .launchLayout a.link {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.aca .launchCode {
+  padding: 18px;
+  border-radius: 14px;
+  color: #eef3ff;
+  background: #161c32;
+  line-height: 1.55;
+}
+.aca .launchCode :is(label, small) {
+  color: #c3cae2;
+  font-size: 14px;
+}
+.aca .launchCode :is(code, pre, samp) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: none;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  font:
+    15px/1.6 ui-monospace,
+    monospace;
+}
+.aca .launchCode samp {
+  color: #8ae5c7;
+}
+.aca .launchCode pre + small {
+  display: block;
+  margin-top: 12px;
+}
+.aca .launchInput {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.launchInput span {
+  color: #99eacf;
+}
+.aca .launchInput input {
+  min-width: 0;
+  width: 10ch;
+  flex: 1;
+  background: #0d1225;
+  color: white;
+  border: 1px solid #6e7c9f;
+  padding: 10px;
+  border-radius: 8px;
+  font: 16px/1.4 monospace;
+}
+.aca .launchInput button {
+  background: #d6d1ff;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #241e4a;
+  padding: 11px 14px;
+  font-size: 14px;
+}
+.aca .launchInput button:not(:disabled):hover {
+  background: white;
+  color: #211760;
+}
+.aca .launchInput button:disabled {
+  opacity: 0.7;
+}
+.aca .launchQuiz .answer {
+  width: 100%;
+  justify-content: flex-start;
+  align-items: baseline;
+  line-height: 1.55;
+  white-space: normal;
+}
+.aca .launchQuiz .correct {
+  border: 2px solid var(--green);
+  background: var(--pale);
+  color: var(--green);
+}
+.aca .launchQuiz .wrong {
+  border: 2px solid #d05552;
+}
+.aca .realLab ol {
+  padding-left: 22px;
+}
+@media (max-width: 850px) {
+  .launchLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .aca .launchLayout aside {
+    position: static;
+    padding: 13px;
+  }
+  .aca .launchLayout aside b {
+    display: none;
+  }
+  .aca .launchLayout nav {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+    margin: 0;
+  }
+  .aca .launchLayout nav a {
+    display: grid;
+    place-items: center;
+    padding: 9px 0;
+    font-size: 0;
+    gap: 0;
+    line-height: 1.5;
+  }
+  .aca .launchLayout nav a span {
+    font-size: 15px;
+  }
+}
+@media (max-width: 520px) {
+  .aca .launchInput button {
+    width: 100%;
+    text-align: center;
+  }
+  .aca .launchCode {
+    padding: 13px;
+  }
+}
