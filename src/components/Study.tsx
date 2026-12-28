@@ -61,9 +61,9 @@ export default function Study({ item, t, mode, changeMode, isProject, journal, s
   return (
     <div className="study">
       <div className="flex split wrap heading">
-        <a className="link" href={isProject ? '#projects' : '#course'}>
+        <a className="link" href={isProject ? '#projects' : '#examples'}>
           <ArrowLeft />
-          {isProject ? t('Проекты', 'Projects') : t('Программа', 'Curriculum')}
+          {isProject ? t('Проекты', 'Projects') : t('Демонстрационные задания', 'Sample exercises')}
         </a>
         <div className="tabs flex" aria-label={t('Язык материала', 'Reading language')}>
           {(['ru', 'en', 'both'] as const).map((v, i) => (
@@ -78,7 +78,7 @@ export default function Study({ item, t, mode, changeMode, isProject, journal, s
           <span className="tag">
             {cap
               ? t('Итоговая работа', 'Final project')
-              : (isProject ? t('Проект ', 'Project ') : t('Модуль ', 'Module ')) + id}
+              : (isProject ? t('Проект ', 'Project ') : t('Пример ', 'Sample ')) + id}
           </span>
           {!isProject && <small>{t(...stages[stageFor(id)])}</small>}
         </div>
@@ -153,7 +153,7 @@ export default function Study({ item, t, mode, changeMode, isProject, journal, s
           )}
           {id === '08' && isProject && (
             <a className="link" href="#module/23">
-              {t('К модулю 23', 'Module 23')}
+              {t('К примеру 23', 'Sample 23')}
               <ArrowRight />
             </a>
           )}
@@ -223,7 +223,7 @@ export default function Study({ item, t, mode, changeMode, isProject, journal, s
           >
             {Number(id) === modules.length
               ? t('К диплому', 'Capstone')
-              : t('Следующий модуль', 'Next module')}
+              : t('Следующее задание', 'Next exercise')}
             <ArrowRight />
           </a>
         )}

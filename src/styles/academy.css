@@ -1002,3 +1002,222 @@
 .aca .study li + li {
   margin-top: 10px;
 }
+.aca .paceCard {
+  margin-top: 20px;
+  gap: 16px;
+  padding: 17px 24px;
+  flex-wrap: wrap;
+}
+.aca .paceCard:hover {
+  border-color: var(--a);
+}
+.aca .paceCard .tile {
+  width: 44px;
+  height: 44px;
+}
+.aca .paceCard small {
+  display: block;
+}
+.aca .finishLabel {
+  margin-right: 15px;
+}
+.aca .paceCard .secondary {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.aca .planner {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 20px;
+}
+.aca .paceInputs,
+.aca .metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.aca .paceInputs label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.aca .paceInputs select {
+  display: block;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 5px;
+}
+.aca .paceInputs select:focus-visible {
+  outline: 2px solid var(--a);
+}
+.aca .forecast {
+  background: linear-gradient(125deg, #181739, #343183);
+  color: white;
+  align-content: center;
+  border: none;
+}
+.aca .forecast h2 {
+  color: #fff;
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.14;
+}
+.aca .forecast .tag {
+  background: #ffffff1a;
+  color: white;
+}
+.aca .metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid #ffffff36;
+  padding: 13px 0;
+}
+.aca .metrics b {
+  font-size: 23px;
+  display: block;
+}
+.aca .metrics small {
+  color: #dedbff;
+}
+.aca .paceTrack {
+  height: 8px;
+  background: #ffffff36;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.aca .paceTrack div {
+  height: 100%;
+  background: #79e3bc;
+  border-radius: 12px;
+}
+.aca .forecast .link {
+  color: #c3ffe6;
+  max-width: 100%;
+  white-space: normal;
+}
+.aca .forecast .link:hover {
+  color: white;
+  text-decoration: underline;
+}
+.aca .paceSection {
+  margin-top: 20px;
+}
+.aca .catalog .paceCard {
+  margin: 0;
+}
+.aca .catalog .tag,
+.aca .paceSection .tag {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.aca .topic {
+  display: flex;
+  gap: 15px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.aca .topic small {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.aca .exercise {
+  background: var(--tint);
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+.aca .outline .link {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.aca .outline .exercise + .flex {
+  margin-top: 14px;
+}
+.aca .outline summary {
+  overflow-wrap: anywhere;
+}
+.aca .outline h1 {
+  overflow-wrap: anywhere;
+  font-size: clamp(23px, 2.4vw, 31px);
+}
+.aca .demoSummary {
+  margin-top: 16px;
+  justify-content: space-between;
+}
+.aca .demoSummary span {
+  flex: 1;
+}
+@media (min-width: 946px) and (max-width: 1220px) {
+  .aca .navlink {
+    padding: 9px 8px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .aca .navlink svg {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .aca .planner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .aca .finishLabel {
+    margin: 0;
+  }
+  .aca .paceSection,
+  .aca .paceCard {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 630px) {
+  .aca .paceCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    padding: 17px;
+    gap: 12px;
+  }
+  .aca .paceCard .tile {
+    display: none;
+  }
+  .aca .paceCard .fill {
+    grid-column: span 2;
+  }
+  .aca .paceInputs {
+    gap: 12px;
+  }
+  .aca .paceInputs select {
+    padding: 9px 6px;
+  }
+  .aca .paceInputs label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .aca .metrics {
+    gap: 8px;
+  }
+  .aca .metrics b {
+    font-size: 20px;
+  }
+  .aca .paceSection .item {
+    flex-wrap: wrap;
+  }
+  .aca .paceSection .item > small {
+    width: 100%;
+    padding-left: 56px;
+  }
+}
+@media (max-width: 390px) {
+  .aca .paceInputs,
+  .aca .paceCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aca .paceCard .fill {
+    grid-column: auto;
+  }
+  .aca .metrics small {
+    font-size: 12px;
+  }
+}
