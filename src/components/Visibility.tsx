@@ -1,4 +1,4 @@
-import { ids, title as lessonTitle } from '../data/firstLaunch';
+import { ids, title as lessonTitle } from '../data/available';
 import React from 'react';
 import { ArrowLeft, Eye, SlidersHorizontal } from 'lucide-react';
 import type { Journal } from '../lib/progress';

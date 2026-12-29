@@ -1,3 +1,4 @@
+import { GuideShot } from './GuideShot';
 import React, { useState } from 'react';
 import type { Pair, Translate } from '../lib/course';
 
@@ -160,6 +161,7 @@ export function BeforeLaunch({ t, pair }: Guide) {
           'Personal GitHub Free includes 120 core hours and 15 GB-months per billing month. Suppose you have used 84 of 120 and 6 of 15. With two cores, (120 − 84) ÷ 2 = 18 hours of compute remain. Three hours of practice cost six core hours.',
         ])}
       </p>
+      <GuideShot t={t} kind="quota" />
       <Calculator t={t} pair={pair} />
       <p>
         {pair([
@@ -257,6 +259,7 @@ export function AfterLaunch({ t, pair }: Guide) {
           'Save your files in VS Code. Open your codespaces list, select … beside your environment and choose Stop codespace. Wait for it to stop. You do not need to close the terminal separately. Closing the terminal or tab alone leaves the environment running until it times out.',
         ])}
       </p>
+      <GuideShot t={t} kind="stop" />
       <Link href={spaces}>
         {t('Перейти к списку сред для остановки', 'Open your codespaces list to stop the session')}
       </Link>

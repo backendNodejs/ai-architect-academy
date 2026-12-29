@@ -2,6 +2,12 @@ import { build } from 'esbuild';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const art = 'data:image/svg+xml;base64,' + readFileSync('static/terminal.svg').toString('base64');
 const orion = 'data:image/jpeg;base64,' + readFileSync('static/orion.jpg').toString('base64');
+const guideShots = Object.fromEntries(
+  ['quota', 'stop'].map((kind) => [
+    kind,
+    'data:image/png;base64,' + readFileSync('static/codespaces-' + kind + '.png').toString('base64'),
+  ]),
+);
 const { outputFiles } = await build({
   stdin: {
     contents: `import {createRoot} from 'react-dom/client';
@@ -15,7 +21,7 @@ const { outputFiles } = await build({
   write: false,
   minify: true,
   legalComments: 'inline',
-  define: { 'process.env.NODE_ENV': '"production"' },
+  define: { __GUIDE_SHOTS__: JSON.stringify(guideShots), 'process.env.NODE_ENV': '"production"' },
 });
 const notices = ['react', 'react-dom', 'scheduler', 'lucide-react']
   .map((p) => readFileSync('node_modules/' + p + '/LICENSE', 'utf8'))

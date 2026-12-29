@@ -1,5 +1,5 @@
 import FirstLaunch, { finished } from './FirstLaunch';
-import { ids, route as lessonRoute, title as lessonTitle } from '../data/firstLaunch';
+import { ids, route as lessonRoute, title as lessonTitle } from '../data/available';
 import { Planner, PaceCard } from './Workload';
 import { Catalog, Outline } from './Catalog';
 import { base, parseWorkload, core, type Workload } from '../lib/workload';
@@ -250,8 +250,8 @@ function Guide({ t, personal }: { t: Translate; personal: boolean }) {
           <h2>{t('Как заниматься', 'How to study')}</h2>
           <p>
             {t(
-              'Выберите нагрузку и откройте курс. Сейчас доступны план, темы, практика и критерии проверки. Начните с «Первого запуска» на главной. Прочитайте объяснение, наберите команду в тренажёре и ответьте на вопрос. После седьмого урока выполните практику в Linux. Четыре демонстрационных примера с тестами доступны отдельно.',
-              'Choose your schedule, then open a course. Topics, practice briefs and assessment criteria are available in Russian. Start with First launch on the dashboard. Read, type a command, answer the question and finish with real Linux practice. Four sample exercises with quizzes are separate.',
+              'Выберите нагрузку и откройте курс. Сейчас доступны план, темы, практика и критерии проверки. Начните с «Первого запуска» на главной. Прочитайте объяснение, наберите команду в тренажёре и ответьте на вопрос. В конце каждого раздела выполните самостоятельную работу в Linux. Четыре демонстрационных примера с тестами доступны отдельно.',
+              'Choose your schedule, then open a course. Topics, practice briefs and assessment criteria are available in Russian. Start with First launch on the dashboard. Read, type a command, answer the question and finish each unit with real Linux practice. Four sample exercises with quizzes are separate.',
             )}
           </p>
           <a className="link" href={lessonRoute(0)}>
@@ -387,7 +387,7 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
           <div className="over flex wrap">
             <span className="tag">AI Engineer</span>
             <span>
-              {t('Первый запуск', 'First launch') +
+              {t('Linux · практика', 'Linux · practice') +
                 ' · ' +
                 (save ? complete.size + '/' + ids.length : ids.length + t(' уроков', ' lessons'))}
             </span>
@@ -400,6 +400,9 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
                 ? t('Продолжить', 'Continue')
                 : t('Начать первый урок', 'Start first lesson')}{' '}
             <ArrowRight />
+          </a>
+          <a className="jumpNavigation" href="#lesson/01.01.02.01">
+            {t('Открыть «Навигацию»', 'Open Navigation')} →
           </a>
         </section>
         <section className="card progressBox stack">
@@ -664,8 +667,8 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
             <h1 className="heading">{t('Результаты тестов', 'Quiz scores')}</h1>
             <p className="hint">
               {t(
-                'Каждый ответ в разделе «Первый запуск» записывается отдельно. Прогноз нагрузки не меняется.',
-                'Each First launch answer is recorded separately. Scores do not change your schedule forecast.',
+                'Ответы по каждому уроку Linux записываются отдельно. Прогноз нагрузки не меняется.',
+                'Each Linux lesson answer is recorded separately. Scores do not change your schedule forecast.',
               )}
             </p>
             <div className="card">

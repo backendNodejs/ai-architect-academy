@@ -3,7 +3,10 @@ import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Terminal } from 'lucide-react';
 import type { Translate, Mode, Pair } from '../lib/course';
 import { type Action, type Journal } from '../lib/progress';
-import { ids, lessons, title, route, unit, responses } from '../data/firstLaunch';
+import { responses } from '../data/firstLaunch';
+import { available, ids, title, route } from '../data/available';
+import { navigation } from '../data/navigation';
+import { NavigationPractice, NavigationLab } from './NavigationPractice';
 type Props = {
   t: Translate;
   id: string;
@@ -32,8 +35,10 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
         {t('К первому уроку', 'Open first lesson')}
       </a>
     );
-  const lesson = lessons[i],
-    last = i === ids.length - 1,
+  const { entry: lesson, group, index } = available[i];
+  const unit = group.unit,
+    nav = unit.id === navigation.id;
+  const last = index === group.entries.length - 1,
     ok = choice === lesson.correct;
   const pair = ([ru, en]: Pair) => (
     <span className="pair">
@@ -76,20 +81,25 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
       </div>
       <div className="launchLayout">
         <aside className="card">
-          <b>{t('Первый запуск', 'First launch')}</b>
+          <b>{t(unit.title, group.en)}</b>
           <nav aria-label={t('Уроки раздела', 'Unit lessons')}>
-            {ids.map((key, n) => (
-              <a
-                key={key}
-                aria-label={t(...title(n))}
-                title={t(...title(n))}
-                href={route(n)}
-                aria-current={i === n ? 'step' : undefined}
-              >
-                <span>{done.has(key) ? <Check aria-label={t('Готово', 'Done')} /> : n + 1}</span>
-                {t(...title(n))}
-              </a>
-            ))}
+            {ids.map(
+              (key, n) =>
+                available[n].group === group && (
+                  <a
+                    key={key}
+                    aria-label={t(...title(n))}
+                    title={t(...title(n))}
+                    href={route(n)}
+                    aria-current={i === n ? 'step' : undefined}
+                  >
+                    <span>
+                      {done.has(key) ? <Check aria-label={t('Готово', 'Done')} /> : available[n].index + 1}
+                    </span>
+                    {t(...title(n))}
+                  </a>
+                ),
+            )}
           </nav>
         </aside>
         <div className="stack">
@@ -100,7 +110,7 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
                 {id}
               </span>
               <small>
-                {t('Урок', 'Lesson')} {i + 1} / {ids.length}
+                {t('Урок', 'Lesson')} {index + 1} / {group.entries.length}
               </small>
             </div>
             <h1>{pair(title(i))}</h1>
@@ -152,51 +162,55 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               <Terminal /> {t('Попробуйте сами', 'Try it yourself')}
             </h2>
             <p>{pair(lesson.task)}</p>
-            <form onSubmit={submit} className="launchCode">
-              <label htmlFor="bashInput">
-                {t(
-                  'Тренажёр · только команды примеров и заданий',
-                  'Simulator · only example and exercise commands',
-                )}
-              </label>
-              <div className="launchInput">
-                <span aria-hidden>$</span>
-                <input
-                  id="bashInput"
-                  autoComplete="off"
-                  spellCheck={false}
-                  autoCorrect="off"
-                  autoCapitalize="off"
-                  value={input}
-                  onChange={(e) => edit(e.target.value)}
-                  maxLength={100}
-                />
-                <button disabled={!input.trim()}>{t('Выполнить', 'Run')} ↵</button>
-              </div>
-              <div role="status">
-                {trial && (
-                  <>
-                    <pre>
-                      <code>$ {trial}</code>
-                      {output && <samp>{'\n' + output}</samp>}
-                    </pre>
-                    {trial === lesson.command
-                      ? t('Верно. Теперь ответьте на вопрос.', 'Correct. Now answer the question.')
-                      : output
-                        ? t(
-                            'Команда работает. Измените её по условию задания.',
-                            'This works. Adapt it to the task.',
-                          )
-                        : trial.startsWith('$')
+            {nav ? (
+              <NavigationPractice t={t} index={index} onSuccess={() => solve(true)} />
+            ) : (
+              <form onSubmit={submit} className="launchCode">
+                <label htmlFor="bashInput">
+                  {t(
+                    'Тренажёр · только команды примеров и заданий',
+                    'Simulator · only example and exercise commands',
+                  )}
+                </label>
+                <div className="launchInput">
+                  <span aria-hidden>$</span>
+                  <input
+                    id="bashInput"
+                    autoComplete="off"
+                    spellCheck={false}
+                    autoCorrect="off"
+                    autoCapitalize="off"
+                    value={input}
+                    onChange={(e) => edit(e.target.value)}
+                    maxLength={100}
+                  />
+                  <button disabled={!input.trim()}>{t('Выполнить', 'Run')} ↵</button>
+                </div>
+                <div role="status">
+                  {trial && (
+                    <>
+                      <pre>
+                        <code>$ {trial}</code>
+                        {output && <samp>{'\n' + output}</samp>}
+                      </pre>
+                      {trial === lesson.command
+                        ? t('Верно. Теперь ответьте на вопрос.', 'Correct. Now answer the question.')
+                        : output
                           ? t(
-                              'Уберите знак $ в начале строки. Приглашение уже есть.',
-                              'Remove the leading $. The prompt is already there.',
+                              'Команда работает. Измените её по условию задания.',
+                              'This works. Adapt it to the task.',
                             )
-                          : pair(lesson.fail)}
-                  </>
-                )}
-              </div>
-            </form>
+                          : trial.startsWith('$')
+                            ? t(
+                                'Уберите знак $ в начале строки. Приглашение уже есть.',
+                                'Remove the leading $. The prompt is already there.',
+                              )
+                            : pair('fail' in lesson ? lesson.fail : lesson.hint)}
+                    </>
+                  )}
+                </div>
+              </form>
+            )}
             <small>
               {t(
                 'Это имитация Bash. Ввод остаётся на странице. Не вводите пароли и личные данные.',
@@ -207,8 +221,16 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               <summary>{t('Подсказка', 'Hint')}</summary>
               {pair(lesson.hint)}
               <details>
-                <summary>{t('Показать команду', 'Show command')}</summary>
-                <code>{lesson.command}</code>
+                <summary>
+                  {nav
+                    ? t('Показать шаги с начальной позиции', 'Show steps from the start')
+                    : t('Показать команду', 'Show command')}
+                </summary>
+                <div className="launchCode">
+                  <pre>
+                    <code>{lesson.command}</code>
+                  </pre>
+                </div>
               </details>
             </details>
           </section>
@@ -254,7 +276,8 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               )}
             </section>
           )}
-          {last && (
+          {last && nav && <NavigationLab t={t} />}
+          {last && !nav && (
             <section className="card stack realLab">
               <span className="tag">{t('Самостоятельная работа', 'Independent practice')}</span>
               <h2>{t('Проверьте рабочую среду', 'Check your workspace')}</h2>
@@ -321,9 +344,11 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               <ArrowLeft />
               {t('Назад', 'Back')}
             </a>
-            <a className="primary" href={last ? '#outline/01.01.02' : route(i + 1)}>
+            <a className="primary" href={last && nav ? '#outline/01.01.03' : route(i + 1)}>
               {last
-                ? t('План раздела «Навигация»', 'Navigation outline')
+                ? nav
+                  ? t('План раздела «Файлы и каталоги»', 'Files and directories outline')
+                  : t('Перейти к навигации', 'Start navigation')
                 : t('Следующий урок', 'Next lesson')}
               <ArrowRight />
             </a>
