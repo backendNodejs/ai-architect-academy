@@ -1,0 +1,266 @@
+{
+  "01.01.03": {
+    "task": [
+      "В папке raw создайте note.txt. Скопируйте его в archive, переименуйте копию в day.txt, найдите её, начиная с точки.",
+      "Create note.txt under raw. Copy it to archive, rename the copy day.txt and search from dot."
+    ],
+    "setup": "mkdir raw archive",
+    "solution": "touch raw/note.txt\ncp raw/note.txt archive/note.txt\nmv archive/note.txt archive/day.txt\nfind . -type f -name 'day.txt'\nls raw",
+    "check": [
+      "Проверьте оба вывода. В archive найден один day.txt, в raw остался note.txt. Если видите два day.txt, проверьте начальную папку.",
+      "Expect one day.txt under archive and note.txt in raw. If there are two matches check your starting directory."
+    ]
+  },
+  "01.01.04": {
+    "task": [
+      "Найдите записи уровня ERROR с номерами строк. Исключите упоминание внутри сообщения и ERROR_CODE. Затем сосчитайте выбранные строки.",
+      "Find numbered ERROR records. Exclude a mention inside the message and ERROR_CODE. Then count matches."
+    ],
+    "setup": "printf 'INFO ERROR\\nERROR disk\\nERROR_CODE 7\\nERROR timeout\\n' > run.log",
+    "solution": "grep -n '^ERROR ' run.log\ngrep -c '^ERROR ' run.log",
+    "check": [
+      "Нужны строки 2 и 4, всего две. Уберите пробел после ERROR и объясните появление третьей строки файла.",
+      "Expect lines 2 and 4, two matches. Remove the trailing space in the pattern and explain why line 3 joins."
+    ]
+  },
+  "01.01.05": {
+    "task": [
+      "Прочитайте метки и заведомо отсутствующий файл. Сохраните сообщения отдельно. Из прочитанных данных получите частоты по убыванию.",
+      "Read labels and a deliberately absent file. Save diagnostics separately. Rank label counts in descending order."
+    ],
+    "setup": "printf 'pass\\nfail\\npass\\n' > labels",
+    "solution": "cat labels absent > received 2> errors\necho \"$?\"\nsort received | uniq -c | sort -nr > report\ncat report\ncat errors",
+    "check": [
+      "Сначала ненулевой статус, в отчёте 2 pass и 1 fail. Упоминание absent есть только в errors. Отчёт неполный, пока не устранена ошибка чтения.",
+      "Expect a nonzero status, 2 pass and 1 fail. Only errors mentions absent. The report remains incomplete until the read failure is fixed."
+    ]
+  },
+  "01.01.06": {
+    "task": [
+      "Прочитайте пробный файл. Проверьте права, разрешите запуск только владельцу и попробуйте выполнить файл по относительному пути.",
+      "Read the sample and inspect its mode. Enable execution only for its owner and run by relative path."
+    ],
+    "setup": "printf '#!/bin/sh\\necho ready\\n' > run\nchmod 600 run",
+    "solution": "cat run\nls -l run\nchmod u+x run\nls -l run\n./run",
+    "check": [
+      "До изменения у владельца rw-, после rwx. Результат ready. При запрете запуска на временном диске сравните с sh run и уточните ограничения среды, не меняя их.",
+      "Owner bits go from rw- to rwx. Expect ready. On a noexec volume compare with sh run and check environment restrictions without changing them."
+    ]
+  },
+  "01.01.07": {
+    "task": [
+      "Запустите короткую паузу в фоне, посмотрите PID, процессор и память. Дождитесь автоматического завершения. Выполняйте в одном терминале Bash.",
+      "Start a short background delay and inspect its PID, CPU and memory. Wait for automatic completion. Stay in one Bash terminal."
+    ],
+    "setup": "sleep 20 &",
+    "solution": "jobs -l\nps -p \"$!\" -o pid,comm,pcpu,rss\nwait \"$!\"\njobs",
+    "check": [
+      "$! хранит PID последней фоновой команды. У sleep обычно почти нулевая загрузка CPU при ненулевой памяти. Через 20 секунд задача исчезает. Если не успели, повторите запуск.",
+      "$! holds the last background PID. sleep typically uses little CPU and some memory. It disappears after 20 seconds. Restart if you missed it."
+    ]
+  },
+  "01.02.01": {
+    "task": [
+      "Сохраните в folder.sh имя папки My Models в переменной и выведите целиком. В примере cat с <<'END' записывает строки до отдельной строки END буквально. Вместо него можно использовать редактор.",
+      "Store My Models in a variable in folder.sh and print it intact. The cat command with <<'END' writes literal lines up to END on its own line. You can also use an editor."
+    ],
+    "setup": "touch folder.sh",
+    "solution": "cat > folder.sh <<'END'\n#!/usr/bin/env bash\nfolder='My Models'\necho \"$folder\"\nEND\nbash folder.sh",
+    "check": [
+      "Ожидается My Models одной строкой. Поменяйте значение на Team A и повторите без изменения команды вывода.",
+      "Expect My Models on one line. Change the value to Team A and repeat without changing the output line."
+    ]
+  },
+  "01.02.02": {
+    "task": [
+      "Сценарий должен принять один путь, иначе вывести Path required в поток ошибок и завершиться с кодом 2. Пока используйте готовую проверку из заготовки. В следующем разделе разберём if.",
+      "Accept exactly one path. Otherwise write Path required to standard error and exit 2. Use the supplied guard for now. The next unit explains if."
+    ],
+    "setup": "cat > input.sh <<'END'\nif [[ $# != 1 ]]; then\n  # handle missing or extra arguments here\n  :\nfi\nprintf '%s\\n' \"$1\"\nEND",
+    "solution": "cat > input.sh <<'END'\nif [[ $# != 1 ]]; then\n  printf 'Path required\\n' >&2\n  exit 2\nfi\nprintf '%s\\n' \"$1\"\nEND\nbash input.sh 2> err\necho \"$?\"\ncat err\nbash input.sh \"my data\"",
+    "check": [
+      "Сначала 2 и Path required, затем my data целиком. Проверьте два отдельных аргумента, ожидается тот же отказ.",
+      "Expect 2, Path required, then my data intact. Try two separate arguments and expect the same rejection."
+    ]
+  },
+  "01.02.03": {
+    "task": [
+      "Для одного переданного пути различите отсутствующий обычный файл, пустой файл и файл с данными. Проверяйте тип до размера.",
+      "Given one path distinguish missing regular file, empty file and data. Check type before size."
+    ],
+    "setup": "touch zero\nprintf '1\\n' > one",
+    "solution": "cat > state.sh <<'END'\nif [[ ! -f \"$1\" ]]; then\n  echo missing\nelif [[ -s \"$1\" ]]; then\n  echo data\nelse\n  echo empty\nfi\nEND\nbash state.sh missing\nbash state.sh zero\nbash state.sh one",
+    "check": [
+      "Результаты по порядку — missing, empty, data. Знак ! обращает условие. elif проверяет следующее условие только при неудаче первого.",
+      "Expect missing, empty, data. The exclamation mark negates the test. elif tries another condition only when the first failed."
+    ]
+  },
+  "01.02.04": {
+    "task": [
+      "Оформите подсчёт строк как функцию с локальным путём. Вызовите её в цикле для каждого файла с расширением txt, сохраняя пробелы в именах.",
+      "Wrap line counting in a function with a local path. Call it for each txt file, preserving spaces."
+    ],
+    "setup": "printf 'a\\nb\\n' > \"first set.txt\"\nprintf 'c\\n' > second.txt",
+    "solution": "count_lines() {\n  local path=\"$1\"\n  printf '%s: ' \"$path\"\n  wc -l < \"$path\"\n}\nfor file in *.txt; do\n  count_lines \"$file\"\ndone",
+    "check": [
+      "У first set.txt две строки, у second.txt одна. Создайте пустой third.txt и повторите цикл, должен появиться ноль.",
+      "Expect two for first set.txt and one for second.txt. Add empty third.txt and repeat the loop for a zero."
+    ]
+  },
+  "01.02.05": {
+    "task": [
+      "Запустите конвейер с отсутствующим входом. Сравните статусы без pipefail и с ним. Исправьте сценарий так, чтобы при сбое не выдавать число за готовый отчёт.",
+      "Try a pipeline with missing input. Compare status with and without pipefail. Avoid reporting a count on failure."
+    ],
+    "setup": "bash -c 'cat missing | wc -l; echo \"$?\"'",
+    "solution": "cat > report.sh <<'END'\nset -o pipefail\nif lines=$(cat \"$1\" | wc -l); then\n  printf '%s\\n' \"$lines\"\nelse\n  printf 'Read failed\\n' >&2\n  exit 2\nfi\nEND\nbash report.sh missing\necho \"$?\"\nprintf 'ok\\n' > data\nbash report.sh data",
+    "check": [
+      "Сначала wc может вернуть 0 при ошибке cat. После исправления отказ даёт код 2 и пустой stdout. Для data результат равен 1. В реальном скрипте можно упростить до wc -l < \"$1\".",
+      "wc may initially succeed despite cat failing. After the fix, failure exits 2 with empty stdout. data yields 1. A direct wc -l < \"$1\" also works in a real script."
+    ]
+  },
+  "01.03.01": {
+    "task": [
+      "В исходной папке есть два файла. Создайте первый коммит только с note, проверьте, что draft остался на диске и за пределами коммита.",
+      "Commit only note from two files. Check that draft is still on disk and outside the commit."
+    ],
+    "setup": "git init -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\nprintf 'Read me\\n' > note\ntouch draft",
+    "solution": "git add note\ngit commit -m \"Add reading note\"\ngit status -s\ngit show HEAD:note",
+    "check": [
+      "Статус показывает ?? draft. Версия note в коммите содержит Read me. Не добавляйте всю папку ради удобства.",
+      "Expect ?? draft and Read me in committed note. Avoid staging the whole folder."
+    ]
+  },
+  "01.03.02": {
+    "task": [
+      "По истории определите, где limit стал равен 8. Сравните файл в обоих снимках. Скрывайте временные файлы с расширением tmp.",
+      "Find where limit became 8 and compare both snapshots. Ignore generated tmp files."
+    ],
+    "setup": "git init -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\nprintf 'limit=5\\n' > settings\ngit add settings\ngit commit -m \"Set default\"\nprintf 'limit=8\\n' > settings\ngit add settings\ngit commit -m \"Adjust limit\"\ntouch output.tmp",
+    "solution": "git log --oneline -- settings\ngit show HEAD:settings\ngit show HEAD~1:settings\nprintf '*.tmp\\n' > .gitignore\ngit status -s",
+    "check": [
+      "В Adjust limit стало 8, в родительском HEAD~1 было 5. После правила виден только новый .gitignore.",
+      "Adjust limit sets 8 and its parent HEAD~1 had 5. Only the new .gitignore should be visible after the rule."
+    ]
+  },
+  "01.03.03": {
+    "task": [
+      "Замените сервер локальным хранилищем без рабочей папки (bare). Передайте guide из первой копии во вторую. Исключите draft.tmp из передачи.",
+      "Use a local bare repository without a working tree as the server. Transfer guide from the first copy to the second, excluding draft.tmp."
+    ],
+    "setup": "git init --bare -b main hub.git\ngit clone hub.git writer\ncd writer\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid",
+    "solution": "touch draft.tmp\nprintf 'v1\\n' > guide\ngit add guide\ngit commit -m \"Share guide\"\ngit push -u origin main\ncd ..\ngit clone hub.git reader\ncd reader\nls\ncat guide",
+    "check": [
+      "При первом clone предупреждение о пустом хранилище ожидаемо. В reader есть guide с v1, черновик остался в writer. Измените guide в writer и повторите обмен с pull --ff-only в reader.",
+      "An initial empty clone warning is expected. reader contains guide with v1. The draft stayed in writer. Change guide in writer, push again and use pull --ff-only in reader."
+    ]
+  },
+  "01.03.04": {
+    "task": [
+      "Отмените ошибочную настройку и проверьте, что история сохранилась. Посмотрите журнал до и после.",
+      "Reverse a bad setting and show the retained history. Inspect the log before and after."
+    ],
+    "setup": "git init -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\nprintf 'limit=5\\n' > settings\ngit add settings\ngit commit -m \"Set default\"\nprintf 'limit=999\\n' > settings\ngit add settings\ngit commit -m \"Raise limit\"",
+    "solution": "git log --oneline\ngit revert --no-edit HEAD\ncat settings\ngit log --oneline",
+    "check": [
+      "В файле снова 5. История содержит три записи, включая ошибочную. Объясните, почему одного restore было бы недостаточно для общей истории.",
+      "Expect 5 and three commits, including the mistake. Explain why restore alone would leave shared history unchanged."
+    ]
+  },
+  "01.04.01": {
+    "task": [
+      "Создайте ветку docs. В ней добавьте guide и вернитесь к main. До слияния набросайте расположение обеих ссылок, затем сравните с графом.",
+      "Create docs, add guide there and return to main. Sketch both pointers before merging and compare with the graph."
+    ],
+    "setup": "git init -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\nprintf 'limit=5\\n' > settings\ngit add settings\ngit commit -m \"Set default\"",
+    "solution": "git switch -c docs\nprintf 'Guide\\n' > guide\ngit add guide\ngit commit -m \"Add guide\"\ngit switch main\ngit log --graph --oneline --all --decorate\ngit merge --ff-only docs\ngit log --graph --oneline --all --decorate",
+    "check": [
+      "До слияния docs впереди на один коммит. После него обе ветки указывают на один снимок. Третьего коммита нет.",
+      "docs starts one commit ahead. Afterwards both branches point at the same tip. No third commit appears."
+    ]
+  },
+  "01.04.02": {
+    "task": [
+      "Одна ветка повышает минимум до 8, другая задаёт желаемые 10. Памяти достаточно только для 8. Объедините правки и запишите обоснование в коммите. В конце подготовки ожидается конфликт.",
+      "One branch raises the minimum to 8. Another requests 10. Memory permits only 8. Resolve and record the reason. Setup ends in an intentional conflict."
+    ],
+    "setup": "git init -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\nprintf 'limit=5\\n' > settings\ngit add settings\ngit commit -m \"Set default\"\ngit switch -c tune\nprintf 'limit=10\\n' > settings\ngit add settings\ngit commit -m \"Request 10\"\ngit switch main\nprintf 'limit=8\\n' > settings\ngit add settings\ngit commit -m \"Set minimum 8\"\ngit merge tune",
+    "solution": "git status -s\ncat settings\nprintf 'limit=8\\n' > settings\ngit add settings\ngit diff --staged --check\ngit commit -m \"Keep minimum 8 within memory budget\"\ngit log --graph --oneline --all\ngit status -s",
+    "check": [
+      "В файле одна строка limit=8 без маркеров. На графе коммит с двумя родителями, статус чистый. Если видите UU, проверьте git add settings.",
+      "Expect just limit=8 without markers, a two-parent commit and clean status. If UU remains, check git add settings."
+    ]
+  },
+  "01.04.03": {
+    "task": [
+      "В учебной копии найдите проблему скрипта по diff. Напишите отзыв с примером, исправьте и повторите проверку с пробелом в имени. Ничего не отправляйте коллегам.",
+      "Review the diff locally. Write feedback with a reproducer, fix it and retest a path with a space. Keep the exercise local."
+    ],
+    "setup": "git init -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\nprintf 'limit=5\\n' > settings\ngit add settings\ngit commit -m \"Set default\"\ngit switch -c review\nprintf 'cat $1\\n' > read.sh\nprintf 'ready\\n' > \"my note\"\ngit add read.sh",
+    "solution": "git diff --staged\nbash read.sh \"my note\"\nprintf 'cat -- \"$1\"\\n' > read.sh\nbash read.sh \"my note\"\ngit add read.sh\ngit diff --staged\ngit commit -m \"Preserve spaces in the input path\"",
+    "check": [
+      "Пример отзыва — «В строке 1 путь my note разделился на два имени. Возьмите параметр в двойные кавычки. Ожидаю ready». В коммите только read.sh.",
+      "Sample review — “Line 1 splits my note into two names. Quote the parameter. Expect ready.” Only read.sh is committed."
+    ]
+  },
+  "01.04.04": {
+    "task": [
+      "Разберите учебную выгрузку. Назовите источник и получателя, возможность прямой записи, две причины блокировки и следующий шаг. На своём сервере дополнительно найдите эти поля и проверьте доступы.",
+      "Use the sample export. Identify source, destination, direct push permission, two blockers and the next step. On your own instance also locate the fields and verify access."
+    ],
+    "setup": "MR !7  guide → main  head=b2784fa\nmain: push=No one, merge=Maintainers\nauthor=Developer  approvals=0/1\npipeline #6 a198bef passed\npipeline #7 b2784fa failed  check-links: README:12",
+    "solution": "GitHub compare ↔ GitLab source = guide\nGitHub base ↔ GitLab target = main\nb2784fa → #7 → check-links → README:12",
+    "check": [
+      "Прямая запись закрыта. Исправьте ссылку, дождитесь успешной проверки нового коммита и получите одобрение. Реальные роли и доступность исполнителя по этой выгрузке подтвердить нельзя.",
+      "Direct push is closed. Fix the link, verify the new commit passes and obtain approval. Actual permissions and runner availability need live verification."
+    ]
+  },
+  "01.01": {
+    "task": [
+      "В новой папке найдите app.log среди журналов. До фильтрации сделайте контрольную копию. Сохраните только записи уровня ERROR в report.txt и копию отчёта в archive. Сравните файлы побайтно через cmp. Эта команда молчит при совпадении и возвращает 0.",
+      "In a new directory locate app.log among logs. Make a control copy before filtering. Save only ERROR records to report.txt and a copy under archive. Use cmp for byte comparisons. Equal files produce no output and exit 0."
+    ],
+    "setup": "mkdir -p raw/monday archive\nprintf 'INFO ERROR\\nERROR disk\\nERROR_CODE 7\\nERROR timeout\\n' > raw/monday/app.log\nprintf 'ERROR unrelated\\n' > raw/other.log",
+    "solution": "find raw -type f -name 'app.log'\ncp raw/monday/app.log original\ngrep '^ERROR ' raw/monday/app.log > report.txt\ncp report.txt archive/report.txt\ncat report.txt\ncmp original raw/monday/app.log && echo original-ok\ncmp report.txt archive/report.txt && echo copy-ok",
+    "check": [
+      "Сдайте отчёт и список команд. Нужны ровно ERROR disk и ERROR timeout в таком порядке, затем обе отметки ok. Измените копию отчёта и убедитесь, что второе сравнение обнаружит расхождение.",
+      "Keep the report and command list. Expect exactly ERROR disk then ERROR timeout, followed by both ok markers. Change the report copy and verify that the second comparison catches it."
+    ]
+  },
+  "01.02": {
+    "task": [
+      "Напишите count.sh. При одном читаемом обычном файле печатайте количество строк, начинающихся с ERROR и пробела. При нуле совпадений нужен успешный статус. При неверном входе верните 2 и сообщение в stderr. Проверьте также запуск без аргументов.",
+      "Write count.sh. For one readable regular file print the count of lines starting with ERROR and a space. Zero matches must succeed. Invalid input should exit 2 with diagnostics on stderr. Test with no arguments too."
+    ],
+    "setup": "printf 'INFO ERROR\\nERROR one\\nERROR two\\n' > \"my log\"\ntouch empty\nprintf 'OK\\n' > clean",
+    "solution": "cat > count.sh <<'END'\n#!/usr/bin/env bash\nif [[ $# != 1 || ! -f \"$1\" || ! -r \"$1\" ]]; then\n  printf 'Provide one readable file\\n' >&2\n  exit 2\nfi\ncount=$(grep -c '^ERROR ' < \"$1\")\nstatus=$?\nif [[ \"$status\" -gt 1 ]]; then\n  printf 'Read failed\\n' >&2\n  exit 2\nfi\nprintf '%s\\n' \"$count\"\nEND\nfor f in \"my log\" empty clean missing; do\n  bash count.sh \"$f\" > out 2> err\n  printf 'exit=%s\\n' \"$?\"\n  cat out err\ndone\nbash count.sh\necho \"$?\"",
+    "check": [
+      "Сдайте скрипт и таблицу входов. Для my log, empty, clean нужны 2, 0, 0 при статусе 0. Для missing и пропущенного аргумента — статус 2 без числа в stdout. Объясните, почему код 1 от grep преобразуется в успех.",
+      "Keep the script and an input table. my log, empty and clean yield 2, 0 and 0 with status 0. Missing file and missing argument exit 2 with no count on stdout. Explain why grep status 1 becomes success."
+    ]
+  },
+  "01.03": {
+    "task": [
+      "Подготовьте репозиторий с README и правилом для *.tmp. Проверьте индекс. Создайте на GitHub личную пустую учебную песочницу без README, скопируйте её HTTPS-адрес. Отправьте файлы, получите вторую копию, испортите и восстановите только её README. Команды ниже по умолчанию используют локальный сервер. Для публикации замените только значение remote на адрес своей пустой песочницы.",
+      "Prepare a repository with README and an ignore rule for *.tmp. Verify the index. Create an empty personal GitHub sandbox without README and copy its HTTPS URL. Publish, clone and damage then restore only the cloned README. Commands default to a local server. To publish, replace only the remote value with your empty sandbox URL."
+    ],
+    "setup": "git init --bare -b main hub.git\nremote=\"$PWD/hub.git\"\nmkdir source\ncd source\ngit init -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\nprintf 'Practice guide\\n' > README.md\ntouch draft.tmp",
+    "solution": "printf '*.tmp\\n' > .gitignore\ngit add .gitignore README.md\ngit diff --staged\ngit commit -m \"Share practice guide\"\ngit remote add origin \"$remote\"\ngit remote -v\ngit push -u origin main\ncd ..\ngit clone \"$remote\" verify\ncd verify\nls -a\nprintf 'broken\\n' > README.md\ngit diff\ncp README.md ../backup.md && git restore -- README.md\ncat README.md\ngit status -s",
+    "check": [
+      "В verify есть README.md и .gitignore, отсутствует draft.tmp, текст снова Practice guide, статус чистый. Для зачёта публикации сохраните у себя адрес своей песочницы и ID коммита. Локальный прогон проверяет только операции Git.",
+      "verify should contain README.md and .gitignore without draft.tmp. Expect Practice guide and clean status. Keep your sandbox URL and commit ID as evidence of publication. A local run verifies only Git operations."
+    ]
+  },
+  "01.04": {
+    "task": [
+      "В пустой учебной папке разрешите конфликт по ограничению памяти из 01.04.02. Затем в отдельной личной песочнице GitHub с main предложите через PR новую инструкцию для входных файлов. В учебной копии GitLab с main предложите через MR другую правку с примером запуска. Проверьте последнюю версию, обсуждения и правила. Не используйте рабочие проекты. Без GitLab выполните разбор выгрузки выше и отметьте MR как отложенный.",
+      "Resolve the memory constraint conflict from 01.04.02 in a fresh directory. In a separate personal GitHub sandbox with main propose an input guide via PR. In a training GitLab copy with main propose a different usage example via MR. Inspect latest checks, discussions and rules. Avoid work projects. Without GitLab use the export above and mark the live MR as pending."
+    ],
+    "setup": "git init -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\nprintf 'limit=5\\n' > settings\ngit add settings\ngit commit -m \"Set default\"\ngit switch -c tune\nprintf 'limit=10\\n' > settings\ngit add settings\ngit commit -m \"Request 10\"\ngit switch main\nprintf 'limit=8\\n' > settings\ngit add settings\ngit commit -m \"Set minimum 8\"\ngit merge tune",
+    "solution": "printf 'limit=8\\n' > settings\ngit add settings\ngit commit -m \"Respect memory limit and new minimum\"\ngit log --graph --oneline --all\n# GitHub sandbox clone, from main\ngit switch -c docs/input\nprintf 'Input: plain text, one record per line\\n' > input-guide.md\ngit add input-guide.md\ngit commit -m \"Document input format\"\ngit push -u origin docs/input\n# GitLab sandbox clone, from main\ngit switch -c docs/run\nprintf 'bash count.sh \"my log\"\\n' > run-example.md\ngit add run-example.md\ngit commit -m \"Add usage example\"\ngit push -u origin docs/run",
+    "check": [
+      "Запускайте три части решения в разных копиях. После push откройте PR и MR по урокам 01.04.03.02 и 01.04.04.05. Для портфолио сохраните граф, две ссылки, критерии, один отзыв и обоснование готовности к слиянию. Отсутствие проверок отметьте явно. Чужое одобрение и само слияние для задания не нужны.",
+      "Run the three blocks in separate copies. After pushing, open the PR and MR using 01.04.03.02 and 01.04.04.05. Keep the graph, two links, criteria, a review and a merge-readiness decision for your portfolio. Flag missing checks explicitly. No outside approval or merge is required."
+    ]
+  }
+}

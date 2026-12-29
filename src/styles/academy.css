@@ -1534,3 +1534,73 @@
   font-weight: bold;
   font-size: 16px;
 }
+
+.aca .courseJump {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.aca .courseJump a.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: inherit;
+}
+.aca .courseJump small {
+  grid-column: 1/-1;
+}
+.aca .courseJump a:hover,
+.aca .courseJump a:focus-visible {
+  border-color: #9784ff;
+}
+.aca .courseJump span {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.aca .fillPractice mark {
+  color: #13172c;
+  background: #99eacf;
+  border-radius: 4px;
+  padding: 0 4px;
+  white-space: pre-wrap;
+}
+.aca .fillPractice pre {
+  margin-top: 12px;
+}
+.aca .scoreGroup summary {
+  font-weight: 650;
+  cursor: pointer;
+  padding: 14px 0;
+}
+.aca .scoreGroup {
+  margin-bottom: 10px;
+}
+.aca .realLab {
+  overflow-wrap: anywhere;
+}
+.aca .launchLayout .pair {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .aca .courseJump {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+@media (max-width: 540px) {
+  .aca .courseJump a.card {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .aca .courseJump b {
+    grid-column: 1/-1;
+  }
+  .aca .courseJump span {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
