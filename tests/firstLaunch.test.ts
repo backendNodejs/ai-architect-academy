@@ -87,8 +87,36 @@ test('First launch accepts the practice command, supports a retry and resumes fr
   assert.equal(one('.demoSummary .ring').textContent, '0%');
   await go('#tests');
   assert.match(one('main').textContent!, /100%/);
+  await go(route(3));
+  const links = [...doc.querySelectorAll('article a')].map((a) => a.getAttribute('href'));
+  assert.equal(links[0], 'https://github.com/settings/billing');
+  assert.equal(links[1], 'https://github.com/codespaces');
+  const config = JSON.parse(one('.ubuntuLab code').textContent!);
+  assert.equal(config.image, 'mcr.microsoft.com/devcontainers/base:ubuntu26.04');
+  assert.equal(config.customizations.vscode.settings['terminal.integrated.defaultProfile.linux'], 'bash');
+  assert.match(one('article').textContent!, /Stop codespace/);
+  assert.match(one('article').textContent!, /Rebuild Container/);
+  await submit('echo "$BASH_VERSION"');
+  await click('.answer:nth-of-type(2)');
+  assert(one('.correct'));
   await go(route(6));
   assert(one('.realLab'));
   await act(async () => root.unmount());
   w.close();
+});
+
+test('Compute and storage are independent, including zero, decimal and exhausted quotas', async () => {
+  const { quotaLeft } = await import('../src/components/CodespacesGuide');
+  assert.deepEqual(quotaLeft('Free', '84', '6', 2), {
+    minutes: 1080,
+    storageFull: false,
+    computeFull: false,
+  });
+  assert.equal(quotaLeft('Free', '114', '6', 2)?.minutes, 180);
+  assert.equal(quotaLeft('Free', '84', '15', 2)?.storageFull, true);
+  assert.equal(quotaLeft('Free', '120', '0', 2)?.computeFull, true);
+  assert.equal(quotaLeft('Pro', '179,5', '19.7', 2)?.minutes, 15);
+  assert.equal(quotaLeft('Free', '0', '0', 4)?.minutes, 1800);
+  assert.equal(quotaLeft('Free', '', '0', 4), null);
+  assert.equal(quotaLeft('Free', '0', '-1', 4), null);
 });

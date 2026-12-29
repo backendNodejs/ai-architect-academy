@@ -1,3 +1,4 @@
+import { BeforeLaunch, AfterLaunch } from './CodespacesGuide';
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Terminal } from 'lucide-react';
 import type { Translate, Mode, Pair } from '../lib/course';
@@ -107,21 +108,7 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
             {lesson.theory.map((p, n) => (
               <React.Fragment key={n}>
                 <p>{pair(p)}</p>
-                {i === 3 && n === 1 && (
-                  <div className="flex wrap">
-                    <a className="link" href="https://github.com/codespaces" target="_blank" rel="noreferrer">
-                      GitHub Codespaces ↗
-                    </a>
-                    <a
-                      className="link"
-                      href="https://code.visualstudio.com/docs/terminal/basics"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      VS Code ↗
-                    </a>
-                  </div>
-                )}
+                {id === '01.01.01.04' && n === 0 && <BeforeLaunch t={t} pair={pair} />}
               </React.Fragment>
             ))}
             <h2>{t('Разбор примера', 'Worked example')}</h2>
@@ -136,6 +123,7 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               </pre>
             </div>
             <p>{pair(lesson.read)}</p>
+            {id === '01.01.01.04' && <AfterLaunch t={t} pair={pair} />}
             <details>
               <summary>{t('Сравнить перевод с источником', 'Compare with the source')}</summary>
               <p lang="ru">{source[3]}</p>

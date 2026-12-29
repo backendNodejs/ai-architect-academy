@@ -1425,3 +1425,30 @@
     padding: 13px;
   }
 }
+.aca .quotaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+.aca .quotaGrid label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.aca .quotaGrid :is(select, input) {
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+}
+.aca .quotaCalc output {
+  display: block;
+  background: var(--tint);
+  border-radius: 10px;
+  padding: 12px 16px;
+}

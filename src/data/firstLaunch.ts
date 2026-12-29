@@ -203,21 +203,17 @@ export const lessons: Entry[] = [
   {
     title: 'A browser workspace and VS Code',
     goal: [
-      'Откройте настоящий терминал Linux и убедитесь, что в нём работает Bash.',
-      'Open a real Linux terminal and verify that it runs Bash.',
+      'Проверьте бесплатную квоту, определите версию Linux и остановите учебную среду с сохранением файлов.',
+      'Check your free allowance, identify the Linux release and stop your workspace while keeping the files.',
     ],
     theory: [
       [
-        'До сих пор вы работали в тренажёре с заранее заданными ответами. Сейчас один раз повторите действия в настоящей среде. VS Code — редактор с панелью терминала. В Codespaces редактор виден в браузере, а команды выполняются в удалённой среде Linux.',
-        'So far you have used a simulator with preset responses. Now repeat the steps in a real environment. VS Code is an editor with a terminal panel. In Codespaces, you see the editor in your browser and run commands in a remote Linux environment.',
+        'VS Code — редактор с терминалом. В GitHub Codespaces редактор открыт в браузере, а команды выполняются на удалённом компьютере. Если у вас уже есть VS Code с Linux или WSL, перейдите сразу к проверке Bash. Шаги с квотой и остановкой относятся только к Codespaces.',
+        'VS Code is an editor with a terminal. In GitHub Codespaces the editor opens in your browser and commands run remotely. If you already use VS Code in Linux or WSL, skip to the Bash check. Quotas and stopping apply only to Codespaces.',
       ],
       [
-        'Если у вас уже есть VS Code с Linux или WSL, откройте окно этого окружения. Иначе войдите в GitHub, откройте Codespaces по ссылке ниже и выберите Explore quick start templates → See all → Blank → Use this template. Проверьте доступную квоту до запуска. Можно пройти тренажёр и вернуться к реальной среде позже.',
-        'If you already use VS Code in Linux or WSL, open that environment. Otherwise sign in to GitHub, open Codespaces below and choose Explore quick start templates → See all → Blank → Use this template. Check your quota first. You can finish the simulator and come back to this step later.',
-      ],
-      [
-        'В VS Code выберите Terminal → New Terminal. Если видите PowerShell или другую оболочку, откройте меню рядом с плюсом на панели терминала и выберите Bash в среде Linux. Введите команду из примера. На экране появится версия Bash.',
-        'Choose Terminal → New Terminal in VS Code. If you see PowerShell or another shell, use the menu next to the plus in the terminal panel to select Bash in Linux. Enter the example command to see your version of Bash.',
+        'В VS Code выберите Terminal → New Terminal. Если открылась другая оболочка, нажмите стрелку рядом с плюсом и выберите Bash. Введите команду ниже и нажмите Enter.',
+        'In VS Code, choose Terminal → New Terminal. If a different shell opens, use the arrow next to the plus and choose Bash. Enter the command below and press Enter.',
       ],
     ],
     example: 'echo "$BASH_VERSION"',
@@ -227,8 +223,8 @@ export const lessons: Entry[] = [
       'BASH_VERSION names a variable that stores the Bash version. Here the dollar sign retrieves its value. Version numbers can differ. If the line is blank, check the terminal profile.',
     ],
     task: [
-      'Сначала проверьте версию в тренажёре. Затем в терминале VS Code выполните ту же команду и отдельно uname -s. Ожидайте непустую версию и Linux.',
-      'Check the version in the simulator. Then repeat in VS Code and run uname -s separately. Look for a nonempty version and Linux.',
+      'Повторите в тренажёре команду проверки версии Bash. Заново запускать Codespaces для этого не нужно.',
+      'Repeat the Bash version check in the simulator. You can leave your codespace stopped.',
     ],
     command: 'echo "$BASH_VERSION"',
     hint: [
@@ -240,18 +236,18 @@ export const lessons: Entry[] = [
       'Single quotes print the text literally. Check capitalization and the underscore.',
     ],
     question: [
-      'Редактор открыт в Codespaces на ноутбуке Windows. Какую систему характеризует вывод uname -s в этом терминале?',
-      'You open Codespaces on a Windows laptop. Which system does uname -s in that terminal describe?',
+      'Занятие окончено. Как сразу остановить расход вычислительной квоты и завтра продолжить с сохранёнными файлами?',
+      'Class is over. How can you stop compute usage now and resume with saved files tomorrow?',
     ],
     options: [
-      ['Ноутбук', 'The laptop'],
-      ['Удалённую среду', 'The remote environment'],
-      ['Браузер', 'The browser'],
+      ['Закрыть терминал и вкладку VS Code', 'Close the terminal and VS Code tab'],
+      ['Сохранить файлы и выбрать Stop codespace', 'Save the files and choose Stop codespace'],
+      ['Выбрать Delete и создать новую среду', 'Select Delete and create a new codespace'],
     ],
     correct: 1,
     why: [
-      'Место выполнения задаёт подключение терминала. После занятия откройте список Codespaces, рядом со средой выберите … → Stop codespace.',
-      'The terminal connection determines where commands run. After class, go to the list of codespaces and select … → Stop codespace beside your environment.',
+      'Stop codespace останавливает вычисления. Закрытая вкладка может оставить среду запущенной, а Delete удаляет локальные файлы среды. Хранение после остановки продолжает учитываться.',
+      'Stop codespace ends compute usage while storage still counts. Closing the tab can leave the environment running. Delete removes local files from the codespace.',
     ],
     source: [
       'GitHub Docs · Codespaces',
