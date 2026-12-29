@@ -1,3 +1,4 @@
+import { ids, title as lessonTitle } from '../data/firstLaunch';
 import React from 'react';
 import { ArrowLeft, Eye, SlidersHorizontal } from 'lucide-react';
 import type { Journal } from '../lib/progress';
@@ -92,7 +93,12 @@ export default function Visibility({ journal, t, today, preview, onChange }: Pro
                 return (
                   <div className="flex split" key={i}>
                     <span>
-                      {q.date} · {m ? t(m.title[0], m.title[1]) : q.id}
+                      {q.date} ·{' '}
+                      {m
+                        ? t(m.title[0], m.title[1])
+                        : ids.includes(q.id)
+                          ? t(...lessonTitle(ids.indexOf(q.id)))
+                          : q.id}
                     </span>
                     <b>{q.scorePercent}%</b>
                   </div>

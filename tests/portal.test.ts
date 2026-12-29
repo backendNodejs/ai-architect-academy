@@ -52,6 +52,9 @@ test('Public portal only links to the author from home. No personal data.', asyn
   assert.equal(doc.querySelector('.log'), null);
   for (const page of [
     'course',
+    'workload',
+    'outline/04.02',
+    'examples',
     'labs',
     'guide',
     'projects',
@@ -67,6 +70,28 @@ test('Public portal only links to the author from home. No personal data.', asyn
   await go('module/01');
   await click('button.choice');
   assert.equal(w.localStorage.getItem('academy.v2.progress'), null);
+});
+
+test('Personal schedule survives remount with no owner journal or account', async () => {
+  await go('workload');
+  const select = doc.querySelector<HTMLSelectElement>('select[name="hours"]')!;
+  assert.equal(select.value, '3');
+  await act(async () => {
+    select.value = '4';
+    select.dispatchEvent(new w.Event('change', { bubbles: true }));
+  });
+  assert.equal(JSON.parse(w.localStorage.getItem('academy.v2.workload')!).hours, 4);
+  assert.equal(w.localStorage.getItem('academy.v2.progress'), null);
+  await act(async () => root.render(createElement(Portal, { key: 'public2' })));
+  assert.equal(doc.querySelector<HTMLSelectElement>('select[name="hours"]')?.value, '4');
+  await go('home');
+  assert.match(doc.querySelector('.paceCard')?.textContent ?? '', /24/);
+  await go('workload');
+  await click('button.link');
+  assert.equal(doc.querySelector<HTMLSelectElement>('select[name="hours"]')?.value, '3');
+  await go('outline/04.02');
+  assert.equal(doc.querySelectorAll('.topic').length, 30);
+  assert.match(doc.querySelector('h1')!.textContent!, /Apidog/);
 });
 test('Local preview can read bilingually, answer, record progress and navigate back', async () => {
   await go('home');

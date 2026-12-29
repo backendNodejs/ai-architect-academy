@@ -1,5 +1,11 @@
+import FirstLaunch, { finished } from './FirstLaunch';
+import { ids, route as lessonRoute, title as lessonTitle } from '../data/firstLaunch';
+import { Planner, PaceCard } from './Workload';
+import { Catalog, Outline } from './Catalog';
+import { base, parseWorkload, core, type Workload } from '../lib/workload';
 import React, { useEffect, useState } from 'react';
 import {
+  CalendarClock,
   LayoutGrid,
   BookOpen,
   FolderClosed,
@@ -56,8 +62,8 @@ function write(key: string, value: string) {
     return false;
   }
 }
-const routes = ['home', 'course', 'projects', 'labs', 'guide'];
-const glyphs = [LayoutGrid, BookOpen, FolderClosed, FlaskConical, Lightbulb];
+const routes = ['home', 'course', 'workload', 'projects', 'labs', 'guide'];
+const glyphs = [LayoutGrid, BookOpen, CalendarClock, FolderClosed, FlaskConical, Lightbulb];
 function Header({
   view,
   english,
@@ -76,11 +82,16 @@ function Header({
   const labels = [
     t('Обзор', 'Overview'),
     t('Программа', 'Curriculum'),
+    t('Нагрузка', 'Schedule'),
     t('Проекты', 'Projects'),
     t('Лаборатории', 'Labs'),
     t('Памятка', 'Guide'),
   ];
-  const tab = view === 'module' ? 'course' : view === 'project' ? 'projects' : view;
+  const tab = ['module', 'outline', 'examples', 'lesson'].includes(view)
+    ? 'course'
+    : view === 'project'
+      ? 'projects'
+      : view;
   return (
     <header className="top">
       <div className="bar flex split">
@@ -151,7 +162,7 @@ function Row({
         <small>
           {cap
             ? t('Итоговая работа', 'Final project')
-            : (project ? t('Проект ', 'Project ') : t('Модуль ', 'Module ')) + item.id}
+            : (project ? t('Проект ', 'Project ') : t('Пример ', 'Sample ')) + item.id}
           {!project && lessons[item.id] ? ' · ' + t('Урок и тест', 'Lesson and quiz') : ''}
         </small>
       </span>
@@ -168,7 +179,7 @@ function Row({
     </a>
   );
 }
-function Curriculum({ t, journal }: { t: Translate; journal: Journal }) {
+function SampleArchive({ t, journal }: { t: Translate; journal: Journal }) {
   const [query, search] = useState('');
   const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
   const q = norm(query.trim()),
@@ -203,7 +214,7 @@ function Curriculum({ t, journal }: { t: Translate; journal: Journal }) {
   return (
     <>
       <div className="heading flex split wrap">
-        <h1>{t('Программа', 'Curriculum')}</h1>
+        <h1>{t('Демонстрационные задания · 0.2', 'Sample exercises · 0.2')}</h1>
         <label className="search">
           <Search />
           <input
@@ -216,6 +227,15 @@ function Curriculum({ t, journal }: { t: Translate; journal: Journal }) {
         </label>
       </div>
       <div className="stack">
+        <a className="link" href="#course">
+          ← {t('К программе', 'Curriculum')}
+        </a>
+        <p className="hint">
+          {t(
+            'Архив пробных заданий со старой нумерацией. Отметки в архиве не засчитываются за курсы новой программы.',
+            'Previous tasks use legacy numbering. Their completion does not count towards new courses.',
+          )}
+        </p>
         {found ? sections : <p>{t('Совпадений нет. Попробуйте «RAG».', 'No matches. Try “RAG”.')}</p>}
       </div>
     </>
@@ -230,12 +250,12 @@ function Guide({ t, personal }: { t: Translate; personal: boolean }) {
           <h2>{t('Как заниматься', 'How to study')}</h2>
           <p>
             {t(
-              'Откройте модуль и прочитайте указанные разделы первоисточников. Воспроизведите пример, закройте подсказку и измените одно условие. Проверьте обычный случай и ошибку. В конце этапа выполните мини-проект.',
-              'Read the linked sections, run an example, then hide the solution and change one condition. Check both success and failure. Complete a mini project at the end of each stage.',
+              'Выберите нагрузку и откройте курс. Сейчас доступны план, темы, практика и критерии проверки. Начните с «Первого запуска» на главной. Прочитайте объяснение, наберите команду в тренажёре и ответьте на вопрос. После седьмого урока выполните практику в Linux. Четыре демонстрационных примера с тестами доступны отдельно.',
+              'Choose your schedule, then open a course. Topics, practice briefs and assessment criteria are available in Russian. Start with First launch on the dashboard. Read, type a command, answer the question and finish with real Linux practice. Four sample exercises with quizzes are separate.',
             )}
           </p>
-          <a className="link" href="#module/01">
-            {t('К первому модулю', 'First module')}
+          <a className="link" href={lessonRoute(0)}>
+            {t('К первому уроку', 'First lesson')}
             <ArrowRight />
           </a>
         </section>
@@ -293,7 +313,7 @@ function Labs({ t, index }: { t: Translate; index: string }) {
             <p>{t(lab.description[0], lab.description[1])}</p>
             <div className="flex wrap">
               <External label={t('Открыть сервис', 'Open service')} url={lab.url} />
-              <a className="secondary" href={['#module/01', '#module/12', '#project/11'][i]}>
+              <a className="secondary" href={[lessonRoute(3), '#module/12', '#project/11'][i]}>
                 {t('К заданию', 'View assignment')}
                 <ArrowRight />
               </a>
@@ -311,21 +331,10 @@ type Personal = {
   save?: (act: Action) => void;
   today: string;
   art: string;
+  plan: Workload;
   authorHref: string;
 };
-function Dashboard({ t, journal, save, today, art, authorHref }: Personal) {
-  const n = completed(journal.modules),
-    p = completed(journal.projects);
-  const upcoming =
-    modules.find((m) => journal.modules[m.id] === 'in_progress') ??
-    modules.find((m) => journal.modules[m.id] !== 'completed');
-  const proj = projects.find((m) => journal.projects[m.id] !== 'completed') ?? capstone;
-  const next = upcoming ?? proj;
-  const current = upcoming
-    ? stageFor(upcoming.id)
-    : proj === capstone
-      ? 7
-      : projectStages[Number(proj.id) - 1];
+function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal) {
   const quizzes = Object.entries(journal.days)
     .sort(([a], [b]) => b.localeCompare(a))
     .flatMap(([date, d]) =>
@@ -334,8 +343,15 @@ function Dashboard({ t, journal, save, today, art, authorHref }: Personal) {
         .reverse()
         .map((v) => ({ ...v, date })),
     );
-  const pct = Math.round((n * 100) / modules.length);
-  const target = upcoming ? '#module/' + next.id : '#project/' + next.id;
+  const complete = finished(journal);
+  const resume = ids.findIndex((id) => !complete.has(id));
+  const demos = completed(journal.modules);
+  const scoreTitle = (id: string) => {
+    const n = ids.indexOf(id);
+    if (n >= 0) return t(...lessonTitle(n));
+    const m = modules.find((m) => m.id === id);
+    return m ? t(m.title[0], m.title[1]) : id;
+  };
   const recent = save ? quizzes.slice(0, 3) : [];
   return (
     <>
@@ -371,44 +387,36 @@ function Dashboard({ t, journal, save, today, art, authorHref }: Personal) {
           <div className="over flex wrap">
             <span className="tag">AI Engineer</span>
             <span>
-              {t('Этап ', 'Stage ')}
-              {current + 1}　/　
-              {next === capstone
-                ? t('Диплом', 'Capstone')
-                : (upcoming ? t('Модуль ', 'Module ') : t('Проект ', 'Project ')) + next.id}
+              {t('Первый запуск', 'First launch') +
+                ' · ' +
+                (save ? complete.size + '/' + ids.length : ids.length + t(' уроков', ' lessons'))}
             </span>
           </div>
-          <h2>{t(next.title[0], next.title[1])}</h2>
-          <a className="primary white" href={target}>
-            {n === 0 && journal.modules[next.id] !== 'in_progress'
-              ? t('Начать обучение', 'Start learning')
-              : t('Продолжить', 'Continue')}{' '}
+          <h2>{t(core[0].title, 'Linux and command line basics')}</h2>
+          <a className="primary white" href={lessonRoute(resume === -1 ? ids.length - 1 : resume)}>
+            {resume < 0
+              ? t('К итоговой практике', 'Final practice')
+              : complete.size
+                ? t('Продолжить', 'Continue')
+                : t('Начать первый урок', 'Start first lesson')}{' '}
             <ArrowRight />
           </a>
         </section>
         <section className="card progressBox stack">
-          <h2>{save ? t('Прогресс курса', 'Course progress') : t('Структура курса', 'Course structure')}</h2>
+          <h2>{t('Структура программы', 'Curriculum')}</h2>
           <div className="flex split prog">
-            {save ? (
-              <div
-                className="ring"
-                style={{ background: 'conic-gradient(var(--a) ' + pct + '%,var(--square) 0)' }}
-              >
-                <b>{pct}%</b>
-              </div>
-            ) : (
-              <div className="tile big">
-                <Layers3 />
-              </div>
-            )}
+            <div className="tile big">
+              <Layers3 />
+            </div>
             <div className="fill stack stats">
-              {[t('Модули', 'Modules'), t('Проекты', 'Projects'), t('Диплом', 'Capstone')].map((k, i) => (
+              {[
+                t('Курсы', 'Courses'),
+                t('Темы уроков', 'Lesson topics'),
+                t('Мини-проекты', 'Mini projects'),
+              ].map((k, i) => (
                 <div className="flex split" key={i}>
                   <span>{k}</span>
-                  <b>
-                    {save ? [n, p, Number(journal.capstone === 'completed')][i] + ' / ' : ''}
-                    {[modules.length, projects.length, 1][i]}
-                  </b>
+                  <b>{[core.length, 1095, projects.length][i]}</b>
                 </div>
               ))}
             </div>
@@ -419,14 +427,15 @@ function Dashboard({ t, journal, save, today, art, authorHref }: Personal) {
           </a>
         </section>
       </div>
+      <PaceCard t={t} plan={plan} />
       {save && <Calendar journal={journal} today={today} t={t} save={save} />}
       <div className="lower">
         <section className="card">
           <div className="flex split">
             <h2>
-              {save ? t('Последние тесты', 'Recent quizzes') : t('Уроки с практикой', 'Hands-on lessons')}
+              {save ? t('Последние тесты', 'Recent quizzes') : t('Примеры с тестами', 'Sample quizzes')}
             </h2>
-            <a className="link" href={save ? '#tests' : '#course'}>
+            <a className="link" href={save ? '#tests' : '#examples'}>
               {t('Все', 'All')}
               <ArrowRight />
             </a>
@@ -441,12 +450,12 @@ function Dashboard({ t, journal, save, today, art, authorHref }: Personal) {
           )}
           {recent.length
             ? recent.map((q, i) => (
-                <a key={i} href={'#module/' + q.id} className="item">
+                <a key={i} href={ids.includes(q.id) ? '#lesson/' + q.id : '#module/' + q.id} className="item">
                   <span className="tile">
                     <ClipboardCheck />
                   </span>
                   <span className="fill">
-                    {t(modules[+q.id - 1].title[0], modules[+q.id - 1].title[1])}
+                    {scoreTitle(q.id)}
                     <small>{q.date}</small>
                   </span>
                   <b>{q.scorePercent}%</b>
@@ -454,8 +463,18 @@ function Dashboard({ t, journal, save, today, art, authorHref }: Personal) {
               ))
             : modules
                 .filter((m) => lessons[m.id])
-                .slice(0, 3)
+                .slice(0, 4)
                 .map((m) => <Row key={m.id} item={m} t={t} journal={journal} />)}
+          {save && (
+            <a className="flex borderTop demoSummary" href="#examples">
+              <span>
+                {t('Выполнено демозаданий', 'Sample tasks completed')} · {demos}/{modules.length}
+              </span>
+              <b className="ring" style={{ width: 42, height: 42, fontSize: 13 }}>
+                {Math.round((demos * 100) / modules.length)}%
+              </b>
+            </a>
+          )}
         </section>
         <section className="card">
           <div className="flex split">
@@ -489,6 +508,8 @@ function Dashboard({ t, journal, save, today, art, authorHref }: Personal) {
 
 type Props = { personal?: boolean; art?: string; orion?: string };
 export default function Portal({ personal = false, art = './terminal.svg', orion }: Props) {
+  const [plan, setPlan] = useState<Workload>(base),
+    [saved, setSaved] = useState(true);
   const [route, navigate] = useState('home'),
     [english, setEnglish] = useState(false),
     [dark, setDark] = useState(false),
@@ -502,6 +523,7 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
       navigate(location.hash.slice(1) || 'home');
       window.scrollTo(0, 0);
     };
+    setPlan(parseWorkload(read('workload')));
     setEnglish(read('ui') === 'en');
     setDark(read('theme') === 'dark');
     const chosen = read('mode');
@@ -565,6 +587,7 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
         )}
         {route === 'home' ? (
           <Dashboard
+            plan={plan}
             t={t}
             journal={journal}
             today={today}
@@ -581,7 +604,34 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
             onChange={(sharing) => persist({ ...journal, sharing })}
           />
         ) : view === 'course' ? (
-          <Curriculum t={t} journal={journal} />
+          <Catalog t={t} plan={plan} />
+        ) : view === 'workload' ? (
+          <Planner
+            t={t}
+            saved={saved}
+            plan={plan}
+            change={(w) => {
+              setPlan(w);
+              setSaved(write('workload', JSON.stringify(w)));
+            }}
+          />
+        ) : view === 'lesson' ? (
+          <FirstLaunch
+            key={id}
+            id={id}
+            t={t}
+            mode={mode}
+            changeMode={(m) => {
+              write('mode', m);
+              setMode(m);
+            }}
+            journal={journal}
+            save={save}
+          />
+        ) : view === 'outline' ? (
+          <Outline key={id} id={id} t={t} />
+        ) : view === 'examples' ? (
+          <SampleArchive t={t} journal={journal} />
         ) : view === 'projects' ? (
           <>
             <h1 className="heading">{t('Проекты', 'Projects')}</h1>
@@ -612,7 +662,33 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
         ) : view === 'tests' && personal ? (
           <>
             <h1 className="heading">{t('Результаты тестов', 'Quiz scores')}</h1>
+            <p className="hint">
+              {t(
+                'Каждый ответ в разделе «Первый запуск» записывается отдельно. Прогноз нагрузки не меняется.',
+                'Each First launch answer is recorded separately. Scores do not change your schedule forecast.',
+              )}
+            </p>
             <div className="card">
+              {ids.map((key, i) => (
+                <section key={key}>
+                  <a className="item" href={lessonRoute(i)}>
+                    {key} · {t(...lessonTitle(i))}
+                    <ArrowRight />
+                  </a>
+                  {Object.entries(journal.days)
+                    .sort(([a], [b]) => b.localeCompare(a))
+                    .flatMap(([date, d]) =>
+                      d.quizAttempts
+                        .filter((q) => q.id === key)
+                        .map((q, n) => (
+                          <p key={date + n}>
+                            {date} · {q.scorePercent}%
+                          </p>
+                        )),
+                    )}
+                </section>
+              ))}
+              <h2>{t('Демонстрационные задания', 'Sample exercises')}</h2>
               {modules
                 .filter((m) => lessons[m.id])
                 .map((m) => (

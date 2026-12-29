@@ -1002,3 +1002,453 @@
 .aca .study li + li {
   margin-top: 10px;
 }
+.aca .paceCard {
+  margin-top: 20px;
+  gap: 16px;
+  padding: 17px 24px;
+  flex-wrap: wrap;
+}
+.aca .paceCard:hover {
+  border-color: var(--a);
+}
+.aca .paceCard .tile {
+  width: 44px;
+  height: 44px;
+}
+.aca .paceCard small {
+  display: block;
+}
+.aca .finishLabel {
+  margin-right: 15px;
+}
+.aca .paceCard .secondary {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.aca .planner {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 20px;
+}
+.aca .paceInputs,
+.aca .metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.aca .paceInputs label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.aca .paceInputs select {
+  display: block;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 5px;
+}
+.aca .paceInputs select:focus-visible {
+  outline: 2px solid var(--a);
+}
+.aca .forecast {
+  background: linear-gradient(125deg, #181739, #343183);
+  color: white;
+  align-content: center;
+  border: none;
+}
+.aca .forecast h2 {
+  color: #fff;
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.14;
+}
+.aca .forecast .tag {
+  background: #ffffff1a;
+  color: white;
+}
+.aca .metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid #ffffff36;
+  padding: 13px 0;
+}
+.aca .metrics b {
+  font-size: 23px;
+  display: block;
+}
+.aca .metrics small {
+  color: #dedbff;
+}
+.aca .paceTrack {
+  height: 8px;
+  background: #ffffff36;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.aca .paceTrack div {
+  height: 100%;
+  background: #79e3bc;
+  border-radius: 12px;
+}
+.aca .forecast .link {
+  color: #c3ffe6;
+  max-width: 100%;
+  white-space: normal;
+}
+.aca .forecast .link:hover {
+  color: white;
+  text-decoration: underline;
+}
+.aca .paceSection {
+  margin-top: 20px;
+}
+.aca .catalog .paceCard {
+  margin: 0;
+}
+.aca .catalog .tag,
+.aca .paceSection .tag {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.aca .topic {
+  display: flex;
+  gap: 15px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.aca .topic small {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.aca .exercise {
+  background: var(--tint);
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+.aca .outline .link {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.aca .outline .exercise + .flex {
+  margin-top: 14px;
+}
+.aca .outline summary {
+  overflow-wrap: anywhere;
+}
+.aca .outline h1 {
+  overflow-wrap: anywhere;
+  font-size: clamp(23px, 2.4vw, 31px);
+}
+.aca .demoSummary {
+  margin-top: 16px;
+  justify-content: space-between;
+}
+.aca .demoSummary span {
+  flex: 1;
+}
+@media (min-width: 946px) and (max-width: 1220px) {
+  .aca .navlink {
+    padding: 9px 8px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .aca .navlink svg {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .aca .planner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .aca .finishLabel {
+    margin: 0;
+  }
+  .aca .paceSection,
+  .aca .paceCard {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 630px) {
+  .aca .paceCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    padding: 17px;
+    gap: 12px;
+  }
+  .aca .paceCard .tile {
+    display: none;
+  }
+  .aca .paceCard .fill {
+    grid-column: span 2;
+  }
+  .aca .paceInputs {
+    gap: 12px;
+  }
+  .aca .paceInputs select {
+    padding: 9px 6px;
+  }
+  .aca .paceInputs label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .aca .metrics {
+    gap: 8px;
+  }
+  .aca .metrics b {
+    font-size: 20px;
+  }
+  .aca .paceSection .item {
+    flex-wrap: wrap;
+  }
+  .aca .paceSection .item > small {
+    width: 100%;
+    padding-left: 56px;
+  }
+}
+@media (max-width: 390px) {
+  .aca .paceInputs,
+  .aca .paceCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aca .paceCard .fill {
+    grid-column: auto;
+  }
+  .aca .metrics small {
+    font-size: 12px;
+  }
+}
+.aca .openLesson {
+  color: var(--a);
+  font-weight: 600;
+}
+.aca .openLesson:hover span {
+  text-decoration: underline;
+}
+.launchLayout {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.aca .launchLayout aside {
+  position: sticky;
+  top: 15px;
+  padding: 20px;
+}
+.launchLayout nav {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+}
+.aca .launchLayout nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 10px;
+}
+.launchLayout nav a span {
+  font-weight: 600;
+  font-size: 13px;
+  width: 19px;
+  flex-shrink: 0;
+  text-align: center;
+  color: var(--muted);
+}
+.aca .launchLayout nav [aria-current='step'] {
+  background: var(--tint);
+  font-weight: 600;
+  color: var(--a);
+}
+.launchLayout nav a svg {
+  color: var(--green);
+}
+.aca .launchLayout .card.stack {
+  padding: clamp(18px, 3vw, 36px);
+  line-height: 1.65;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.aca .launchLayout h1 {
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.2;
+}
+.aca .launchLayout h2 {
+  font-size: 20px;
+}
+.launchGoal {
+  background: var(--tint);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+.launchLayout summary {
+  cursor: pointer;
+  color: var(--a);
+  font-size: 15px;
+  font-weight: 600;
+}
+.launchLayout details {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.aca .launchLayout details > * + * {
+  margin-top: 12px;
+}
+.aca .launchLayout a.link {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.aca .launchCode {
+  padding: 18px;
+  border-radius: 14px;
+  color: #eef3ff;
+  background: #161c32;
+  line-height: 1.55;
+}
+.aca .launchCode :is(label, small) {
+  color: #c3cae2;
+  font-size: 14px;
+}
+.aca .launchCode :is(code, pre, samp) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: none;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  font:
+    15px/1.6 ui-monospace,
+    monospace;
+}
+.aca .launchCode samp {
+  color: #8ae5c7;
+}
+.aca .launchCode pre + small {
+  display: block;
+  margin-top: 12px;
+}
+.aca .launchInput {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.launchInput span {
+  color: #99eacf;
+}
+.aca .launchInput input {
+  min-width: 0;
+  width: 10ch;
+  flex: 1;
+  background: #0d1225;
+  color: white;
+  border: 1px solid #6e7c9f;
+  padding: 10px;
+  border-radius: 8px;
+  font: 16px/1.4 monospace;
+}
+.aca .launchInput button {
+  background: #d6d1ff;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #241e4a;
+  padding: 11px 14px;
+  font-size: 14px;
+}
+.aca .launchInput button:not(:disabled):hover {
+  background: white;
+  color: #211760;
+}
+.aca .launchInput button:disabled {
+  opacity: 0.7;
+}
+.aca .launchQuiz .answer {
+  width: 100%;
+  justify-content: flex-start;
+  align-items: baseline;
+  line-height: 1.55;
+  white-space: normal;
+}
+.aca .launchQuiz .correct {
+  border: 2px solid var(--green);
+  background: var(--pale);
+  color: var(--green);
+}
+.aca .launchQuiz .wrong {
+  border: 2px solid #d05552;
+}
+.aca .realLab ol {
+  padding-left: 22px;
+}
+@media (max-width: 850px) {
+  .launchLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .aca .launchLayout aside {
+    position: static;
+    padding: 13px;
+  }
+  .aca .launchLayout aside b {
+    display: none;
+  }
+  .aca .launchLayout nav {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+    margin: 0;
+  }
+  .aca .launchLayout nav a {
+    display: grid;
+    place-items: center;
+    padding: 9px 0;
+    font-size: 0;
+    gap: 0;
+    line-height: 1.5;
+  }
+  .aca .launchLayout nav a span {
+    font-size: 15px;
+  }
+}
+@media (max-width: 520px) {
+  .aca .launchInput button {
+    width: 100%;
+    text-align: center;
+  }
+  .aca .launchCode {
+    padding: 13px;
+  }
+}
+.aca .quotaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+.aca .quotaGrid label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.aca .quotaGrid :is(select, input) {
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+}
+.aca .quotaCalc output {
+  display: block;
+  background: var(--tint);
+  border-radius: 10px;
+  padding: 12px 16px;
+}

@@ -68,6 +68,7 @@ export function streak(days: Journal['days'], end: string) {
   return length;
 }
 export type Action =
+  | { type: 'lesson'; id: string; score: 0 | 100 }
   | { type: 'quiz'; id: string; score: number }
   | { type: 'time'; minutes: number; date: string; project?: string }
   | { type: 'modules' | 'projects' | 'capstone'; id: string; value: Status };
@@ -89,6 +90,13 @@ export function record(source: Journal, action: Action, today: string): Journal 
         throw Error('minutes');
       day.minutes += action.minutes;
       if (action.project) project(action.project);
+      break;
+    case 'lesson':
+      day.quizAttempts.push({ id: action.id, scorePercent: action.score });
+      if (action.score === 100) {
+        add(day.lessons, action.id);
+        add(day.exercises, action.id);
+      }
       break;
     case 'quiz':
       day.quizAttempts.push({ id: action.id, scorePercent: action.score });
