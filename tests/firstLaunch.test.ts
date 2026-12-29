@@ -69,7 +69,7 @@ test('First launch accepts the practice command, supports a retry and resumes fr
   };
   await act(async () => root.render(createElement(Portal, { personal: true })));
   await go('#outline/01.01');
-  assert.equal(doc.querySelectorAll('.openLesson').length, 7);
+  assert.equal(doc.querySelectorAll('.openLesson').length, 14);
   await go(route(0));
   await click('.tabs button:nth-child(2)');
   assert(one('article h1 .paired'));
@@ -88,7 +88,7 @@ test('First launch accepts the practice command, supports a retry and resumes fr
   await go('#tests');
   assert.match(one('main').textContent!, /100%/);
   await go(route(3));
-  const links = [...doc.querySelectorAll('article a')].map((a) => a.getAttribute('href'));
+  const links = [...doc.querySelectorAll('article a.link')].map((a) => a.getAttribute('href'));
   assert.equal(links[0], 'https://github.com/settings/billing');
   assert.equal(links[1], 'https://github.com/codespaces');
   const config = JSON.parse(one('.ubuntuLab code').textContent!);

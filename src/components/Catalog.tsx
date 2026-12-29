@@ -1,4 +1,4 @@
-import { unit, route as lessonRoute } from '../data/firstLaunch';
+import { ids } from '../data/available';
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronRight, GraduationCap, Search } from 'lucide-react';
 import type { Translate } from '../lib/course';
@@ -79,8 +79,8 @@ export function Catalog({ t, plan }: { t: Translate; plan: Workload }) {
       <div className="stack catalog">
         <p>
           {t(
-            '62 курса · 223 модуля · 1 095 тем. Отдельно доступны 12 факультативов. В разделе 01.01.01 уже доступны семь уроков Linux. Остальные разделы представлены планами.',
-            '62 courses · 223 modules · 1,095 planned topics. Plus 12 electives. Outlines are in Russian. Seven Linux lessons are available in 01.01.01. The other units are outlines.',
+            '62 курса · 223 модуля · 1 095 тем. Отдельно доступны 12 факультативов. Доступны 14 уроков Linux в разделах «Первый запуск» и «Навигация». Остальные разделы представлены планами.',
+            '62 courses · 223 modules · 1,095 planned topics. Plus 12 electives. Outlines are in Russian. 14 Linux lessons are available in First launch and Navigation. The other units are outlines.',
           )}
         </p>
         <PaceCard t={t} plan={plan} />
@@ -158,7 +158,7 @@ export function Outline({ t, id }: { t: Translate; id: string }) {
           <h2>{t('Темы и практика', 'Topics and practice')}</h2>
           <small>
             {c.id === '01.01'
-              ? t('Доступны 7 уроков «Первого запуска»', '7 First launch lessons available')
+              ? t('Доступны 14 уроков в двух разделах', '14 lessons in two units available')
               : t('Полные уроки ещё готовятся', 'Full lessons in preparation')}
           </small>
         </div>
@@ -177,8 +177,8 @@ export function Outline({ t, id }: { t: Translate; id: string }) {
             </summary>
             <div lang="ru">
               {u.lessons.map((l, i) =>
-                u.id === unit.id ? (
-                  <a key={i} href={lessonRoute(i)} className="topic openLesson">
+                ids.includes(lessonNumber(u.id, i)) ? (
+                  <a key={i} href={'#lesson/' + lessonNumber(u.id, i)} className="topic openLesson">
                     <small>{lessonNumber(u.id, i)}</small>
                     <span className="fill">{l}</span>
                     <ArrowRight />
