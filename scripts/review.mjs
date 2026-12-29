@@ -3,9 +3,12 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const art = 'data:image/svg+xml;base64,' + readFileSync('static/terminal.svg').toString('base64');
 const orion = 'data:image/jpeg;base64,' + readFileSync('static/orion.jpg').toString('base64');
 const guideShots = Object.fromEntries(
-  ['quota', 'stop'].map((kind) => [
+  ['quota', 'stop', 'clone', 'issues', 'pr', 'review'].map((kind) => [
     kind,
-    'data:image/png;base64,' + readFileSync('static/codespaces-' + kind + '.png').toString('base64'),
+    'data:image/png;base64,' +
+      readFileSync(
+        (['quota', 'stop'].includes(kind) ? 'static/codespaces-' : 'static/guide-') + kind + '.png',
+      ).toString('base64'),
   ]),
 );
 const { outputFiles } = await build({

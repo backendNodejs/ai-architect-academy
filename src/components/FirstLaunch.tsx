@@ -1,3 +1,5 @@
+import { FillPractice, Lab } from './Workshop';
+import { LessonShot } from './GuideShot';
 import { BeforeLaunch, AfterLaunch } from './CodespacesGuide';
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Terminal } from 'lucide-react';
@@ -38,6 +40,8 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
   const { entry: lesson, group, index } = available[i];
   const unit = group.unit,
     nav = unit.id === navigation.id;
+  const workshop = 'blank' in lesson;
+  const courseEnd = group !== available[i + 1]?.group && id.slice(0, 5) !== ids[i + 1]?.slice(0, 5);
   const last = index === group.entries.length - 1,
     ok = choice === lesson.correct;
   const pair = ([ru, en]: Pair) => (
@@ -121,18 +125,29 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
                 {id === '01.01.01.04' && n === 0 && <BeforeLaunch t={t} pair={pair} />}
               </React.Fragment>
             ))}
+            <LessonShot id={id} t={t} />
             <h2>{t('Разбор примера', 'Worked example')}</h2>
             <div className="launchCode">
-              <small>{t('Введите', 'Type')}</small>
+              <small>{workshop ? t('Пример', 'Example') : t('Введите', 'Type')}</small>
               <pre>
                 <code>{lesson.example}</code>
               </pre>
-              <small>{t('Пример вывода', 'Sample output')}</small>
+              <small>
+                {workshop ? t('Пример результата', 'Sample result') : t('Пример вывода', 'Sample output')}
+              </small>
               <pre>
                 <samp>{lesson.result}</samp>
               </pre>
             </div>
             <p>{pair(lesson.read)}</p>
+            {workshop && (
+              <small>
+                {t(
+                  'Пример показан для разбора. Команды для самостоятельного запуска и исходные данные — в конце раздела.',
+                  'Study the example here. Find runnable practice and sample data at the end of the unit.',
+                )}
+              </small>
+            )}
             {id === '01.01.01.04' && <AfterLaunch t={t} pair={pair} />}
             <details>
               <summary>{t('Сравнить перевод с источником', 'Compare with the source')}</summary>
@@ -162,7 +177,9 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               <Terminal /> {t('Попробуйте сами', 'Try it yourself')}
             </h2>
             <p>{pair(lesson.task)}</p>
-            {nav ? (
+            {'blank' in lesson ? (
+              <FillPractice entry={lesson} t={t} pair={pair} onSuccess={() => solve(true)} />
+            ) : nav ? (
               <NavigationPractice t={t} index={index} onSuccess={() => solve(true)} />
             ) : (
               <form onSubmit={submit} className="launchCode">
@@ -212,19 +229,26 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               </form>
             )}
             <small>
-              {t(
-                'Это имитация Bash. Ввод остаётся на странице. Не вводите пароли и личные данные.',
-                'This simulates Bash locally. Do not enter credentials or personal data.',
-              )}
+              {workshop
+                ? t(
+                    'Проверяется фрагмент из примера с учётом регистра. Код не исполняется. Не вводите секреты.',
+                    'Case-sensitive practice checks the missing text only. No code runs. Never enter secrets.',
+                  )
+                : t(
+                    'Это имитация Bash. Ввод остаётся на странице. Не вводите пароли и личные данные.',
+                    'This simulates Bash locally. Do not enter credentials or personal data.',
+                  )}
             </small>
             <details>
               <summary>{t('Подсказка', 'Hint')}</summary>
               {pair(lesson.hint)}
               <details>
                 <summary>
-                  {nav
-                    ? t('Показать шаги с начальной позиции', 'Show steps from the start')
-                    : t('Показать команду', 'Show command')}
+                  {workshop
+                    ? t('Показать решение', 'Show solution')
+                    : nav
+                      ? t('Показать шаги с начальной позиции', 'Show steps from the start')
+                      : t('Показать команду', 'Show command')}
                 </summary>
                 <div className="launchCode">
                   <pre>
@@ -276,8 +300,20 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               )}
             </section>
           )}
+          {'transfer' in lesson && (
+            <section className="card stack extension">
+              <h2>{t('Проверьте себя на другом примере', 'Try a variation')}</h2>
+              <p>{pair(lesson.transfer[0])}</p>
+              <details>
+                <summary>{t('Сравнить с разбором', 'Compare your reasoning')}</summary>
+                <p>{pair(lesson.transfer[1])}</p>
+              </details>
+            </section>
+          )}
           {last && nav && <NavigationLab t={t} />}
-          {last && !nav && (
+          {last && workshop && <Lab id={unit.id} t={t} pair={pair} />}
+          {courseEnd && <Lab id={id.slice(0, 5)} t={t} pair={pair} />}
+          {last && unit.id === '01.01.01' && (
             <section className="card stack realLab">
               <span className="tag">{t('Самостоятельная работа', 'Independent practice')}</span>
               <h2>{t('Проверьте рабочую среду', 'Check your workspace')}</h2>
@@ -344,12 +380,14 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               <ArrowLeft />
               {t('Назад', 'Back')}
             </a>
-            <a className="primary" href={last && nav ? '#outline/01.01.03' : route(i + 1)}>
-              {last
-                ? nav
-                  ? t('План раздела «Файлы и каталоги»', 'Files and directories outline')
-                  : t('Перейти к навигации', 'Start navigation')
-                : t('Следующий урок', 'Next lesson')}
+            <a className="primary" href={ids[i + 1] ? route(i + 1) : '#projects'}>
+              {i === ids.length - 1
+                ? t('К проектам', 'Projects')
+                : courseEnd
+                  ? t('Следующий курс', 'Next course')
+                  : last
+                    ? t('Следующий раздел', 'Next unit')
+                    : t('Следующий урок', 'Next lesson')}
               <ArrowRight />
             </a>
           </div>

@@ -1,30 +1,81 @@
 import React from 'react';
 import type { Translate } from '../lib/course';
 
-type Kind = 'quota' | 'stop';
+const extra = {
+  clone: [
+    'https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository',
+    926,
+    694,
+    'Кнопка копирования HTTPS-адреса в меню Code.',
+    'Copy the HTTPS URL in the Code menu.',
+  ],
+  pr: [
+    'https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request',
+    1000,
+    89,
+    'Кнопка Compare & pull request после отправки ветки.',
+    'Compare & pull request after pushing a branch.',
+  ],
+  issues: [
+    'https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue',
+    1000,
+    80,
+    'Вкладка Issues в репозитории.',
+    'The Issues tab in a repository.',
+  ],
+  review: [
+    'https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request',
+    1000,
+    93,
+    'Вкладка Files changed в запросе на слияние.',
+    'The Files changed tab on a pull request.',
+  ],
+} as const;
+type Kind = 'quota' | 'stop' | keyof typeof extra;
+const shotIds: Record<string, Kind> = {
+  '01.03.03.03': 'clone',
+  '01.04.03.01': 'issues',
+  '01.04.03.02': 'pr',
+  '01.04.03.03': 'review',
+};
+export function LessonShot({ id, t }: { id: string; t: Translate }) {
+  const kind = shotIds[id];
+  return kind ? <GuideShot t={t} kind={kind} /> : null;
+}
 declare const __GUIDE_SHOTS__: Record<Kind, string> | undefined;
 export function GuideShot({ t, kind }: { t: Translate; kind: Kind }) {
+  const shot = kind === 'quota' || kind === 'stop' ? null : extra[kind];
   const src =
-    typeof __GUIDE_SHOTS__ === 'undefined' ? './codespaces-' + kind + '.png' : __GUIDE_SHOTS__[kind];
-  const caption =
-    kind === 'quota'
+    typeof __GUIDE_SHOTS__ === 'undefined'
+      ? (shot ? './guide-' : './codespaces-') + kind + '.png'
+      : __GUIDE_SHOTS__[kind];
+  const caption = shot
+    ? t(shot[3], shot[4])
+    : kind === 'quota'
       ? t(
           'Usage hours и Storage. На снимке пример другого аккаунта.',
           'Usage hours and Storage. Example from another account.',
         )
       : t('В меню … выберите Stop codespace.', 'Select Stop codespace in the … menu.');
-  const source =
-    'https://docs.github.com/en/codespaces/' +
-    (kind === 'quota'
-      ? 'troubleshooting/troubleshooting-included-usage'
-      : 'developing-in-a-codespace/stopping-and-starting-a-codespace');
+  const source = shot
+    ? shot[0]
+    : 'https://docs.github.com/en/codespaces/' +
+      (kind === 'quota'
+        ? 'troubleshooting/troubleshooting-included-usage'
+        : 'developing-in-a-codespace/stopping-and-starting-a-codespace');
   return (
     <figure className="guideShot">
       <details>
         <summary
           aria-label={t('Увеличить или свернуть снимок', 'Expand or collapse screenshot') + ' · ' + caption}
         >
-          <img src={src} alt={caption} loading="lazy" width={1000} height={kind === 'quota' ? 335 : 382} />
+          <img
+            src={src}
+            alt={caption}
+            loading="lazy"
+            width={shot ? shot[1] : 1000}
+            height={shot ? shot[2] : kind === 'quota' ? 335 : 382}
+          />
           <small>{t('Нажмите на снимок для изменения размера', 'Select the screenshot to resize')}</small>
         </summary>
       </details>

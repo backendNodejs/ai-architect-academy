@@ -1,5 +1,5 @@
 import FirstLaunch, { finished } from './FirstLaunch';
-import { ids, route as lessonRoute, title as lessonTitle } from '../data/available';
+import { engineering, courseNames, ids, route as lessonRoute, title as lessonTitle } from '../data/available';
 import { Planner, PaceCard } from './Workload';
 import { Catalog, Outline } from './Catalog';
 import { base, parseWorkload, core, type Workload } from '../lib/workload';
@@ -250,8 +250,8 @@ function Guide({ t, personal }: { t: Translate; personal: boolean }) {
           <h2>{t('Как заниматься', 'How to study')}</h2>
           <p>
             {t(
-              'Выберите нагрузку и откройте курс. Сейчас доступны план, темы, практика и критерии проверки. Начните с «Первого запуска» на главной. Прочитайте объяснение, наберите команду в тренажёре и ответьте на вопрос. В конце каждого раздела выполните самостоятельную работу в Linux. Четыре демонстрационных примера с тестами доступны отдельно.',
-              'Choose your schedule, then open a course. Topics, practice briefs and assessment criteria are available in Russian. Start with First launch on the dashboard. Read, type a command, answer the question and finish each unit with real Linux practice. Four sample exercises with quizzes are separate.',
+              'Выберите нагрузку и откройте курс. В модуле 01 доступны 112 уроков и четыре итоговые работы. Начните с «Первого запуска» на главной. Прочитайте объяснение, выполните упражнение и ответьте на вопрос. В конце каждого раздела выполните самостоятельную работу по инструкции. Четыре демонстрационных примера с тестами доступны отдельно.',
+              'Choose your schedule, then open a course. Module 01 has 112 lessons and four assessments. Start with First launch on the dashboard. Read, practise, answer the question and finish each unit with independent practice. Four sample exercises with quizzes are separate.',
             )}
           </p>
           <a className="link" href={lessonRoute(0)}>
@@ -381,18 +381,33 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
           <span className="tag">2027</span>
         )}
       </div>
+      <nav className="courseJump" aria-label={t('Курсы модуля 01', 'Module 01 courses')}>
+        {engineering.map((c) => {
+          const keys = ids.filter((k) => k.startsWith(c.id + '.'));
+          return (
+            <a className="card" href={'#outline/' + c.id} key={c.id}>
+              <small>{c.id}</small>
+              <b>{courseNames[c.id]}</b>
+              <span>
+                {save ? keys.filter((k) => complete.has(k)).length + '/' : ''}
+                {keys.length}
+              </span>
+            </a>
+          );
+        })}
+      </nav>
       <div className="grid">
         <section className="card hero">
           <img src={art} alt="" className="art" />
           <div className="over flex wrap">
             <span className="tag">AI Engineer</span>
             <span>
-              {t('Linux · практика', 'Linux · practice') +
+              {t('Модуль 01', 'Module 01') +
                 ' · ' +
                 (save ? complete.size + '/' + ids.length : ids.length + t(' уроков', ' lessons'))}
             </span>
           </div>
-          <h2>{t(core[0].title, 'Linux and command line basics')}</h2>
+          <h2>{t('Инженерное окружение', 'Engineering environment')}</h2>
           <a className="primary white" href={lessonRoute(resume === -1 ? ids.length - 1 : resume)}>
             {resume < 0
               ? t('К итоговой практике', 'Final practice')
@@ -401,8 +416,8 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
                 : t('Начать первый урок', 'Start first lesson')}{' '}
             <ArrowRight />
           </a>
-          <a className="jumpNavigation" href="#lesson/01.01.02.01">
-            {t('Открыть «Навигацию»', 'Open Navigation')} →
+          <a className="jumpNavigation" href="#lesson/01.01.03.01">
+            {t('01.01.03 · Файлы и каталоги', '01.01.03 · Files and directories')} →
           </a>
         </section>
         <section className="card progressBox stack">
@@ -552,6 +567,7 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
     if (ready) document.documentElement.lang = english ? 'en' : 'ru';
   }, [ready, english]);
   const [view, id = ''] = route.split('/');
+  const scoreIds = view === 'tests' ? finished(journal) : null;
   if (personal && view === 'author') return <Author english={english} background={orion} />;
   const today = here(journal.timeZone);
   const persist = (next: Journal) => {
@@ -667,29 +683,41 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
             <h1 className="heading">{t('Результаты тестов', 'Quiz scores')}</h1>
             <p className="hint">
               {t(
-                'Ответы по каждому уроку Linux записываются отдельно. Прогноз нагрузки не меняется.',
-                'Each Linux lesson answer is recorded separately. Scores do not change your schedule forecast.',
+                'Откройте курс, чтобы увидеть попытки по каждому уроку. Самостоятельные работы проверяются вручную.',
+                'Open a course to see lesson attempts. Independent work is self-assessed.',
               )}
             </p>
             <div className="card">
-              {ids.map((key, i) => (
-                <section key={key}>
-                  <a className="item" href={lessonRoute(i)}>
-                    {key} · {t(...lessonTitle(i))}
-                    <ArrowRight />
-                  </a>
-                  {Object.entries(journal.days)
-                    .sort(([a], [b]) => b.localeCompare(a))
-                    .flatMap(([date, d]) =>
-                      d.quizAttempts
-                        .filter((q) => q.id === key)
-                        .map((q, n) => (
-                          <p key={date + n}>
-                            {date} · {q.scorePercent}%
-                          </p>
-                        )),
-                    )}
-                </section>
+              {engineering.map((c) => (
+                <details key={c.id} className="scoreGroup">
+                  <summary>
+                    {c.id} · {courseNames[c.id]} ·{' '}
+                    {ids.filter((k) => k.startsWith(c.id + '.') && scoreIds?.has(k)).length}/
+                    {ids.filter((k) => k.startsWith(c.id + '.')).length}
+                  </summary>
+                  {ids.map(
+                    (key, i) =>
+                      key.startsWith(c.id + '.') && (
+                        <section key={key}>
+                          <a className="item" href={lessonRoute(i)}>
+                            {key} · {t(...lessonTitle(i))}
+                            <ArrowRight />
+                          </a>
+                          {Object.entries(journal.days)
+                            .sort(([a], [b]) => b.localeCompare(a))
+                            .flatMap(([date, d]) =>
+                              d.quizAttempts
+                                .filter((q) => q.id === key)
+                                .map((q, n) => (
+                                  <p key={date + n}>
+                                    {date} · {q.scorePercent}%
+                                  </p>
+                                )),
+                            )}
+                        </section>
+                      ),
+                  )}
+                </details>
               ))}
               <h2>{t('Демонстрационные задания', 'Sample exercises')}</h2>
               {modules

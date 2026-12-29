@@ -69,7 +69,7 @@ test('First launch accepts the practice command, supports a retry and resumes fr
   };
   await act(async () => root.render(createElement(Portal, { personal: true })));
   await go('#outline/01.01');
-  assert.equal(doc.querySelectorAll('.openLesson').length, 14);
+  assert.equal(doc.querySelectorAll('.openLesson').length, 44);
   await go(route(0));
   await click('.tabs button:nth-child(2)');
   assert(one('article h1 .paired'));
