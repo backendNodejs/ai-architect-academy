@@ -1,9 +1,11 @@
+import { assessmentRoute } from '../data/assessments';
+import { parallelText, ReadingTabs } from './Reading';
 import { FillPractice, Lab } from './Workshop';
 import { LessonShot } from './GuideShot';
 import { BeforeLaunch, AfterLaunch } from './CodespacesGuide';
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Terminal } from 'lucide-react';
-import type { Translate, Mode, Pair } from '../lib/course';
+import type { Translate, Mode } from '../lib/course';
 import { type Action, type Journal } from '../lib/progress';
 import { responses } from '../data/firstLaunch';
 import { available, ids, title, route } from '../data/available';
@@ -41,19 +43,11 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
   const unit = group.unit,
     nav = unit.id === navigation.id;
   const workshop = 'blank' in lesson;
-  const courseEnd = group !== available[i + 1]?.group && id.slice(0, 5) !== ids[i + 1]?.slice(0, 5);
+  const courseId = unit.id.split('.').slice(0, 2).join('.');
+  const courseEnd = !ids[i + 1]?.startsWith(courseId + '.');
   const last = index === group.entries.length - 1,
     ok = choice === lesson.correct;
-  const pair = ([ru, en]: Pair) => (
-    <span className="pair">
-      {mode !== 'en' && <span lang="ru">{ru}</span>}
-      {mode !== 'ru' && (
-        <span lang="en" className={mode === 'both' ? 'paired' : ''}>
-          {en}
-        </span>
-      )}
-    </span>
-  );
+  const pair = parallelText(mode);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const cmd = input.trim().replace(/[ \t]+/g, ' ');
@@ -75,13 +69,7 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
           <ArrowLeft />
           {t('К плану курса', 'Course outline')}
         </a>
-        <div className="tabs flex">
-          {(['ru', 'both', 'en'] as Mode[]).map((m) => (
-            <button key={m} aria-pressed={mode === m} onClick={() => changeMode(m)}>
-              {m === 'both' ? 'RU + EN' : m.toUpperCase()}
-            </button>
-          ))}
-        </div>
+        <ReadingTabs mode={mode} changeMode={changeMode} />
       </div>
       <div className="launchLayout">
         <aside className="card">
@@ -312,7 +300,6 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
           )}
           {last && nav && <NavigationLab t={t} />}
           {last && workshop && <Lab id={unit.id} t={t} pair={pair} />}
-          {courseEnd && <Lab id={id.slice(0, 5)} t={t} pair={pair} />}
           {last && unit.id === '01.01.01' && (
             <section className="card stack realLab">
               <span className="tag">{t('Самостоятельная работа', 'Independent practice')}</span>
@@ -376,18 +363,25 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
             </section>
           )}
           <div className="flex wrap split">
-            <a className="link" href={i ? route(i - 1) : '#outline/01.01'}>
+            <a
+              className="link"
+              href={
+                i === 0
+                  ? '#outline/01.01'
+                  : ids[i - 1].startsWith(courseId + '.')
+                    ? route(i - 1)
+                    : assessmentRoute(ids[i - 1].split('.').slice(0, 2).join('.'))
+              }
+            >
               <ArrowLeft />
               {t('Назад', 'Back')}
             </a>
-            <a className="primary" href={ids[i + 1] ? route(i + 1) : '#projects'}>
-              {i === ids.length - 1
-                ? t('К проектам', 'Projects')
-                : courseEnd
-                  ? t('Следующий курс', 'Next course')
-                  : last
-                    ? t('Следующий раздел', 'Next unit')
-                    : t('Следующий урок', 'Next lesson')}
+            <a className="primary" href={courseEnd ? assessmentRoute(courseId) : route(i + 1)}>
+              {courseEnd
+                ? t('Итоговая работа', 'Course assessment')
+                : last
+                  ? t('Следующий раздел', 'Next unit')
+                  : t('Следующий урок', 'Next lesson')}
               <ArrowRight />
             </a>
           </div>
