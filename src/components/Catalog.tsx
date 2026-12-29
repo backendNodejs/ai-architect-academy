@@ -1,6 +1,7 @@
+import { assessmentRoute, assessmentTitle } from '../data/assessments';
 import { ids, groups, title } from '../data/available';
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronRight, GraduationCap, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight, GraduationCap, Search, ClipboardCheck } from 'lucide-react';
 import type { Translate } from '../lib/course';
 import { directions, courses, sequence, sampleIds, routeFor, type Workload } from '../lib/workload';
 import { PaceCard } from './Workload';
@@ -18,11 +19,21 @@ const lessonNumber = (id: string, i: number) => id + '.' + String(i + 1).padStar
 export function Catalog({ t, plan }: { t: Translate; plan: Workload }) {
   const [query, search] = useState(''),
     q = norm(query);
+  const finalSearch = q.match(
+    /^(?:итогов(?:ая|ые|ую)?(?: работ[аыу]?)?|(?:course )?assessments?)(?: (.*))?$/,
+  );
   const matches = directions.map((g) => {
     const group = norm(g.ru + ' ' + g.en).includes(q) || q === g.id.toLowerCase();
     const found = courses
       .filter((c) => c.id.startsWith(g.id + '.'))
       .map((c) => {
+        const assignment = assessmentTitle(c.id);
+        if (finalSearch) {
+          const term = finalSearch[1] || '';
+          return norm([c.id, c.title, ...(assignment ?? [])].join(' ')).includes(term)
+            ? { c, unit: null, final: true, assignment }
+            : null;
+        }
         const direct =
           group || norm([c.title, c.skill, c.check].join(' ')).includes(q) || c.id.toLowerCase() === q;
         const unit = direct
@@ -31,7 +42,11 @@ export function Catalog({ t, plan }: { t: Translate; plan: Workload }) {
               (u) =>
                 content(u).includes(q) || u.lessons.some((l, i) => lessonNumber(u.id, i).toLowerCase() === q),
             );
-        return direct || unit ? { c, unit } : null;
+        return direct || unit
+          ? { c, unit, final: false, assignment }
+          : assignment && norm(assignment.join(' ')).includes(q)
+            ? { c, unit: null, final: true, assignment }
+            : null;
       })
       .filter(Boolean);
     return found.length ? (
@@ -43,14 +58,23 @@ export function Catalog({ t, plan }: { t: Translate; plan: Workload }) {
         {found.map(
           (x) =>
             x && (
-              <a className="item" href={'#outline/' + (x.unit?.id || x.c.id)} key={x.c.id}>
+              <a
+                className="item"
+                href={x.final ? assessmentRoute(x.c.id) : '#outline/' + (x.unit?.id || x.c.id)}
+                key={x.c.id}
+              >
                 <b className="tag">{x.c.id}</b>
                 <span className="fill" lang="ru">
+                  {x.final ? t('Итоговая работа · ', 'Course assessment · ') : ''}
                   {x.c.title}
                   <small>
-                    {x.unit
-                      ? x.unit.id + ' · ' + x.unit.title
-                      : x.c.units.length + t(' мод.', ' modules') + ' · ' + x.c.hours + t(' ч', ' h')}
+                    {x.final
+                      ? x.assignment
+                        ? t(...x.assignment)
+                        : t('Краткое задание', 'Brief')
+                      : x.unit
+                        ? x.unit.id + ' · ' + x.unit.title
+                        : x.c.units.length + t(' мод.', ' modules') + ' · ' + x.c.hours + t(' ч', ' h')}
                   </small>
                 </span>
                 <ChevronRight />
@@ -113,6 +137,7 @@ export function Outline({ t, id }: { t: Translate; id: string }) {
         {t('Открыть программу', 'View curriculum')}
       </a>
     );
+  const assignment = assessmentTitle(c.id);
   const sample = sampleIds[c.id];
   const pos = sequence.findIndex((x) => x.id === c.id);
   const next = pos >= 0 ? sequence[pos + 1] : null;
@@ -141,6 +166,11 @@ export function Outline({ t, id }: { t: Translate; id: string }) {
           </div>
           <h1 lang="ru">{c.title}</h1>
           <p lang="ru">{c.skill}</p>
+          <a className="link" href={assessmentRoute(c.id)}>
+            <ClipboardCheck />
+            {t('Итоговая работа', 'Course assessment')}
+            <ArrowRight />
+          </a>
           <div className="flex wrap">
             <small>{t('До начала', 'Prerequisites')}</small>
             {c.need.length ? (
@@ -207,27 +237,34 @@ export function Outline({ t, id }: { t: Translate; id: string }) {
             )}
           </details>
         ))}
-        <section className="card stack">
-          <h2>{t('Итоговая проверка', 'Final assessment')}</h2>
-          <p lang="ru">{c.check}</p>
-          {ids.some((k) => k.startsWith(c.id + '.')) && (
-            <a className="link" href={'#lesson/' + ids.filter((k) => k.startsWith(c.id + '.')).at(-1)}>
-              {t('Задание в конце последнего урока', 'Assessment at the end of the last lesson')} →
-            </a>
-          )}
-          {sample && (
-            <a className="link" href={'#module/' + sample}>
-              {t('Демонстрационный пример с тестом', 'Sample exercise and quiz')}
-              <ArrowRight />
-            </a>
-          )}
-          {linked.map((x) => (
-            <a className="link" key={x.id} href={routeFor(x.id)}>
-              {x.id} · {x.name}
-              <ArrowRight />
-            </a>
-          ))}
-        </section>
+        <a className="card assessmentEntry flex" href={assessmentRoute(c.id)}>
+          <span className="tag">
+            <ClipboardCheck />
+          </span>
+          <span className="fill stack">
+            <b>
+              {t('Итоговая работа', 'Course assessment')} · {c.id}
+            </b>
+            {assignment ? (
+              <span>{t(...assignment)}</span>
+            ) : (
+              <small>{t('Краткое задание · RU', 'Brief · RU')}</small>
+            )}
+          </span>
+          <ArrowRight />
+        </a>
+        {sample && (
+          <a className="link" href={'#module/' + sample}>
+            {t('Демонстрационный пример с тестом', 'Sample exercise and quiz')}
+            <ArrowRight />
+          </a>
+        )}
+        {linked.map((x) => (
+          <a className="link" key={x.id} href={routeFor(x.id)}>
+            {x.id} · {x.name}
+            <ArrowRight />
+          </a>
+        ))}
         {next && !linked.length && (
           <a href={routeFor(next.id)} className="link">
             {t('Далее', 'Next')} · {next.name}

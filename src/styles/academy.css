@@ -1604,3 +1604,55 @@
     grid-column: 2;
   }
 }
+
+.aca .assessmentEntry.card {
+  border-inline-start: 4px solid var(--a);
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.aca .assessmentEntry .stack {
+  gap: 4px;
+  min-width: 0;
+}
+.aca .assessmentEntry:hover {
+  border-color: var(--a);
+}
+.aca .assessmentList {
+  display: grid;
+  gap: 6px;
+}
+.aca .assessmentList a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.aca .assessmentList a[aria-current='page'] {
+  background: var(--tint);
+  color: var(--a);
+  font-weight: 600;
+}
+.aca .assessmentList small {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.aca .assessmentPage .launchLayout aside {
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+}
+@media (max-width: 900px) {
+  .aca .assessmentPage .launchLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aca .assessmentPage .launchLayout aside {
+    position: static;
+    max-height: none;
+    grid-row: 2;
+  }
+  .aca .assessmentPage .launchLayout aside b {
+    display: block;
+  }
+}

@@ -1,3 +1,5 @@
+import { Assessment } from './Assessment';
+import { assessmentRoute } from '../data/assessments';
 import FirstLaunch, { finished } from './FirstLaunch';
 import { engineering, courseNames, ids, route as lessonRoute, title as lessonTitle } from '../data/available';
 import { Planner, PaceCard } from './Workload';
@@ -87,7 +89,7 @@ function Header({
     t('Лаборатории', 'Labs'),
     t('Памятка', 'Guide'),
   ];
-  const tab = ['module', 'outline', 'examples', 'lesson'].includes(view)
+  const tab = ['module', 'outline', 'examples', 'lesson', 'assessment'].includes(view)
     ? 'course'
     : view === 'project'
       ? 'projects'
@@ -250,8 +252,8 @@ function Guide({ t, personal }: { t: Translate; personal: boolean }) {
           <h2>{t('Как заниматься', 'How to study')}</h2>
           <p>
             {t(
-              'Выберите нагрузку и откройте курс. В модуле 01 доступны 112 уроков и четыре итоговые работы. Начните с «Первого запуска» на главной. Прочитайте объяснение, выполните упражнение и ответьте на вопрос. В конце каждого раздела выполните самостоятельную работу по инструкции. Четыре демонстрационных примера с тестами доступны отдельно.',
-              'Choose your schedule, then open a course. Module 01 has 112 lessons and four assessments. Start with First launch on the dashboard. Read, practise, answer the question and finish each unit with independent practice. Four sample exercises with quizzes are separate.',
+              'Выберите нагрузку и откройте курс. В модуле 01 доступны 112 уроков и четыре итоговые работы. Начните с «Первого запуска» на главной. Прочитайте объяснение, выполните упражнение и ответьте на вопрос. В конце раздела выполните практику. В плане курса отдельно откройте «Итоговую работу». Четыре демонстрационных примера с тестами доступны отдельно.',
+              'Choose your schedule, then open a course. Module 01 has 112 lessons and four assessments. Start with First launch on the dashboard. Read, practise, answer the question and finish each unit with independent practice. Open Course assessment in the course outline. Four sample exercises with quizzes are separate.',
             )}
           </p>
           <a className="link" href={lessonRoute(0)}>
@@ -408,9 +410,12 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
             </span>
           </div>
           <h2>{t('Инженерное окружение', 'Engineering environment')}</h2>
-          <a className="primary white" href={lessonRoute(resume === -1 ? ids.length - 1 : resume)}>
+          <a
+            className="primary white"
+            href={resume === -1 ? assessmentRoute(engineering[0].id) : lessonRoute(resume)}
+          >
             {resume < 0
-              ? t('К итоговой практике', 'Final practice')
+              ? t('К итоговым работам', 'Course assessments')
               : complete.size
                 ? t('Продолжить', 'Continue')
                 : t('Начать первый урок', 'Start first lesson')}{' '}
@@ -566,6 +571,10 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
   useEffect(() => {
     if (ready) document.documentElement.lang = english ? 'en' : 'ru';
   }, [ready, english]);
+  const changeMode = (m: Mode) => {
+    write('mode', m);
+    setMode(m);
+  };
   const [view, id = ''] = route.split('/');
   const scoreIds = view === 'tests' ? finished(journal) : null;
   if (personal && view === 'author') return <Author english={english} background={orion} />;
@@ -640,13 +649,12 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
             id={id}
             t={t}
             mode={mode}
-            changeMode={(m) => {
-              write('mode', m);
-              setMode(m);
-            }}
+            changeMode={changeMode}
             journal={journal}
             save={save}
           />
+        ) : view === 'assessment' ? (
+          <Assessment key={id} id={id} mode={mode} changeMode={changeMode} t={t} />
         ) : view === 'outline' ? (
           <Outline key={id} id={id} t={t} />
         ) : view === 'examples' ? (
@@ -671,10 +679,7 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
             item={item}
             isProject={view === 'project'}
             mode={mode}
-            changeMode={(m) => {
-              write('mode', m);
-              setMode(m);
-            }}
+            changeMode={changeMode}
             journal={journal}
             save={save}
           />

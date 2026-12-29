@@ -1,3 +1,4 @@
+import { assessmentTitle } from '../data/assessments';
 import React, { useState } from 'react';
 import type { Pair, Translate } from '../lib/course';
 import type { Workshop } from '../data/available';
@@ -76,18 +77,31 @@ const labs = records as unknown as Record<string, Lab>;
 export function Lab({ id, t, pair }: TextProps & { id: string }) {
   const lab = labs[id];
   if (!lab) return null;
-  const assessment = id.length === 5;
+  const assessment = Boolean(assessmentTitle(id));
   const offline = id === '01.04.04';
   const blocks = lab.solution.split(/\n# Git[^\n]*\n/);
   return (
     <section className="card stack realLab">
       <h2>
         {assessment
-          ? t('Итоговая работа', 'Course assessment')
-          : t('Самостоятельная практика', 'Independent practice')}{' '}
-        · {id}
+          ? t('Задание', 'Task')
+          : t('Самостоятельная практика', 'Independent practice') + ' · ' + id}
       </h2>
       <p>{pair(lab.task)}</p>
+      {id === '01.04' && (
+        <details className="gitlabExport">
+          <summary>{t('Учебная выгрузка GitLab', 'Sample GitLab export')}</summary>
+          <p>{pair(labs['01.04.04'].task)}</p>
+          <div className="launchCode">
+            <pre>
+              <code>{labs['01.04.04'].setup}</code>
+            </pre>
+          </div>
+          <a className="link" href="#lesson/01.04.04.06">
+            {t('Разбор выгрузки в уроке 01.04.04.06', 'Review the export in lesson 01.04.04.06')}
+          </a>
+        </details>
+      )}
       <small>
         {t(
           'Самопроверка. Портал не получает файлы или результаты внешней работы.',
@@ -111,6 +125,7 @@ export function Lab({ id, t, pair }: TextProps & { id: string }) {
           </code>
         </pre>
       </div>
+      {assessment && <h2>{t('Как проверить результат', 'How to check your work')}</h2>}
       <p>{pair(lab.check)}</p>
       <details>
         <summary>{t('Сверить своё решение', 'Compare your solution')}</summary>
