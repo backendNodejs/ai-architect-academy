@@ -5,8 +5,8 @@ import { navigationLessons, academy, home } from '../src/data/navigation';
 import { completion, runLine, steps } from '../src/lib/navigationShell';
 
 test('Stable lesson links, all engineering units and matching titles', () => {
-  assert.equal(ids.length, 112);
-  assert.equal(new Set(ids).size, 112);
+  assert.equal(ids.length, 302);
+  assert.equal(new Set(ids).size, 302);
   assert.equal(route(6), '#lesson/01.01.01.07');
   assert.equal(route(7), '#lesson/01.01.02.01');
   assert.equal(title(13)[0], 'История и автодополнение');

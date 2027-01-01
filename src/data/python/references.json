@@ -1,0 +1,386 @@
+{
+  "alg2": [
+    "runestone.academy",
+    "https://runestone.academy/ns/books/published/pythonds3/AlgorithmAnalysis/toctree.html",
+    "Algorithm Analysis",
+    "Анализ алгоритмов"
+  ],
+  "argparse": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/argparse.html",
+    "Parser for command-line options, arguments and subcommands",
+    "Разбор параметров, аргументов и подкоманд командной строки"
+  ],
+  "asyncio-queue": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/asyncio-queue.html",
+    "Queues",
+    "Очереди"
+  ],
+  "asyncio-runner": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/asyncio-runner.html",
+    "This section outlines high-level asyncio primitives to run asyncio code.",
+    "В разделе описаны высокоуровневые средства для запуска кода asyncio."
+  ],
+  "asyncio-sync": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/asyncio-sync.html",
+    "Synchronization Primitives",
+    "Примитивы синхронизации"
+  ],
+  "asyncio-task": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/asyncio-task.html",
+    "This section outlines high-level asyncio APIs to work with coroutines and Tasks.",
+    "В этом разделе описаны высокоуровневые интерфейсы asyncio для работы с корутинами и задачами."
+  ],
+  "bisect": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/bisect.html",
+    "Array bisection algorithm",
+    "Алгоритм деления массива пополам"
+  ],
+  "book": [
+    "runestone.academy",
+    "https://runestone.academy/ns/books/published/pythonds3/Graphs/toctree.html",
+    "Graphs and Graphing Algorithms",
+    "Графы и алгоритмы работы с ними"
+  ],
+  "classes": [
+    "docs.python.org",
+    "https://docs.python.org/3/tutorial/classes.html",
+    "Classes provide a means of bundling data and functionality together.",
+    "Классы позволяют объединить данные и работающие с ними операции."
+  ],
+  "collections": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/collections.html",
+    "Container datatypes",
+    "Контейнерные типы данных"
+  ],
+  "concurrent.futures": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/concurrent.futures.html",
+    "Launching parallel tasks",
+    "Запуск параллельных задач"
+  ],
+  "controlflow": [
+    "docs.python.org",
+    "https://docs.python.org/3/tutorial/controlflow.html",
+    "More Control Flow Tools",
+    "Другие средства управления ходом программы"
+  ],
+  "coverage": [
+    "coverage.readthedocs.io",
+    "https://coverage.readthedocs.io/en/latest/",
+    "Coverage.py is a tool for measuring code coverage of Python programs.",
+    "Coverage.py — инструмент для измерения покрытия кода программ на Python."
+  ],
+  "csv": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/csv.html",
+    "CSV file reading and writing",
+    "Чтение и запись файлов CSV"
+  ],
+  "dataclasses": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/dataclasses.html",
+    "Data Classes",
+    "Классы данных"
+  ],
+  "datastructures": [
+    "docs.python.org",
+    "https://docs.python.org/3/tutorial/datastructures.html",
+    "Data Structures",
+    "Структуры данных"
+  ],
+  "debug": [
+    "code.visualstudio.com",
+    "https://code.visualstudio.com/docs/python/debugging",
+    "Python debugging in VS Code",
+    "Отладка Python в VS Code"
+  ],
+  "decor": [
+    "docs.python.org",
+    "https://docs.python.org/3/reference/compound_stmts.html",
+    "Compound statements",
+    "Составные инструкции"
+  ],
+  "errors": [
+    "docs.python.org",
+    "https://docs.python.org/3/tutorial/errors.html",
+    "Errors and Exceptions",
+    "Ошибки и исключения"
+  ],
+  "errors2": [
+    "docs.python.org",
+    "https://docs.python.org/3/tutorial/floatingpoint.html",
+    "Floating-Point Arithmetic: Issues and Limitations",
+    "Арифметика с плавающей точкой и её ограничения"
+  ],
+  "exceptions": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/exceptions.html",
+    "Built-in Exceptions",
+    "Встроенные исключения"
+  ],
+  "expressions": [
+    "docs.python.org",
+    "https://docs.python.org/3/reference/expressions.html",
+    "This chapter explains the meaning of the elements of expressions in Python.",
+    "Эта глава объясняет смысл элементов выражений в Python."
+  ],
+  "first": [
+    "code.visualstudio.com",
+    "https://code.visualstudio.com/docs/python/python-tutorial",
+    "Getting Started with Python in VS Code",
+    "Начало работы с Python в VS Code"
+  ],
+  "fixture": [
+    "docs.pytest.org",
+    "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+    "How to use fixtures",
+    "Как использовать фикстуры"
+  ],
+  "functional": [
+    "docs.python.org",
+    "https://docs.python.org/3/howto/functional.html",
+    "Functional programming guide",
+    "Руководство по функциональному программированию"
+  ],
+  "functions": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/functions.html",
+    "The Python interpreter has a number of functions and types built into it that are always available.",
+    "В интерпретаторе Python есть ряд встроенных функций и типов, которые доступны всегда."
+  ],
+  "functools": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/functools.html",
+    "Higher-order functions and operations on callable objects",
+    "Функции высшего порядка и операции над вызываемыми объектами"
+  ],
+  "inputoutput": [
+    "docs.python.org",
+    "https://docs.python.org/3/tutorial/inputoutput.html",
+    "data can be printed in a human-readable form, or written to a file for future use",
+    "данные можно вывести в удобном для чтения виде или записать в файл для дальнейшего использования"
+  ],
+  "interpreter": [
+    "docs.python.org",
+    "https://docs.python.org/3/tutorial/interpreter.html",
+    "Using the Python Interpreter",
+    "Работа с интерпретатором Python"
+  ],
+  "introduction": [
+    "docs.python.org",
+    "https://docs.python.org/3/tutorial/introduction.html",
+    "An Informal Introduction to Python",
+    "Неформальное введение в Python"
+  ],
+  "itertools": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/itertools.html",
+    "Functions creating iterators for efficient looping",
+    "Функции для создания итераторов и эффективного перебора"
+  ],
+  "json": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/json.html",
+    "JSON encoder and decoder",
+    "Кодирование и декодирование JSON"
+  ],
+  "lexical_analysis": [
+    "docs.python.org",
+    "https://docs.python.org/3/reference/lexical_analysis.html",
+    "Lexical analysis",
+    "Лексический анализ"
+  ],
+  "lock": [
+    "docs.astral.sh",
+    "https://docs.astral.sh/uv/concepts/projects/sync/",
+    "Checking the lockfile",
+    "Проверка файла фиксации версий"
+  ],
+  "logging": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/logging.html",
+    "Logging facility for Python",
+    "Ведение журнала в Python"
+  ],
+  "mark": [
+    "docs.pytest.org",
+    "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+    "How to parametrize fixtures and test functions",
+    "Как параметризовать фикстуры и тестовые функции"
+  ],
+  "modules": [
+    "docs.python.org",
+    "https://docs.python.org/3/tutorial/modules.html",
+    "Modules",
+    "Модули"
+  ],
+  "monkey": [
+    "docs.pytest.org",
+    "https://docs.pytest.org/en/stable/how-to/monkeypatch.html",
+    "How to monkeypatch/mock modules and environments",
+    "Как подменять модули и окружения в тестах"
+  ],
+  "multiprocessing": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/multiprocessing.html",
+    "Process-based parallelism",
+    "Параллелизм на основе процессов"
+  ],
+  "pathlib": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/pathlib.html",
+    "Object-oriented filesystem paths",
+    "Объектно-ориентированные пути файловой системы"
+  ],
+  "perf": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/timeit.html",
+    "Measure execution time of small code snippets",
+    "Измерение времени выполнения небольших фрагментов кода"
+  ],
+  "pip": [
+    "packaging.python.org",
+    "https://packaging.python.org/en/latest/tutorials/installing-packages/",
+    "Installing Packages",
+    "Установка пакетов"
+  ],
+  "profile": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/profile.html",
+    "Pure Python profiler",
+    "Профилировщик на чистом Python"
+  ],
+  "project": [
+    "packaging.python.org",
+    "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/",
+    "Writing your pyproject.toml",
+    "Подготовка файла pyproject.toml"
+  ],
+  "pyr": [
+    "raw.githubusercontent.com",
+    "https://raw.githubusercontent.com/microsoft/pyright/main/docs/command-line.md",
+    "Pyright Command-Line Options",
+    "Параметры командной строки Pyright"
+  ],
+  "pytest": [
+    "docs.pytest.org",
+    "https://docs.pytest.org/en/stable/getting-started.html",
+    "Install pytest",
+    "Установка pytest"
+  ],
+  "ruff": [
+    "docs.astral.sh",
+    "https://docs.astral.sh/ruff/formatter/",
+    "The Ruff Formatter",
+    "Форматтер Ruff"
+  ],
+  "run": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/__main__.html",
+    "Top-level code environment",
+    "Окружение кода верхнего уровня"
+  ],
+  "scope": [
+    "docs.python.org",
+    "https://docs.python.org/3/reference/executionmodel.html",
+    "Execution model",
+    "Модель исполнения"
+  ],
+  "shots": [
+    "code.visualstudio.com",
+    "https://code.visualstudio.com/docs/debugtest/debugging",
+    "The highlighted execution line is the line that runs next.",
+    "Подсвеченная строка будет выполнена следующей."
+  ],
+  "simple_stmts": [
+    "docs.python.org",
+    "https://docs.python.org/3/reference/simple_stmts.html",
+    "Simple statements",
+    "Простые инструкции"
+  ],
+  "sorting": [
+    "docs.python.org",
+    "https://docs.python.org/3/howto/sorting.html",
+    "Sorting techniques",
+    "Приёмы сортировки"
+  ],
+  "stdtypes": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/stdtypes.html",
+    "The principal built-in types are numerics, sequences, mappings, classes, instances and exceptions.",
+    "Основные встроенные типы — числа, последовательности, отображения, классы, экземпляры и исключения."
+  ],
+  "temp": [
+    "docs.pytest.org",
+    "https://docs.pytest.org/en/stable/how-to/tmp_path.html",
+    "How to use temporary directories and files in tests",
+    "Как использовать временные каталоги и файлы в тестах"
+  ],
+  "testassert": [
+    "docs.pytest.org",
+    "https://docs.pytest.org/en/stable/how-to/assert.html",
+    "How to write and report assertions in tests",
+    "Как писать проверки в тестах и выводить их результаты"
+  ],
+  "threading": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/threading.html",
+    "Thread-based parallelism",
+    "Параллелизм на основе потоков"
+  ],
+  "time": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/time.html",
+    "Time access and conversions",
+    "Получение и преобразование времени"
+  ],
+  "tree": [
+    "runestone.academy",
+    "https://runestone.academy/ns/books/published/pythonds3/Trees/toctree.html",
+    "Trees and Tree Algorithms",
+    "Деревья и алгоритмы для них"
+  ],
+  "typing": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/typing.html",
+    "Support for type hints",
+    "Поддержка подсказок типов"
+  ],
+  "unicodedata": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/unicodedata.html",
+    "Unicode Database",
+    "База данных Unicode"
+  ],
+  "unittest.mock": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/unittest.mock.html",
+    "mock object library",
+    "Библиотека имитаций объектов"
+  ],
+  "uv": [
+    "docs.astral.sh",
+    "https://docs.astral.sh/uv/guides/projects/",
+    "Creating a new project",
+    "Создание нового проекта"
+  ],
+  "venv2": [
+    "docs.python.org",
+    "https://docs.python.org/3/library/venv.html",
+    "Creation of virtual environments",
+    "Создание виртуальных окружений"
+  ],
+  "vscode": [
+    "code.visualstudio.com",
+    "https://code.visualstudio.com/docs/python/environments",
+    "Python environments in VS Code",
+    "Окружения Python в VS Code"
+  ]
+}

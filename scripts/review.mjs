@@ -3,7 +3,19 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const art = 'data:image/svg+xml;base64,' + readFileSync('static/terminal.svg').toString('base64');
 const orion = 'data:image/jpeg;base64,' + readFileSync('static/orion.jpg').toString('base64');
 const guideShots = Object.fromEntries(
-  ['quota', 'stop', 'clone', 'issues', 'pr', 'review'].map((kind) => [
+  [
+    'quota',
+    'stop',
+    'clone',
+    'issues',
+    'pr',
+    'review',
+    'interpreter',
+    'run',
+    'breakpoint',
+    'debug',
+    'terminal',
+  ].map((kind) => [
     kind,
     'data:image/png;base64,' +
       readFileSync(

@@ -103,8 +103,8 @@ export function Catalog({ t, plan }: { t: Translate; plan: Workload }) {
       <div className="stack catalog">
         <p>
           {t(
-            '62 курса · 223 модуля · 1 095 тем. Отдельно доступны 12 факультативов. В модуле 01 доступны все 112 уроков. Для остальных модулей пока доступны планы.',
-            '62 courses · 223 modules · 1,095 planned topics. Plus 12 electives. Outlines are in Russian. All 112 lessons in module 01 are available. Other modules are outlines.',
+            '62 курса · 223 модуля · 1 095 тем. Отдельно доступны 12 факультативов. Открыты модули 01 и 02 — 302 урока и 11 итоговых работ. Для остальных модулей пока доступны планы.',
+            '62 courses · 223 modules · 1,095 planned topics. Plus 12 electives. Outlines are in Russian. Modules 01 and 02 contain 302 lessons and 11 assessments. Other modules are outlines.',
           )}
         </p>
         <PaceCard t={t} plan={plan} />

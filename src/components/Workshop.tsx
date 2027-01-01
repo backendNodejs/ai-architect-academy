@@ -1,3 +1,6 @@
+import type { PythonLesson } from '../data/python';
+import { matchPractice } from '../lib/practice';
+import { PythonLab } from './PythonPractice';
 import { assessmentTitle } from '../data/assessments';
 import React, { useState } from 'react';
 import type { Pair, Translate } from '../lib/course';
@@ -6,25 +9,49 @@ import records from '../data/labs.json';
 type TextProps = { t: Translate; pair: (p: Pair) => React.ReactNode };
 export function FillPractice({
   entry,
+  python,
   t,
   pair,
   onSuccess,
-}: TextProps & { entry: Workshop; onSuccess: () => void }) {
+}: TextProps & {
+  python?: PythonLesson | null;
+  entry: Pick<Workshop, 'blank' | 'hint' | 'command'>;
+  onSuccess: () => void;
+}) {
   const [before, key, after, out] = entry.blank;
   const [value, setValue] = useState('');
   const [trial, attempt] = useState('');
-  const ok = trial === key;
+  const multiline = !!python && entry.command.includes('\n');
+  const ok = python ? !!matchPractice(trial, entry.blank, python.taskMode) : trial === key;
+  const props = {
+    id: 'part',
+    autoComplete: 'off',
+    autoCorrect: 'off',
+    autoCapitalize: 'off',
+    spellCheck: false,
+    value,
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setValue(e.target.value);
+      attempt('');
+    },
+  };
+
   return (
     <form
       className="launchCode fillPractice"
       onSubmit={(e) => {
         e.preventDefault();
-        attempt(value.trim());
-        if (value.trim() === key) onSuccess();
+        attempt(python ? value : value.trim());
+        if (python ? matchPractice(value, entry.blank, python.taskMode) : value.trim() === key) onSuccess();
       }}
     >
       <label htmlFor="part">
-        {t('Введите только пропущенный фрагмент вместо ___', 'Enter only the missing part marked ___')}
+        {python
+          ? t(
+              'Впишите пропуск или вставьте весь образец с заполненным пропуском.',
+              'Enter the missing part or paste the entire completed example.',
+            )
+          : t('Введите только пропущенный фрагмент вместо ___', 'Enter only the missing part marked ___')}
       </label>
       <pre>
         <code>
@@ -33,38 +60,67 @@ export function FillPractice({
           {after}
         </code>
       </pre>
+      {multiline && (
+        <small id="multiHelp">
+          {t(
+            'Сохраняйте отступы. Enter добавляет строку. Для проверки нажмите кнопку или Ctrl+Enter (на Mac ⌘+Enter).',
+            'Preserve indentation. Enter adds a line. Click Check or use Ctrl+Enter (⌘+Enter on Mac).',
+          )}
+        </small>
+      )}
       <div className="launchInput">
-        <input
-          id="part"
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          maxLength={100}
-          value={value}
-          onChange={(e) => {
-            setValue(e.target.value);
-            attempt('');
-          }}
-        />
+        {multiline ? (
+          <textarea
+            {...props}
+            aria-describedby="multiHelp"
+            rows={Math.min(9, entry.command.split('\n').length)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                e.currentTarget.form?.requestSubmit();
+              }
+            }}
+          />
+        ) : (
+          <input {...props} maxLength={python ? Math.max(500, entry.command.length * 2) : 100} />
+        )}
         <button disabled={!value.trim()}>{t('Проверить', 'Check')} ↵</button>
       </div>
       <div role="status">
         {trial &&
           (ok ? (
             <>
-              <small>{t('Верно. Ожидаемый результат', 'Correct. Expected result')}</small>
+              <small>
+                {python
+                  ? t(
+                      'Верно. Ниже открыт вопрос для самопроверки.',
+                      'Correct. Continue to the question below.',
+                    )
+                  : t('Верно. Ожидаемый результат', 'Correct. Expected result')}
+              </small>
               <pre>
-                <samp>{out}</samp>
+                <samp>{python?.outcome ? pair(python.outcome) : out}</samp>
               </pre>
             </>
-          ) : trial === entry.command ? (
+          ) : python && /^(?:\$\s|>>>)/.test(trial.trimStart()) ? (
+            t(
+              'Уберите знак приглашения $ или >>>. Он показывает режим ввода и не входит в ответ.',
+              'Remove the $ or >>> prompt. It indicates the input mode and is not part of the answer.',
+            )
+          ) : python && trial.includes('___') ? (
+            t(
+              'Замените ___ в образце или введите только недостающую часть.',
+              'Replace ___ in the example or enter the missing part alone.',
+            )
+          ) : !python && trial === entry.command ? (
             t('Введите только часть на месте пропуска.', 'Enter just the missing part.')
           ) : trial.toLowerCase() === key.toLowerCase() ? (
             t('Проверьте регистр букв.', 'Check letter case.')
           ) : (
             <>
-              {t('Проверьте фрагмент. ', 'Check the fragment. ')}
+              {python
+                ? t('Ответ отличается от образца. ', 'This differs from the expected answer. ')
+                : t('Проверьте фрагмент. ', 'Check the fragment. ')}
               {pair(entry.hint)}
             </>
           ))}
@@ -75,6 +131,7 @@ export function FillPractice({
 type Lab = { task: Pair; setup: string; solution: string; check: Pair };
 const labs = records as unknown as Record<string, Lab>;
 export function Lab({ id, t, pair }: TextProps & { id: string }) {
+  if (id.startsWith('02.')) return <PythonLab id={id} t={t} pair={pair} />;
   const lab = labs[id];
   if (!lab) return null;
   const assessment = Boolean(assessmentTitle(id));

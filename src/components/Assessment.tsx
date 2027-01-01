@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowLeft, ArrowRight, ClipboardCheck } from 'lucide-react';
 import type { Translate } from '../lib/course';
 import { courses, sequence, routeFor } from '../lib/workload';
-import { engineering, ids, route, courseNames } from '../data/available';
+import { activeCourses, ids, route, courseLabel } from '../data/available';
 import { assessmentRoute, assessmentTitle } from '../data/assessments';
 import { Lab } from './Workshop';
 import { parallelText, ReadingTabs, type ReadingProps } from './Reading';
@@ -34,7 +34,7 @@ export function Assessment({ id, t, mode, changeMode }: ReadingProps & { id: str
         <aside className="card stack">
           <b>
             {name
-              ? t('Итоговые работы модуля 01', 'Module 01 assessments')
+              ? t('Итоговые работы модуля ' + id.slice(0, 2), 'Module ' + id.slice(0, 2) + ' assessments')
               : t('Разделы курса', 'Course units')}
           </b>
           <div
@@ -43,12 +43,18 @@ export function Assessment({ id, t, mode, changeMode }: ReadingProps & { id: str
             aria-label={t('Навигация по программе', 'Curriculum navigation')}
           >
             {name
-              ? engineering.map((c) => (
-                  <a key={c.id} href={assessmentRoute(c.id)} aria-current={c.id === id ? 'page' : undefined}>
-                    <small>{c.id}</small>
-                    {courseNames[c.id]}
-                  </a>
-                ))
+              ? activeCourses
+                  .filter((c) => c.id.slice(0, 2) === id.slice(0, 2))
+                  .map((c) => (
+                    <a
+                      key={c.id}
+                      href={assessmentRoute(c.id)}
+                      aria-current={c.id === id ? 'page' : undefined}
+                    >
+                      <small>{c.id}</small>
+                      {t(...courseLabel(c.id))}
+                    </a>
+                  ))
               : course.units.map((u) => (
                   <a key={u.id} href={'#outline/' + u.id} lang="ru">
                     <small>{u.id}</small>

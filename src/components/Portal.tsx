@@ -1,7 +1,13 @@
 import { Assessment } from './Assessment';
 import { assessmentRoute } from '../data/assessments';
 import FirstLaunch, { finished } from './FirstLaunch';
-import { engineering, courseNames, ids, route as lessonRoute, title as lessonTitle } from '../data/available';
+import {
+  activeCourses,
+  courseLabel,
+  ids,
+  route as lessonRoute,
+  title as lessonTitle,
+} from '../data/available';
 import { Planner, PaceCard } from './Workload';
 import { Catalog, Outline } from './Catalog';
 import { base, parseWorkload, core, type Workload } from '../lib/workload';
@@ -252,8 +258,8 @@ function Guide({ t, personal }: { t: Translate; personal: boolean }) {
           <h2>{t('Как заниматься', 'How to study')}</h2>
           <p>
             {t(
-              'Выберите нагрузку и откройте курс. В модуле 01 доступны 112 уроков и четыре итоговые работы. Начните с «Первого запуска» на главной. Прочитайте объяснение, выполните упражнение и ответьте на вопрос. В конце раздела выполните практику. В плане курса отдельно откройте «Итоговую работу». Четыре демонстрационных примера с тестами доступны отдельно.',
-              'Choose your schedule, then open a course. Module 01 has 112 lessons and four assessments. Start with First launch on the dashboard. Read, practise, answer the question and finish each unit with independent practice. Open Course assessment in the course outline. Four sample exercises with quizzes are separate.',
+              'Выберите нагрузку и откройте курс. На главной выберите 01 «Инженерное окружение» или 02 «Программирование на Python». В них 302 урока и 11 итоговых работ. Прочитайте объяснение, выполните упражнение и ответьте на вопрос. В конце раздела выполните практику. В плане курса отдельно откройте «Итоговую работу». Четыре демонстрационных примера с тестами доступны отдельно.',
+              'Choose your schedule, then open a course. Choose 01 Engineering environment or 02 Python programming on the dashboard. They include 302 lessons and 11 assessments. Read, practise, answer the question and finish each unit with independent practice. Open Course assessment in the course outline. Four sample exercises with quizzes are separate.',
             )}
           </p>
           <a className="link" href={lessonRoute(0)}>
@@ -346,7 +352,19 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
         .map((v) => ({ ...v, date })),
     );
   const complete = finished(journal);
-  const resume = ids.findIndex((id) => !complete.has(id));
+  const [section, setSection] = useState(() => {
+    const last = read('section');
+    return last === '01' || last === '02' ? last : (ids.find((k) => !complete.has(k))?.slice(0, 2) ?? '02');
+  });
+  const selectSection = (value: string) => {
+    write('section', value);
+    setSection(value);
+  };
+  const visibleCourses = activeCourses.filter((c) => c.id.startsWith(section + '.'));
+  const visibleIds = ids.filter((k) => k.startsWith(section + '.'));
+  const count = visibleIds.filter((k) => complete.has(k)).length;
+  const resume = ids.findIndex((k) => k.startsWith(section + '.') && !complete.has(k));
+  const python = section === '02';
   const demos = completed(journal.modules);
   const scoreTitle = (id: string) => {
     const n = ids.indexOf(id);
@@ -383,13 +401,25 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
           <span className="tag">2027</span>
         )}
       </div>
-      <nav className="courseJump" aria-label={t('Курсы модуля 01', 'Module 01 courses')}>
-        {engineering.map((c) => {
+      <div
+        className="tabs flex wrap modulePicker"
+        role="group"
+        aria-label={t('Выберите модуль', 'Choose module')}
+      >
+        <button aria-pressed={!python} onClick={() => selectSection('01')}>
+          01 · {t('Инженерное окружение', 'Engineering environment')}
+        </button>
+        <button aria-pressed={python} onClick={() => selectSection('02')}>
+          02 · {t('Программирование на Python', 'Python programming')}
+        </button>
+      </div>
+      <nav className="courseJump" aria-label={t('Курсы модуля ' + section, 'Module ' + section + ' courses')}>
+        {visibleCourses.map((c) => {
           const keys = ids.filter((k) => k.startsWith(c.id + '.'));
           return (
             <a className="card" href={'#outline/' + c.id} key={c.id}>
               <small>{c.id}</small>
-              <b>{courseNames[c.id]}</b>
+              <b>{t(...courseLabel(c.id))}</b>
               <span>
                 {save ? keys.filter((k) => complete.has(k)).length + '/' : ''}
                 {keys.length}
@@ -404,26 +434,36 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
           <div className="over flex wrap">
             <span className="tag">AI Engineer</span>
             <span>
-              {t('Модуль 01', 'Module 01') +
+              {t('Модуль ' + section, 'Module ' + section) +
                 ' · ' +
-                (save ? complete.size + '/' + ids.length : ids.length + t(' уроков', ' lessons'))}
+                (save ? count + '/' + visibleIds.length : visibleIds.length + t(' уроков', ' lessons'))}
             </span>
           </div>
-          <h2>{t('Инженерное окружение', 'Engineering environment')}</h2>
+          <h2>
+            {python
+              ? t('Программирование на Python', 'Python programming')
+              : t('Инженерное окружение', 'Engineering environment')}
+          </h2>
           <a
             className="primary white"
-            href={resume === -1 ? assessmentRoute(engineering[0].id) : lessonRoute(resume)}
+            href={resume === -1 ? assessmentRoute(visibleCourses[0].id) : lessonRoute(resume)}
           >
             {resume < 0
               ? t('К итоговым работам', 'Course assessments')
-              : complete.size
+              : count
                 ? t('Продолжить', 'Continue')
                 : t('Начать первый урок', 'Start first lesson')}{' '}
             <ArrowRight />
           </a>
-          <a className="jumpNavigation" href="#lesson/01.01.03.01">
-            {t('01.01.03 · Файлы и каталоги', '01.01.03 · Files and directories')} →
-          </a>
+          {python ? (
+            <a className="jumpNavigation" href="#assessment/02.01">
+              {t('Семь итоговых работ', 'Seven assessments')} →
+            </a>
+          ) : (
+            <a className="jumpNavigation" href="#lesson/01.01.03.01">
+              {t('01.01.03 · Файлы и каталоги', '01.01.03 · Files and directories')} →
+            </a>
+          )}
         </section>
         <section className="card progressBox stack">
           <h2>{t('Структура программы', 'Curriculum')}</h2>
@@ -543,7 +583,10 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
   const t: Translate = (ru, en) => (english ? en : ru);
   useEffect(() => {
     const handle = () => {
-      navigate(location.hash.slice(1) || 'home');
+      const nextRoute = location.hash.slice(1) || 'home';
+      const nextSection = nextRoute.match(/^(?:lesson|assessment|outline)\/(01|02)\./)?.[1];
+      if (nextSection) write('section', nextSection);
+      navigate(nextRoute);
       window.scrollTo(0, 0);
     };
     setPlan(parseWorkload(read('workload')));
@@ -693,10 +736,10 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
               )}
             </p>
             <div className="card">
-              {engineering.map((c) => (
+              {activeCourses.map((c) => (
                 <details key={c.id} className="scoreGroup">
                   <summary>
-                    {c.id} · {courseNames[c.id]} ·{' '}
+                    {c.id} · {t(...courseLabel(c.id))} ·{' '}
                     {ids.filter((k) => k.startsWith(c.id + '.') && scoreIds?.has(k)).length}/
                     {ids.filter((k) => k.startsWith(c.id + '.')).length}
                   </summary>

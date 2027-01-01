@@ -1,3 +1,4 @@
+import { pythonLessons, pythonUnits } from './python';
 import { unit, lessons, type Entry } from './firstLaunch';
 import { navigation, navigationLessons } from './navigation';
 import type { Pair } from '../lib/course';
@@ -33,12 +34,31 @@ const unitTitles: Record<string, string> = {
   '01.04.04': 'GitLab Self-Managed',
 };
 export const engineering = curriculum.filter((c) => c.id.startsWith('01.'));
+export const pythonCourses = curriculum.filter((c) => c.id.startsWith('02.'));
+export const activeCourses = [...engineering, ...pythonCourses];
 export const courseNames: Record<string, string> = {
+  '02.01': 'Python',
+  '02.02': 'Collections',
+  '02.03': 'Functions',
+  '02.04': 'Files',
+  '02.05': 'OOP',
+  '02.06': 'Tests',
+  '02.07': 'Asyncio',
   '01.01': 'Linux',
   '01.02': 'Bash',
   '01.03': 'Git & GitHub',
   '01.04': 'PR & GitLab',
 };
+const ru: Record<string, string> = {
+  '02.01': 'Основы Python',
+  '02.02': 'Коллекции',
+  '02.03': 'Функции',
+  '02.04': 'Файлы',
+  '02.05': 'ООП',
+  '02.06': 'Тесты',
+  '02.07': 'Асинхронность',
+};
+export const courseLabel = (id: string): Pair => [ru[id] ?? courseNames[id], courseNames[id]];
 export const groups = [
   { unit, en: 'First launch', entries: lessons },
   { unit: navigation, en: 'Navigation', entries: navigationLessons },
@@ -46,6 +66,9 @@ export const groups = [
     c.units
       .filter((u) => workshops[u.id])
       .map((unit) => ({ unit, en: unitTitles[unit.id], entries: workshops[unit.id] })),
+  ),
+  ...pythonCourses.flatMap((c) =>
+    c.units.map((unit) => ({ unit, en: pythonUnits[unit.id], entries: pythonLessons(unit.id) })),
   ),
 ];
 export const available = groups.flatMap((group) =>
