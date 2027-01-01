@@ -1,3 +1,4 @@
+import { matchPractice } from '../src/lib/practice';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { available, pythonCourses, groups, ids, route } from '../src/data/available';
@@ -44,4 +45,38 @@ test('All 190 Python lessons include a solvable exercise, bilingual feedback and
     assert.equal(new URL(e.source[1]).protocol, 'https:');
     if (e.question[0].includes('этот файл')) assert(e.quizCode, id);
   }
+});
+
+test('Python practice accepts the missing piece and the complete answer without executing either', () => {
+  const hints = new Set<string>();
+  const places = new Set(['shell', 'palette', 'toml', 'keys', 'script', 'pytest', 'debug', 'repl']);
+  for (const { entry: e, id } of available.slice(112)) {
+    assert('py' in e, id);
+    assert(places.has(e.exampleMode) && places.has(e.taskMode), id);
+    assert(e.hint.length === 2 && e.hint.every((s) => s.trim().length > 0), id);
+    hints.add(e.hint[0]);
+    assert.equal(matchPractice(e.blank[1], e.blank, e.taskMode), 'part', id);
+    assert(matchPractice(e.command, e.blank, e.taskMode), id);
+    assert(matchPractice(e.command.replaceAll('\n', '\r\n') + '\r\n', e.blank, e.taskMode), id);
+    for (const bad of ['', '___', '>>> ' + e.command, '$ ' + e.command, e.blank[0] + '___' + e.blank[2]])
+      assert.equal(matchPractice(bad, e.blank, e.taskMode), null, id);
+    if (e.setupFile)
+      assert(e.exampleMode === 'shell' && e.setupFile.name.endsWith('.py') && e.setupFile.code, id);
+  }
+  assert.equal(hints.size, 190);
+});
+test('Version check starts in Bash, handles accidental Python prompt and preserves code formatting', () => {
+  const e = available[ids.indexOf('02.01.01.01')].entry;
+  assert('py' in e);
+  assert.equal(e.exampleMode, 'shell');
+  assert.equal(e.command, 'python3 --version');
+  assert.equal(matchPractice('--version', e.blank, 'shell'), 'part');
+  assert.equal(matchPractice('python3   --version', e.blank, 'shell'), 'full');
+  assert.equal(matchPractice('python3\n--version', e.blank, 'shell'), null);
+  assert.equal(matchPractice('python3', e.blank, 'shell'), null);
+  assert(e.theory.some((p) => p.every((s) => s.includes('Terminal → New Terminal'))));
+  assert(e.hint.every((s) => s.includes('exit()')));
+  const sample = ['if True:\n    ', 'print', '("a  b")', 'a  b'] as const;
+  assert(!matchPractice('if True:\nprint("a  b")', sample, 'script'));
+  assert(!matchPractice('if True:\n    print("a b")', sample, 'script'));
 });

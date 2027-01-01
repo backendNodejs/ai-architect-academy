@@ -13,7 +13,10 @@
       "options": [["ValueError", "ValueError"], ["ZeroDivisionError", "ZeroDivisionError"], ["TypeError", "TypeError"]],
       "correct": 1,
       "why": ["Функция получила число допустимого типа, но деление на ноль вызывает отдельное исключение.", "The numeric type is valid but division by zero has its own exception."],
-      "quizCode": "def ratio(n):\n    return 10 / n\nprint(ratio(0))"
+      "quizCode": "def ratio(n):\n    return 10 / n\nprint(ratio(0))",
+      "hint": ["Внутри кавычек оставьте только цифры требуемого результата. Буква в записи вызовет ValueError.", "Keep only the target digits inside the quotes. A letter causes ValueError."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Exception types",
@@ -28,7 +31,10 @@
       "options": [["KeyError", "KeyError"], ["ValueError", "ValueError"], ["IndexError", "IndexError"]],
       "correct": 2,
       "why": ["Нулевой позиции в пустом списке нет. Ошибка относится к индексу.", "An empty list has no position zero. The failure concerns an index."],
-      "quizCode": "print([][0])"
+      "quizCode": "print([][0])",
+      "hint": ["Обращение по отсутствующему ключу в скобках даёт KeyError. Нужен метод, возвращающий None по умолчанию.", "Indexing a missing key raises KeyError. Use a lookup that defaults to None."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Handling exceptions",
@@ -43,7 +49,10 @@
       "options": [["ZeroDivisionError", "ZeroDivisionError"], ["bad", "bad"], ["None", "None"]],
       "correct": 0,
       "why": ["Тип ZeroDivisionError не совпадает с указанным обработчиком.", "ZeroDivisionError does not match that handler."],
-      "quizCode": "try:\n    print(1 / 0)\nexcept ValueError:\n    print(\"bad\")"
+      "quizCode": "try:\n    print(1 / 0)\nexcept ValueError:\n    print(\"bad\")",
+      "hint": ["В int передана строка допустимого типа, но с недопустимым содержимым. Ловите ошибку значения.", "int accepts strings, but these contents are invalid. Catch the value error."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Raising exceptions",
@@ -58,7 +67,10 @@
       "options": [["ValueError", "ValueError"], ["None", "None"], ["limit", "limit"]],
       "correct": 2,
       "why": ["После as доступен объект ошибки. Его печать показала переданное сообщение.", "The name after as receives the exception. Printing it displays the supplied message."],
-      "quizCode": "try:\n    raise ValueError(\"limit\")\nexcept ValueError as err:\n    print(err)"
+      "quizCode": "try:\n    raise ValueError(\"limit\")\nexcept ValueError as err:\n    print(err)",
+      "hint": ["Создать объект ошибки недостаточно, чтобы попасть в except. Явно возбудите исключение.", "Constructing an error object does not enter except. Raise the exception explicitly."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Cleanup with finally",
@@ -73,7 +85,10 @@
       "options": [["end", "end"], ["2", "2"], ["bad", "bad"]],
       "correct": 0,
       "why": ["Успешное преобразование не печатается, обработчик пропускается, finally выполняется.", "The conversion succeeds silently, the handler is skipped and finally runs."],
-      "quizCode": "try:\n    int(\"2\")\nexcept ValueError:\n    print(\"bad\")\nfinally:\n    print(\"end\")"
+      "quizCode": "try:\n    int(\"2\")\nexcept ValueError:\n    print(\"bad\")\nfinally:\n    print(\"end\")",
+      "hint": ["Для очистки нужен блок, выполняемый и при успехе, и при исключении. Выровняйте его с try.", "Use the cleanup block that runs on success or exception. Align it with try."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.04.02": [
@@ -90,7 +105,10 @@
       "options": [["gz", "gz"], ["a.tar", "a.tar"], ["a", "a"]],
       "correct": 1,
       "why": ["Отбрасывается только последнее расширение .gz.", "Only the last extension .gz is removed."],
-      "quizCode": "from pathlib import Path\nprint(Path(\"a.tar.gz\").stem)"
+      "quizCode": "from pathlib import Path\nprint(Path(\"a.tar.gz\").stem)",
+      "hint": ["Если видите events без расширения, выберите свойство пути с последним суффиксом, включая точку.", "If you see events alone, select the final suffix including its dot."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "UTF-8 text",
@@ -105,7 +123,10 @@
       "options": [["1", "1"], ["2", "2"], ["4", "4"]],
       "correct": 1,
       "why": ["Кириллическая буква Я занимает два байта в UTF-8. Число байтов отличается от длины текста.", "Я uses two UTF-8 bytes. Byte length differs from text length."],
-      "quizCode": "print(len(\"Я\".encode(\"utf-8\")))"
+      "quizCode": "print(len(\"Я\".encode(\"utf-8\")))",
+      "hint": ["При UnicodeDecodeError проверьте кодировку записи. Читайте с той же кодировкой.", "For UnicodeDecodeError match the encoding used when writing."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Context managers",
@@ -120,7 +141,10 @@
       "options": [["None", "None"], ["False", "False"], ["True", "True"]],
       "correct": 1,
       "why": ["Во время выполнения тела файл открыт. Закрытие произойдёт при выходе.", "The file remains open during the body. It closes on exit."],
-      "quizCode": "with open(\"file.txt\", \"w\") as f:\n    print(f.closed)"
+      "quizCode": "with open(\"file.txt\", \"w\") as f:\n    print(f.closed)",
+      "hint": ["Если файл остаётся открытым, поместите open в контекстный блок и проверяйте closed после выхода из него.", "If the file stays open, use a context block and inspect closed after exiting it."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Processing lines",
@@ -135,7 +159,10 @@
       "options": [["1", "1"], ["2", "2"], ["3", "3"]],
       "correct": 1,
       "why": ["У строки два символа. Поэтому повторное добавление переноса через print бывает заметно.", "There are two characters. Adding a further newline with print can be visible."],
-      "quizCode": "print(len(\"A\\n\"))"
+      "quizCode": "print(len(\"A\\n\"))",
+      "hint": ["Левые пробелы должны остаться. Уберите перевод строки только с правого края.", "Preserve leading spaces. Remove the newline at the right edge only."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Writing and appending",
@@ -150,7 +177,10 @@
       "options": [["None", "None"], ["2", "2"], ["4", "4"]],
       "correct": 1,
       "why": ["При текстовой записи write вернул число записанных символов, здесь два.", "Text write returns the character count, here two."],
-      "quizCode": "with open(\"demo.txt\", \"w\", encoding=\"utf-8\") as f:\n    print(f.write(\"ёж\"))"
+      "quizCode": "with open(\"demo.txt\", \"w\", encoding=\"utf-8\") as f:\n    print(f.write(\"ёж\"))",
+      "hint": ["Буква w очистит файл при открытии. Выберите режим добавления. Число 2 показывает количество записанных символов в ok, а не размер файла.", "Mode w truncates the file. Choose append mode. The 2 counts characters written for ok, not the file size."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.04.03": [
@@ -167,7 +197,10 @@
       "options": [["<class 'int'>", "<class 'int'>"], ["<class 'bytes'>", "<class 'bytes'>"], ["<class 'str'>", "<class 'str'>"]],
       "correct": 1,
       "why": ["Результат кодирования — байты, даже для двух латинских букв.", "Encoding produces bytes even for two Latin letters."],
-      "quizCode": "print(type(\"ok\".encode()))"
+      "quizCode": "print(type(\"ok\".encode()))",
+      "hint": ["При выводе с префиксом b вы всё ещё видите байты. Декодируйте их в строку.", "A leading b indicates bytes. Decode them to text."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "CSV delimiters",
@@ -182,7 +215,10 @@
       "options": [["1", "1"], ["2", "2"], ["3", "3"]],
       "correct": 1,
       "why": ["Первая запятая внутри кавычек. Только вторая завершает поле.", "Only the second comma delimits fields because the first is quoted."],
-      "quizCode": "import csv\nprint(len(next(csv.reader(['\"a,b\",c']))))"
+      "quizCode": "import csv\nprint(len(next(csv.reader(['\"a,b\",c']))))",
+      "hint": ["Если получилось одно поле, укажите символ, который стоит между a и b.", "If you got one field, specify the character between a and b."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "JSON value types",
@@ -197,7 +233,10 @@
       "options": [["<class 'list'>", "<class 'list'>"], ["<class 'tuple'>", "<class 'tuple'>"], ["<class 'dict'>", "<class 'dict'>"]],
       "correct": 0,
       "why": ["Массив преобразуется в список.", "An array becomes a list."],
-      "quizCode": "import json\nprint(type(json.loads('[1, 2]')))"
+      "quizCode": "import json\nprint(type(json.loads('[1, 2]')))",
+      "hint": ["Внутри строки нужен маркер отсутствия значения из JSON строчными буквами. Python преобразует его в None.", "Use the lowercase JSON missing-value literal inside the string. Python converts it to None."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Serialising and parsing",
@@ -212,7 +251,10 @@
       "options": [["False", "False"], ["TypeError", "TypeError"], ["True", "True"]],
       "correct": 0,
       "why": ["Кортеж записывается массивом, обратно получается список. Контрольное преобразование обнаруживает смену типа.", "A tuple serialises as an array and returns as a list. A round trip reveals the type change."],
-      "quizCode": "import json\nprint(json.loads(json.dumps((1, 2))) == (1, 2))"
+      "quizCode": "import json\nprint(json.loads(json.dumps((1, 2))) == (1, 2))",
+      "hint": ["На входе список Python, на выходе текст JSON. Нужен метод сериализации в строку, без файла.", "Start with a Python list and serialize to a JSON string without a file."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "JSON Lines",
@@ -227,7 +269,10 @@
       "options": [["json.decoder.JSONDecodeError", "json.decoder.JSONDecodeError"], ["[1, 2]", "[1, 2]"], ["2", "2"]],
       "correct": 0,
       "why": ["loads ждёт одно значение. Две записи требуют двух вызовов.", "loads expects a single value. Two records require separate calls."],
-      "quizCode": "import json\nprint(json.loads('1\\n2'))"
+      "quizCode": "import json\nprint(json.loads('1\\n2'))",
+      "hint": ["Попытка взять поле n у строки завершится ошибкой. Сначала разберите JSON из строки.", "Indexing raw text by n fails. Parse the JSON string first."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.04.04": [
@@ -244,7 +289,10 @@
       "options": [["2.9", "2.9"], ["2", "2"], ["3", "3"]],
       "correct": 1,
       "why": ["floor округляет вниз. После from имя функции доступно напрямую.", "floor rounds down. A from import exposes the function name directly."],
-      "quizCode": "from math import floor\nprint(floor(2.9))"
+      "quizCode": "from math import floor\nprint(floor(2.9))",
+      "hint": ["Если имя math неизвестно, подключите весь модуль, чтобы обратиться к его функции через точку.", "If math is undefined, import the entire module to use its qualified function name."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Modules and packages",
@@ -258,7 +306,10 @@
       "question": ["Как обратиться к функции clean из tools/text.py в обычном пакете tools?", "How do you import clean from tools/text.py in package tools?"],
       "options": [["import tools/text.py", "import tools/text.py"], ["from text.py import clean", "from text.py import clean"], ["from tools.text import clean", "from tools.text import clean"]],
       "correct": 2,
-      "why": ["Запускайте из каталога, содержащего tools, чтобы пакет был доступен для импорта.", "Run from the directory containing tools so the package is importable."]
+      "why": ["Запускайте из каталога, содержащего tools, чтобы пакет был доступен для импорта.", "Run from the directory containing tools so the package is importable."],
+      "hint": ["В пакете urllib выберите подмодуль для разбора адресов. Имя функции urlsplit идёт после import.", "In urllib choose the URL parsing submodule. The function name follows import."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "The entry point",
@@ -273,7 +324,10 @@
       "options": [["lesson.py", "lesson.py"], ["__main__", "__main__"], ["None", "None"]],
       "correct": 1,
       "why": ["Здесь выполняется самостоятельный файл. Его имя на диске не меняет служебную метку.", "A standalone script receives the special marker regardless of filename."],
-      "quizCode": "print(__name__)"
+      "quizCode": "print(__name__)",
+      "hint": ["Если файл при прямом запуске молчит, сверьте специальное имя. По два подчёркивания с обеих сторон.", "If direct execution is silent, check the special name with two underscores on each side."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Command-line arguments",
@@ -288,7 +342,10 @@
       "options": [["14", "14"], ["TypeError", "TypeError"], ["77", "77"]],
       "correct": 2,
       "why": ["Без type аргумент остаётся строкой. Оператор повторяет её дважды.", "Without type the argument stays text and is repeated twice."],
-      "quizCode": "import argparse\np = argparse.ArgumentParser()\np.add_argument(\"n\")\nprint(p.parse_args([\"7\"]).n * 2)"
+      "quizCode": "import argparse\np = argparse.ArgumentParser()\np.add_argument(\"n\")\nprint(p.parse_args([\"7\"]).n * 2)",
+      "hint": ["Если получили 77, аргумент остался строкой. Передайте тип целого числа для преобразования при разборе.", "If you got 77, the argument stayed text. Set its parser type to an integer."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Logging",
@@ -302,14 +359,17 @@
       "question": ["Какой уровень пройдёт при пороге ERROR?", "Which level passes an ERROR threshold?"],
       "options": [["INFO", "INFO"], ["WARNING", "WARNING"], ["ERROR", "ERROR"]],
       "correct": 2,
-      "why": ["INFO и WARNING ниже выбранного порога.", "INFO and WARNING are below the threshold."]
+      "why": ["INFO и WARNING ниже выбранного порога.", "INFO and WARNING are below the threshold."],
+      "hint": ["Если метка WARNING, выберите уровень ошибки у модуля logging. Сообщение может появиться в потоке stderr.", "For a WARNING label, select the error level in logging. The message may appear on stderr."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.04.05": [
     {
       "title": "Isolated environments",
       "source": "venv2",
-      "explain": ["Виртуальное окружение хранит настройки интерпретатора и локальные пакеты проекта. В новой учебной папке запустите модуль venv через -m. В Linux источник активации меняет поиск команд текущей оболочки.", "A virtual environment keeps interpreter settings and installed project packages. In a new practice folder run venv with -m. Activating on Linux changes how the current shell resolves commands."],
+      "explain": ["Виртуальное окружение изолирует установленные пакеты проекта. В отдельной пустой учебной папке первая команда создаст каталог .venv. Опция -m запускает модуль Python. Вторая команда активирует окружение в текущей оболочке, третья проверяет результат.", "A virtual environment isolates project packages. In an empty practice folder the first command creates .venv. The -m option runs a Python module. Line two activates the environment in the current shell. Line three checks it."],
       "example": "python3 -m venv .venv\nsource .venv/bin/activate\npython -c \"import sys; print(sys.prefix != sys.base_prefix)\"",
       "result": "True",
       "read": ["Проверка сравнивает активное окружение с базовой установкой. В VS Code выберите .venv/bin/python. Для выхода из активированной среды выполните deactivate.", "Compare the active prefix with the base installation. In VS Code select .venv/bin/python. Leave an activated environment with deactivate."],
@@ -319,8 +379,10 @@
       "options": [["main.py", "main.py"], [".venv/", ".venv/"], ["pyproject.toml", "pyproject.toml"]],
       "correct": 1,
       "why": ["В репозиторий кладут описание проекта. Установленные файлы окружения воспроизводят на каждой машине.", "Commit project metadata and recreate installed files on each machine."],
-      "textExample": true,
-      "textTask": true
+      "hint": ["После -m укажите имя модуля без точки. Последний аргумент с точкой задаёт каталог. Успех обычно без вывода.", "After -m use the module name without a dot. The dotted final argument names the directory. Success is usually silent."],
+      "exampleMode": "shell",
+      "taskMode": "shell",
+      "outcome": ["Создан файл .venv/bin/python (обычно без вывода)", ".venv/bin/python is created (usually silent)"]
     },
     {
       "title": "Installing packages",
@@ -335,8 +397,10 @@
       "options": [["python -m pip --version", "python -m pip --version"], ["python -m venv", "python -m venv"], ["git status", "git status"]],
       "correct": 0,
       "why": ["В выводе видны путь к pip и версия связанного Python.", "The output includes the pip path and Python version."],
-      "textExample": true,
-      "textTask": true
+      "hint": ["Если пакет не найден, проверьте активную среду. Нужна команда просмотра сведений об одном пакете.", "If the package is missing, verify your active environment. Use the command that displays a single package."],
+      "exampleMode": "shell",
+      "taskMode": "shell",
+      "steps": [["Продолжайте в папке с .venv из прошлого урока. Если открыли новый терминал, выполните в Bash команду source .venv/bin/activate. Затем проверьте путь командой command -v python. Он должен вести в .venv/bin.", "Stay in the folder containing .venv from the previous lesson. In a new Bash terminal run source .venv/bin/activate. Then check command -v python. It should point into .venv/bin."]]
     },
     {
       "title": "A project with uv",
@@ -351,8 +415,9 @@
       "options": [["uv run python", "uv run python"], ["uv --version", "uv --version"], ["uv add --dev pytest", "uv add --dev pytest"]],
       "correct": 2,
       "why": ["Подкоманда add изменяет описание проекта и обновляет окружение.", "add changes metadata and updates the environment."],
-      "textExample": true,
-      "textTask": true
+      "hint": ["При отсутствии pyproject.toml перейдите в каталог demo. Используйте команду запуска внутри проекта uv.", "If pyproject.toml is missing, enter demo. Use the command for running within a uv project."],
+      "exampleMode": "shell",
+      "taskMode": "shell"
     },
     {
       "title": "Project metadata",
@@ -367,8 +432,12 @@
       "options": [["3.13", "3.13"], ["3.12", "3.12"], ["3.10", "3.10"]],
       "correct": 1,
       "why": ["Обе границы должны выполняться одновременно, верхняя исключена.", "Both constraints apply and the upper bound is exclusive."],
-      "textExample": true,
-      "textTask": true
+      "hint": ["Если версия 3.11 исключена, добавьте равенство к нижней границе. Измените существующую строку в секции project.", "If 3.11 is excluded, include equality in the lower bound. Edit the existing line in the project section."],
+      "exampleMode": "toml",
+      "taskMode": "toml",
+      "steps": [["Откройте для этого примера отдельную папку collector. В редакторе создайте pyproject.toml и сохраните в нём весь блок. Прежний проект demo оставьте как есть.", "Use a separate collector directory. Create pyproject.toml in the editor there and save the entire block. Leave the earlier demo project untouched."]],
+      "outcome": ["Допускается Python 3.11 и новее", "Python 3.11 or later is allowed"],
+      "exampleOutcome": ["Допускается Python 3.11 и новее", "Python 3.11 or later is allowed"]
     },
     {
       "title": "Locking and syncing",
@@ -383,8 +452,12 @@
       "options": [["__pycache__/", "__pycache__/"], ["pyproject.toml + uv.lock", "pyproject.toml + uv.lock"], [".venv/", ".venv/"]],
       "correct": 1,
       "why": ["Сохранённые требования и выбранные версии позволяют восстановить окружение на совместимой платформе.", "Tracked constraints and resolved versions let a compatible platform rebuild the environment."],
-      "textExample": true,
-      "textTask": true
+      "hint": ["Если uv сообщает об устаревшем uv.lock, сравните зависимости с pyproject.toml. Выберите флаг, запрещающий автоматическую перезапись.", "If uv reports a stale uv.lock, compare dependencies with pyproject.toml. Choose the flag that forbids automatic updates."],
+      "exampleMode": "shell",
+      "taskMode": "shell",
+      "steps": [["Откройте встроенный терминал VS Code в папке collector. Выполните ls и убедитесь, что там есть pyproject.toml. Первая команда создаёт или обновляет файл фиксации, вторая проверяет его без изменений, третья создаёт окружение по зафиксированным версиям.", "Open the VS Code terminal in collector. Use ls to check for pyproject.toml. The first command creates or updates the lockfile. The second verifies it without changes. The third builds an environment from the locked versions."]],
+      "outcome": ["Окружение .venv синхронизировано", ".venv is synchronized"],
+      "exampleOutcome": ["Окружение .venv синхронизировано", ".venv is synchronized"]
     }
   ]
 }

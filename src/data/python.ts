@@ -11,17 +11,22 @@ import asyncCode from './python/07.json';
 import references from './python/references.json';
 import units from './python/units.json';
 
+export type PythonPlace = 'shell' | 'palette' | 'toml' | 'keys' | 'script' | 'pytest' | 'debug' | 'repl';
 export type PythonLesson = Omit<Workshop, 'transfer'> & {
   py: true;
   input?: string;
   answerInput?: string;
   quizInput?: string;
   quizCode?: string;
-  textExample?: boolean;
-  textTask?: boolean;
+  exampleMode: PythonPlace;
+  taskMode: PythonPlace;
+  outcome?: Pair;
+  exampleOutcome?: Pair;
+  setupFile?: { name: string; code: string };
 };
-type Row = Omit<PythonLesson, 'py' | 'goal' | 'command' | 'source' | 'theory' | 'hint'> & {
+type Row = Omit<PythonLesson, 'py' | 'goal' | 'command' | 'source' | 'theory'> & {
   explain: Pair;
+  steps?: Pair[];
   source: keyof typeof references;
 };
 const rows = {
@@ -36,26 +41,14 @@ const rows = {
 } as unknown as Record<string, Row[]>;
 export const pythonUnits: Record<string, string> = units;
 export function pythonLessons(id: string): PythonLesson[] {
-  return rows[id].map(({ source, explain, ...row }) => {
+  return rows[id].map(({ source, explain, steps, ...row }) => {
     const [left, key, right] = row.blank;
     return {
       ...row,
       py: true,
       goal: explain,
-      theory: [],
+      theory: steps ?? [],
       command: left + key + right,
-      hint: [
-        'Сравните с примером выше. Длина ожидаемого фрагмента с пробелами — ' +
-          key.length +
-          '. Первый символ — «' +
-          key[0] +
-          '».',
-        'Compare with the worked example. Expected length including spaces is ' +
-          key.length +
-          '. First character is “' +
-          key[0] +
-          '”.',
-      ],
       source: references[source] as PythonLesson['source'],
     };
   });

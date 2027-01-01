@@ -13,7 +13,10 @@
       "options": [["0", "0"], ["7", "7"], ["9", "9"]],
       "correct": 1,
       "why": ["Первые скобки создают список. Вторые выбирают его первый элемент.", "The first brackets build a list. The second select its first item."],
-      "quizCode": "print([7, 9][0])"
+      "quizCode": "print([7, 9][0])",
+      "hint": ["Для замены последнего элемента считайте с конца. Индекс, равный длине списка, уже за его пределами.", "Count from the end to replace the last item. An index equal to list length is out of bounds."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Adding and removing items",
@@ -28,7 +31,10 @@
       "options": [["[1]", "[1]"], ["[2, 1]", "[2, 1]"], ["[1, 2]", "[1, 2]"]],
       "correct": 2,
       "why": ["Исчезло только первое значение 2.", "Only the first 2 is removed."],
-      "quizCode": "a = [2, 1, 2]\na.remove(2)\nprint(a)"
+      "quizCode": "a = [2, 1, 2]\na.remove(2)\nprint(a)",
+      "hint": ["Добавьте одно число в конец. Не присваивайте результат метода обратно переменной a, иначе получите None.", "Add one number to the end. Assigning the method result back to a would give None."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Numbering with enumerate",
@@ -43,7 +49,10 @@
       "options": [["1", "1"], ["0", "0"], ["5", "5"]],
       "correct": 2,
       "why": ["Второй позиционный аргумент заменяет значение start.", "The second positional argument supplies start."],
-      "quizCode": "for i, v in enumerate([\"A\"], 5):\n    print(i)"
+      "quizCode": "for i, v in enumerate([\"A\"], 5):\n    print(i)",
+      "hint": ["Для распаковки в i и v на каждом шаге нужна пара из номера и значения.", "Unpacking into i and v needs a pair of index and value on every step."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "References and copies",
@@ -58,7 +67,10 @@
       "options": [["[1, 2]", "[1, 2]"], ["[[1, 2]]", "[[1, 2]]"], ["[[1]]", "[[1]]"]],
       "correct": 1,
       "why": ["Обе внешние коллекции указывают на один внутренний список.", "Both outer collections refer to the same inner list."],
-      "quizCode": "a = [[1]]\nb = a.copy()\nb[0].append(2)\nprint(a)"
+      "quizCode": "a = [[1]]\nb = a.copy()\nb[0].append(2)\nprint(a)",
+      "hint": ["Если изменились оба списка, имена ссылаются на один объект. Создайте отдельную поверхностную копию.", "If both lists changed, the names share one object. Create a separate shallow copy."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Tuples and unpacking",
@@ -73,7 +85,10 @@
       "options": [["1 1", "1 1"], ["2 2", "2 2"], ["2 1", "2 1"]],
       "correct": 2,
       "why": ["Правая часть вычисляется до присваивания. Поэтому два значения меняются местами.", "The right side is evaluated before assignment, swapping both values."],
-      "quizCode": "a, b = 1, 2\na, b = b, a\nprint(a, b)"
+      "quizCode": "a, b = 1, 2\na, b = b, a\nprint(a, b)",
+      "hint": ["Значения присваиваются по порядку. Второе имя должно совпасть с именем в print.", "Assignment follows position. The second name must match the one in print."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "List comprehensions",
@@ -88,7 +103,10 @@
       "options": [["[0, 2, 4]", "[0, 2, 4]"], ["[1, 3, 5]", "[1, 3, 5]"], ["[1, 3]", "[1, 3]"]],
       "correct": 2,
       "why": ["Остаток 1 выделяет нечётные числа. Пятёрка в range(5) не входит.", "A remainder of one selects odd integers. The stop value five is excluded."],
-      "quizCode": "print([x for x in range(5) if x % 2 == 1])"
+      "quizCode": "print([x for x in range(5) if x % 2 == 1])",
+      "hint": ["Если получили 0, 2, 4, 6, вы удвоили значения. Возведите каждый элемент в степень.", "If you got 0, 2, 4, 6, you doubled the values. Raise each item to a power."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.02.02": [
@@ -105,7 +123,10 @@
       "options": [["4", "4"], ["6", "6"], ["3", "3"]],
       "correct": 2,
       "why": ["Множество содержит только b, a и n.", "The set contains only b, a and n."],
-      "quizCode": "print(len(set(\"banana\")))"
+      "quizCode": "print(len(set(\"banana\")))",
+      "hint": ["Если длина осталась 3, сначала соберите уникальные элементы и только потом измерьте размер.", "If length is still 3, collect unique items before measuring size."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Set operations",
@@ -120,7 +141,10 @@
       "options": [["[1, 3]", "[1, 3]"], ["[4]", "[4]"], ["[2]", "[2]"]],
       "correct": 1,
       "why": ["Из левого множества исключена двойка. Остаётся четвёрка.", "Two is removed from the left set, leaving four."],
-      "quizCode": "print(sorted({2, 4} - {1, 2, 3}))"
+      "quizCode": "print(sorted({2, 4} - {1, 2, 3}))",
+      "hint": ["Если появились 1 и 3, вы объединили множества. Выберите пересечение, оставив только общее.", "If 1 and 3 appear, you took a union. Use intersection for common items."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Keys and values",
@@ -135,7 +159,10 @@
       "options": [["1", "1"], ["0", "0"], ["2", "2"]],
       "correct": 0,
       "why": ["Повторная запись по тому же ключу заменяет значение.", "Writing the same key replaces its value."],
-      "quizCode": "d = {\"x\": 1}\nd[\"x\"] = 2\nprint(len(d))"
+      "quizCode": "d = {\"x\": 1}\nd[\"x\"] = 2\nprint(len(d))",
+      "hint": ["При KeyError используйте чтение с запасным значением. Оно не добавляет ключ в словарь.", "For KeyError use a lookup with a fallback. It leaves the dictionary unchanged."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Iterating over dictionaries",
@@ -150,7 +177,10 @@
       "options": [["['x', 'y']", "['x', 'y']"], ["[5, 2]", "[5, 2]"], ["['y', 'x']", "['y', 'x']"]],
       "correct": 0,
       "why": ["list собирает то, что выдаёт обычный перебор словаря, то есть ключи.", "list collects the ordinary dictionary iteration values, namely keys."],
-      "quizCode": "d = {\"x\": 5, \"y\": 2}\nprint(list(d))"
+      "quizCode": "d = {\"x\": 5, \"y\": 2}\nprint(list(d))",
+      "hint": ["Обычный обход словаря выдаёт ключи. Для распаковки k и v запросите пары.", "Normal iteration gives keys. Request pairs for k and v."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Counting frequencies",
@@ -165,7 +195,10 @@
       "options": [["1", "1"], ["3", "3"], ["2", "2"]],
       "correct": 2,
       "why": ["Counter из модуля collections считает каждое вхождение. Буква a встретилась два раза.", "Counter from collections counts occurrences. The letter a occurs twice."],
-      "quizCode": "from collections import Counter\nprint(Counter(\"abac\")[\"a\"])"
+      "quizCode": "from collections import Counter\nprint(Counter(\"abac\")[\"a\"])",
+      "hint": ["Первое появление должно дать 1 после прибавления единицы. Восстановите начальный счёт.", "The first occurrence must give 1 after incrementing. Work backwards to the starting count."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Nested collections",
@@ -180,7 +213,10 @@
       "options": [["KeyError", "KeyError"], ["IndexError", "IndexError"], ["1", "1"]],
       "correct": 0,
       "why": ["Выполнение остановится при поиске ключа b, до обращения к индексу списка.", "The missing b key fails before list indexing."],
-      "quizCode": "data = {\"a\": [1, 2]}\nprint(data[\"b\"][0])"
+      "quizCode": "data = {\"a\": [1, 2]}\nprint(data[\"b\"][0])",
+      "hint": ["Сначала укажите позицию второго словаря, затем ключ n. Начальная позиция равна нулю.", "Select the second dictionary by position before reading key n. Positions start at zero."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.02.03": [
@@ -197,7 +233,10 @@
       "options": [["0", "0"], ["2", "2"], ["3", "3"]],
       "correct": 1,
       "why": ["Пустая строка даёт ноль символов, вторая даёт два.", "The empty string contributes zero characters and the second contributes two."],
-      "quizCode": "print(sum(len(x) for x in [\"\", \"xy\"]))"
+      "quizCode": "print(sum(len(x) for x in [\"\", \"xy\"]))",
+      "hint": ["Пустая строка тоже элемент. Измерьте длину списка, а не отдельных строк.", "An empty string counts too. Measure the list itself."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Linear search",
@@ -212,7 +251,10 @@
       "options": [["3", "3"], ["True", "True"], ["False", "False"]],
       "correct": 2,
       "why": ["Подходящего элемента нет. Оператор in возвращает признак, а не число сравнений.", "No item matches. Membership returns a Boolean, distinct from comparison count."],
-      "quizCode": "a = [1, 3, 8]\nprint(2 in a)"
+      "quizCode": "a = [1, 3, 8]\nprint(2 in a)",
+      "hint": ["Если видны два индекса, закончите перебор сразу после вывода первого совпадения.", "If two indices appear, exit immediately after printing the first match."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Binary search",
@@ -227,7 +269,10 @@
       "options": [["3", "3"], ["2", "2"], ["-1", "-1"]],
       "correct": 0,
       "why": ["Точка вставки может совпасть с длиной. Перед доступом к элементу проверьте границу.", "An insertion point may equal the length. Check bounds before indexing."],
-      "quizCode": "from bisect import bisect_left\nprint(bisect_left([2, 4, 8], 9))"
+      "quizCode": "from bisect import bisect_left\nprint(bisect_left([2, 4, 8], 9))",
+      "hint": ["Используйте импортированную функцию поиска левой позиции вставки. Вставить 5 нужно перед 8.", "Use the imported left insertion search. Place 5 before 8."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Sorting by a key",
@@ -242,7 +287,10 @@
       "options": [["[1, 2, 3]", "[1, 2, 3]"], ["[3, 2, 1]", "[3, 2, 1]"], ["[3, 1, 2]", "[3, 1, 2]"]],
       "correct": 1,
       "why": ["reverse=True задаёт убывание по выбранному ключу.", "reverse=True orders by descending key."],
-      "quizCode": "print(sorted([2, 1, 3], reverse=True))"
+      "quizCode": "print(sorted([2, 1, 3], reverse=True))",
+      "hint": ["При TypeError проверьте, что в key передано имя функции без скобок. Она измеряет длину каждой строки.", "For TypeError pass the length function itself to key without parentheses."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Linear and quadratic growth",
@@ -257,7 +305,10 @@
       "options": [["16", "16"], ["12", "12"], ["6", "6"]],
       "correct": 2,
       "why": ["Если сравнить каждую пару разных позиций один раз, останется 6 проверок. Рост всё равно квадратичный.", "Comparing each distinct pair only once gives 6 checks. Growth remains quadratic."],
-      "quizCode": "n = 4\nprint(n * (n - 1) // 2)"
+      "quizCode": "n = 4\nprint(n * (n - 1) // 2)",
+      "hint": ["Если каждый из восьми элементов сравнить со всеми восемью, получится квадрат размера входа.", "Comparing each of eight items to all eight gives the square of the input size."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Hash-based lookup",
@@ -272,7 +323,10 @@
       "options": [["KeyError", "KeyError"], ["TypeError", "TypeError"], ["3", "3"]],
       "correct": 1,
       "why": ["Обычный список не хешируется. Словарь нельзя создать с таким ключом.", "A regular list is unhashable, so dictionary construction fails."],
-      "quizCode": "print({[1]: 3})"
+      "quizCode": "print({[1]: 3})",
+      "hint": ["При unhashable type замените список неизменяемой последовательностью. Оба числа внутри пригодны для ключа.", "For unhashable type convert the list to an immutable sequence. Both integers are hashable."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.02.04": [
@@ -289,7 +343,10 @@
       "options": [["2", "2"], ["1", "1"], ["3", "3"]],
       "correct": 0,
       "why": ["Первый вызов снял 3. Второй вернул 2.", "The first call removes 3 and the next returns 2."],
-      "quizCode": "s = [1, 2, 3]\ns.pop()\nprint(s.pop())"
+      "quizCode": "s = [1, 2, 3]\ns.pop()\nprint(s.pop())",
+      "hint": ["Стек отдаёт последнее добавленное значение. Вызовите метод удаления с конца без индекса.", "A stack returns the most recent item. Remove from the end without an index."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Queues",
@@ -304,7 +361,10 @@
       "options": [["4", "4"], ["None", "None"], ["3", "3"]],
       "correct": 0,
       "why": ["pop без left берёт элемент справа.", "Plain pop takes the rightmost item."],
-      "quizCode": "from collections import deque\nq = deque([3, 4])\nprint(q.pop())"
+      "quizCode": "from collections import deque\nq = deque([3, 4])\nprint(q.pop())",
+      "hint": ["Если получилось 4, взят правый край. Очередь отдаёт первый элемент слева.", "Getting 4 means you used the right end. Dequeue the leftmost item."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Trees",
@@ -319,7 +379,10 @@
       "options": [["1", "1"], ["0", "0"], ["KeyError", "KeyError"]],
       "correct": 1,
       "why": ["a присутствует в словаре, но у узла нет детей.", "a is present but has no children."],
-      "quizCode": "t = {\"r\": [\"a\"], \"a\": []}\nprint(len(t[\"a\"]))"
+      "quizCode": "t = {\"r\": [\"a\"], \"a\": []}\nprint(len(t[\"a\"]))",
+      "hint": ["У корня два прямых потомка. Измеряйте его список детей, иначе посчитаете и сам корень.", "Measure the root's list of direct children. Counting the whole tree includes the root."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Graphs and adjacency lists",
@@ -334,7 +397,10 @@
       "options": [["True", "True"], ["False", "False"], ["KeyError", "KeyError"]],
       "correct": 1,
       "why": ["Путь в обратном направлении не задан.", "No edge in the opposite direction is recorded."],
-      "quizCode": "g = {\"a\": [\"b\"], \"b\": []}\nprint(\"a\" in g[\"b\"])"
+      "quizCode": "g = {\"a\": [\"b\"], \"b\": []}\nprint(\"a\" in g[\"b\"])",
+      "hint": ["Проверьте наличие y среди соседей x. Сравнение со всем списком даст другой результат.", "Check for y among the neighbors of x. Comparing with the entire list gives a different result."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Breadth-first search",
@@ -349,7 +415,10 @@
       "options": [["2", "2"], ["0", "0"], ["1", "1"]],
       "correct": 2,
       "why": ["Повторное добавление вершины в множество не меняет его размер.", "Adding a seen vertex again leaves the set size unchanged."],
-      "quizCode": "seen = {\"a\"}\nseen.add(\"a\")\nprint(len(seen))"
+      "quizCode": "seen = {\"a\"}\nseen.add(\"a\")\nprint(len(seen))",
+      "hint": ["Для обхода в ширину сначала извлеките самый старый узел. d встал в конец очереди.", "For breadth-first traversal remove the oldest node first. d joined the back."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Depth-first search and cycles",
@@ -363,7 +432,10 @@
       "question": ["Оба пути A → B → D и A → C → D приходят в D. Доказан ли цикл?", "Two paths A → B → D and A → C → D both reach D. Is a cycle proved?"],
       "options": [["Нет", "No"], ["Да", "Yes"], ["Только при BFS", "Only with BFS"]],
       "correct": 0,
-      "why": ["Разные пути могут сходиться. Для цикла нужен возврат к предку на текущем пути.", "Paths may converge. A cycle needs a return to an ancestor on the active path."]
+      "why": ["Разные пути могут сходиться. Для цикла нужен возврат к предку на текущем пути.", "Paths may converge. A cycle needs a return to an ancestor on the active path."],
+      "hint": ["При обходе в глубину берите последнюю отложенную вершину. В списке она справа.", "For depth-first traversal take the most recently stacked node on the right."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ]
 }

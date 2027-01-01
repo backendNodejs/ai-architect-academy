@@ -13,7 +13,10 @@
       "options": [["250", "250"], ["0.25", "0.25"], ["12.25", "12.25"]],
       "correct": 1,
       "why": ["Четверть секунды в исходных единицах равна 0.25.", "A quarter second is 0.25 in the original units."],
-      "quizCode": "start, end = 12.0, 12.25\nprint(end - start)"
+      "quizCode": "start, end = 12.0, 12.25\nprint(end - start)",
+      "hint": ["Если время стало меньше, вы перевели единицы в обратную сторону. В одной секунде тысяча миллисекунд.", "If the value got smaller, the conversion was reversed. One second has a thousand milliseconds."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Sequential calls",
@@ -27,7 +30,10 @@
       "question": ["Два последовательных ожидания по 40 мс. Сколько займут сами паузы в идеале?", "How much ideal wait time for two consecutive 40 ms waits?"],
       "options": [["40 ms", "40 ms"], ["20 ms", "20 ms"], ["80 ms", "80 ms"]],
       "correct": 2,
-      "why": ["Промежутки времени не пересекаются. Накладные расходы могут добавить время.", "Intervals do not overlap. Overhead may increase elapsed time."]
+      "why": ["Промежутки времени не пересекаются. Накладные расходы могут добавить время.", "Intervals do not overlap. Overhead may increase elapsed time."],
+      "hint": ["При последовательном запуске вторая пауза начинается после первой. Обе длительности входят в итог.", "The second sequential pause begins after the first. Both durations contribute to the total."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Computation and I/O",
@@ -41,7 +47,10 @@
       "question": ["Какая операция моделирует ожидание без активных вычислений?", "Which operation models waiting without active computation?"],
       "options": [["sorted([3, 1])", "sorted([3, 1])"], ["time.sleep(0.1)", "time.sleep(0.1)"], ["sum(range(10000))", "sum(range(10000))"]],
       "correct": 1,
-      "why": ["sleep приостанавливает текущий поток. Сумма и сортировка требуют вычислений.", "sleep suspends the current thread. Summing and sorting use CPU."]
+      "why": ["sleep приостанавливает текущий поток. Сумма и сортировка требуют вычислений.", "sleep suspends the current thread. Summing and sorting use CPU."],
+      "hint": ["Если измерение растёт во время сна как обычные часы, выберите счётчик процессорного времени процесса.", "If the timer counts sleeping like wall time, select the process CPU clock."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Concurrency and parallelism",
@@ -55,7 +64,10 @@
       "question": ["Когда второй вызов нельзя начать одновременно с первым?", "When must the second call wait?"],
       "options": [["Оба возвращают текст", "Both return text"], ["Ему нужен результат первого", "It consumes the first result"], ["У обоих есть задержка", "Both have a delay"]],
       "correct": 1,
-      "why": ["Зависимость по данным определяет порядок запуска даже в асинхронной программе.", "A data dependency constrains ordering even in asynchronous code."]
+      "why": ["Зависимость по данным определяет порядок запуска даже в асинхронной программе.", "A data dependency constrains ordering even in asynchronous code."],
+      "hint": ["При общем старте и полном перекрытии ожиданий итог определяет самое долгое. Сумма завысит оценку.", "With simultaneous fully overlapping waits the longest determines completion. Adding overestimates it."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.07.02": [
@@ -71,7 +83,10 @@
       "question": ["Что вернёт вызов hello() до запуска?", "What does calling hello() return before execution?"],
       "options": [["None", "None"], ["Объект корутины", "Coroutine object"], ["7", "7"]],
       "correct": 1,
-      "why": ["Значение 7 станет доступно после завершения тела корутины.", "Seven becomes available when the coroutine finishes."]
+      "why": ["Значение 7 станет доступно после завершения тела корутины.", "Seven becomes available when the coroutine finishes."],
+      "hint": ["При coroutine was never awaited передайте созданную корутину функции запуска цикла событий в файле Python.", "For coroutine was never awaited pass the coroutine to the event loop runner in your script."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Awaiting work",
@@ -86,7 +101,10 @@
       "options": [["None", "None"], ["TypeError", "TypeError"], ["3", "3"]],
       "correct": 1,
       "why": ["Целое число не поддерживает ожидание через await.", "An integer is not awaitable."],
-      "quizCode": "import asyncio\nasync def f():\n    return await 3\nprint(asyncio.run(f()))"
+      "quizCode": "import asyncio\nasync def f():\n    return await 3\nprint(asyncio.run(f()))",
+      "hint": ["Внутри async def явно дождитесь sleep. Повторный запуск цикла событий внутри работающего цикла вызовет ошибку.", "Await sleep inside async def. Starting another event loop inside the current one fails."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Starting an event loop",
@@ -100,7 +118,10 @@
       "question": ["Как вызвать main внутри уже выполняющейся async def?", "How do you call main inside a running async def?"],
       "options": [["await main()", "await main()"], ["asyncio.run(main())", "asyncio.run(main())"], ["print(main)", "print(main)"]],
       "correct": 0,
-      "why": ["Внутри существующего цикла можно дождаться корутины напрямую.", "Within an existing loop await the coroutine directly."]
+      "why": ["Внутри существующего цикла можно дождаться корутины напрямую.", "Within an existing loop await the coroutine directly."],
+      "hint": ["Если ожидалась корутина, а передана функция, добавьте скобки вызова к имени main.", "If a coroutine was expected but a function was received, call main with parentheses."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Scheduling tasks",
@@ -114,7 +135,10 @@
       "question": ["Какая операция получает результат задачи внутри корутины?", "How can a coroutine obtain the task result?"],
       "options": [["task.cancel()", "task.cancel()"], ["task.done()", "task.done()"], ["await task", "await task"]],
       "correct": 2,
-      "why": ["done сообщает состояние, cancel запрашивает отмену, await получает результат либо передаёт ошибку.", "done inspects state, cancel requests cancellation and await obtains a result or propagates a failure."]
+      "why": ["done сообщает состояние, cancel запрашивает отмену, await получает результат либо передаёт ошибку.", "done inspects state, cancel requests cancellation and await obtains a result or propagates a failure."],
+      "hint": ["У корутины нет метода done. Запланируйте выполнение и сохраните полученную задачу.", "A coroutine has no done method. Schedule it and keep the resulting task."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Awaiting several operations",
@@ -128,7 +152,10 @@
       "question": ["Как изменится результат примера при gather(b, a)?", "What changes with gather(b, a)?"],
       "options": [["['B', 'A']", "['B', 'A']"], ["['A', 'B']", "['A', 'B']"], ["None", "None"]],
       "correct": 0,
-      "why": ["Порядок результатов следует за аргументами независимо от длительности.", "Argument order controls result order independently of duration."]
+      "why": ["Порядок результатов следует за аргументами независимо от длительности.", "Argument order controls result order independently of duration."],
+      "hint": ["Нужна операция, ожидающая сразу несколько корутин и возвращающая результаты в порядке передачи.", "Use the operation that awaits several coroutines and returns results in argument order."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.07.03": [
@@ -144,7 +171,10 @@
       "question": ["Где безопасно читать result() обеих успешно завершённых задач?", "Where can both successful results be read reliably?"],
       "options": [["До запуска цикла", "Before starting the loop"], ["После выхода из блока", "After block exit"], ["Сразу после создания", "At creation"]],
       "correct": 1,
-      "why": ["Чтение result() до готовности может вызвать InvalidStateError.", "Reading result() too early can raise InvalidStateError."]
+      "why": ["Чтение result() до готовности может вызвать InvalidStateError.", "Reading result() too early can raise InvalidStateError."],
+      "hint": ["Если результат ещё не готов, прочитайте его после выхода из контекста группы задач. Проверьте Python 3.11 или новее.", "If the result is not ready, read it after leaving the task group. Check for Python 3.11 or newer."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Timeouts",
@@ -158,7 +188,10 @@
       "question": ["Что измеряет аргумент 0.1 у asyncio.timeout?", "What does 0.1 mean for asyncio.timeout?"],
       "options": [["10 s", "10 s"], ["100 ms", "100 ms"], ["1 ms", "1 ms"]],
       "correct": 1,
-      "why": ["Лимит задаётся в секундах. Десятая секунды равна ста миллисекундам.", "The limit is in seconds. A tenth of a second equals 100 milliseconds."]
+      "why": ["Лимит задаётся в секундах. Десятая секунды равна ста миллисекундам.", "The limit is in seconds. A tenth of a second equals 100 milliseconds."],
+      "hint": ["Ограничьте время всего блока в секундах. Перехватывайте TimeoutError снаружи контекста.", "Bound the entire block in seconds. Catch TimeoutError outside the context."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Cancellation and cleanup",
@@ -172,7 +205,10 @@
       "question": ["Где освобождать ресурс при отмене?", "Where should resource cleanup happen on cancellation?"],
       "options": [["Только при успехе", "Only on success"], ["finally", "finally"], ["После бесконечного ожидания", "After an endless wait"]],
       "correct": 1,
-      "why": ["finally исполняется и при выходе через исключение, если выполнение вошло в try.", "finally runs on exceptional exit once the try block has been entered."]
+      "why": ["finally исполняется и при выходе через исключение, если выполнение вошло в try.", "finally runs on exceptional exit once the try block has been entered."],
+      "hint": ["Запросите отмену до ожидания задачи. Затем дождитесь её, иначе отмена может ещё не завершиться.", "Request cancellation before awaiting the task. Then await it so cancellation can complete."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Semaphores",
@@ -186,7 +222,10 @@
       "question": ["Три работника создали каждый свой Semaphore(1). Сколько могут войти одновременно?", "Three workers each create a separate Semaphore(1). How many may enter together?"],
       "options": [["3", "3"], ["1", "1"], ["0", "0"]],
       "correct": 0,
-      "why": ["Три независимых ограничения дают три разрешения. Общий предел требует одного общего объекта.", "Separate limits give three permits. A global bound requires one shared object."]
+      "why": ["Три независимых ограничения дают три разрешения. Общий предел требует одного общего объекта.", "Separate limits give three permits. A global bound requires one shared object."],
+      "hint": ["Если locked() даёт True после первого входа, свободных разрешений нет. Оставьте ещё одно для второго вызова.", "If locked() is true after one entry, no permits remain. Leave one for a second call."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Async queues",
@@ -200,7 +239,10 @@
       "question": ["Как ограничить буфер пятью элементами?", "How can you limit buffering to five items?"],
       "options": [["asyncio.Queue()", "asyncio.Queue()"], ["asyncio.Queue(maxsize=5)", "asyncio.Queue(maxsize=5)"], ["q.join()", "q.join()"]],
       "correct": 1,
-      "why": ["maxsize ограничивает ожидающие элементы. Количество активных потребителей выбирается отдельно.", "maxsize bounds buffered items. Active consumer count is a separate choice."]
+      "why": ["maxsize ограничивает ожидающие элементы. Количество активных потребителей выбирается отдельно.", "maxsize bounds buffered items. Active consumer count is a separate choice."],
+      "hint": ["При зависании join проверьте, что каждому извлечённому элементу соответствует отметка завершения работы.", "If join hangs, ensure each retrieved item has one completion notification."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.07.04": [
@@ -216,7 +258,10 @@
       "question": ["Что подходит для to_thread в таком примере?", "What fits to_thread here?"],
       "options": [["Только объект корутины", "Only a coroutine object"], ["Уже вычисленное число", "Computed integer"], ["Обычная блокирующая функция", "Regular blocking function"]],
       "correct": 2,
-      "why": ["Рабочий поток вызывает переданный объект. Результат доступен через await.", "The worker invokes the callable. Await retrieves its result."]
+      "why": ["Рабочий поток вызывает переданный объект. Результат доступен через await.", "The worker invokes the callable. Await retrieves its result."],
+      "hint": ["Чтобы не задерживать цикл событий, передайте обычную функцию и её аргументы отдельно в помощник запуска в потоке.", "Avoid blocking the event loop. Pass the regular function and arguments separately to the thread helper."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Processes",
@@ -230,7 +275,10 @@
       "question": ["Какое значение exitcode ожидается при штатном завершении работника?", "Which exitcode indicates normal worker completion?"],
       "options": [["0", "0"], ["None", "None"], ["1", "1"]],
       "correct": 0,
-      "why": ["До окончания exitcode может быть None. После успешного завершения код равен нулю.", "Before termination exitcode may be None. Normal completion gives zero."]
+      "why": ["До окончания exitcode может быть None. После успешного завершения код равен нулю.", "Before termination exitcode may be None. Normal completion gives zero."],
+      "hint": ["Если exitcode ещё None, дождитесь завершения процесса после start. Запускайте сохранённый файл, не вставляйте его в консоль.", "If exitcode is still None, wait for the process after start. Run the saved file outside the interactive console."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Shared state and races",
@@ -244,7 +292,10 @@
       "question": ["Оба работника прочли 0 и каждый записал старое плюс один. Итог?", "Both read 0 then each writes the old value plus one. Final value?"],
       "options": [["2", "2"], ["1", "1"], ["0", "0"]],
       "correct": 1,
-      "why": ["Оба записали одно и то же значение 1. Одно обновление потеряно.", "Both write 1, losing one update."]
+      "why": ["Оба записали одно и то же значение 1. Одно обновление потеряно.", "Both write 1, losing one update."],
+      "hint": ["Используйте импортированный конструктор блокировки. Внутри with ресурс уже захвачен.", "Use the imported lock constructor. Inside with the lock is held."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Executor pools",
@@ -258,7 +309,10 @@
       "question": ["Какой метод отправляет одну операцию и сразу возвращает Future?", "Which method submits one operation and returns a Future?"],
       "options": [["pool.submit", "pool.submit"], ["pool.shutdown", "pool.shutdown"], ["list.append", "list.append"]],
       "correct": 0,
-      "why": ["Вызов pool.submit(fn, x) возвращает объект будущего результата. Метод result() ожидает его готовности.", "pool.submit(fn, x) returns a future. Its result() waits for completion."]
+      "why": ["Вызов pool.submit(fn, x) возвращает объект будущего результата. Метод result() ожидает его готовности.", "pool.submit(fn, x) returns a future. Its result() waits for completion."],
+      "hint": ["Список ответов сам по себе не подтверждает число потоков. Укажите заданный верхний предел работников явно.", "The output list cannot confirm the thread count. Set the required worker limit explicitly."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Measuring overhead",
@@ -272,7 +326,10 @@
       "question": ["Во сколько раз ускорился запуск с 12 до 4 секунд?", "What is the speedup from 12 seconds to 4?"],
       "options": [["3", "3"], ["0.33", "0.33"], ["8", "8"]],
       "correct": 0,
-      "why": ["Отношение 12 к 4 равно трём. Разность 8 означает сэкономленные секунды.", "The ratio is three. The difference of eight measures seconds saved."]
+      "why": ["Отношение 12 к 4 равно трём. Разность 8 означает сэкономленные секунды.", "The ratio is three. The difference of eight measures seconds saved."],
+      "hint": ["Если получилось 1.25, вы поменяли времена местами. Ускорение меньше единицы означает замедление.", "If you got 1.25, the times are reversed. A speedup below one indicates a slowdown."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ]
 }

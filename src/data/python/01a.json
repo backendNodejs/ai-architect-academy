@@ -3,49 +3,56 @@
     {
       "title": "Source code and the interpreter",
       "source": "interpreter",
-      "explain": ["Программа начинается с текста. Вы набираете инструкции в редакторе и сохраняете их в файле. Интерпретатор Python читает их и выполняет. В терминале Linux команда python3 запускает интерпретатор, а --version просит только показать его версию.", "A program starts as text. You type instructions in an editor and save them in a file. The Python interpreter reads and executes them. In a Linux terminal python3 starts the interpreter. The --version option asks for its version only."],
+      "explain": ["В GitHub Codespaces у вас есть удалённая рабочая среда Linux. В браузере вы видите VS Code. В редакторе пишут и сохраняют исходный текст программы в файле с расширением .py. Встроенный терминал VS Code позволяет запускать программы в этой среде.", "GitHub Codespaces provides a remote Linux environment. In your browser you see VS Code. Use the editor to write and save Python source code in a .py file. The integrated terminal lets you run programs in that environment."],
       "example": "python3 --version",
-      "result": "Python 3.12.16",
-      "read": ["Откройте терминал из 01.01.01.04 и наберите команду без знака $. Первое число означает поколение Python. Для практики используйте Python 3.11 или новее. Если оболочка пишет command not found, проверьте установку перед продолжением.", "Use the terminal from 01.01.01.04. Omit the $ prompt. The first number is the Python generation. Use Python 3.11 or newer. If the shell reports command not found, check installation first."],
-      "task": ["Запросите версию уже установленного Python длинной опцией.", "Request the installed version using the long option."],
+      "result": "Python 3.14.2",
+      "read": ["После номера версии снова появится приглашение Bash. Цифры зависят от установки. В записи Python 3.x.y буквы заменяют числа, например 3.14.2 или 3.12.16. Для упражнений модуля подходит Python 3.11 или новее.", "The shell prompt returns after the version. Your numbers depend on the installation. In Python 3.x.y the letters stand for numbers, for example 3.14.2 or 3.12.16. Use Python 3.11 or later for this module."],
+      "task": ["В тренажёре восстановите команду проверки версии. Для пропуска достаточно опции из примера. Можно также ввести всю команду одной строкой.", "Reconstruct the version check in the trainer. Enter just the option from the example or the whole command on one line."],
       "blank": ["python3 ", "--version", "", "Python 3.x.y"],
-      "question": ["Кто выполнит инструкции из файла .py?", "What executes instructions in a .py file?"],
-      "options": [["Расширение файла", "File extension"], ["Текстовый редактор", "Text editor"], ["Интерпретатор", "Interpreter"]],
-      "correct": 2,
-      "why": ["Редактор сохраняет символы. Чтобы получить результат, передайте файл программе Python.", "An editor saves characters. Pass the file to Python to get a result."],
-      "textExample": true,
-      "textTask": true
+      "question": ["После ввода python3 и нажатия Enter вы увидели >>>. Как теперь проверить версию командой оболочки?", "After entering python3 and pressing Enter, you see >>>. How can you check the version using a shell command?"],
+      "options": [["Ввести --version сразу после >>>", "Type --version directly after >>>"], ["Ввести exit(), затем в Bash выполнить python3 --version", "Enter exit(), then run python3 --version in Bash"], ["Вставить python3 --version в файл hello.py", "Paste python3 --version in hello.py"]],
+      "correct": 1,
+      "why": ["Приглашение >>> означает, что код читает Python. Он воспринимает python3 и version как имена в выражении и сообщает NameError, если они не определены. Команду с опцией нужно передать Bash после выхода из Python.", "The >>> prompt means Python is reading code. It treats python3 and version as names in an expression and raises NameError if they are undefined. Exit Python before giving the command and option to Bash."],
+      "hint": ["Видите NameError про python3 или version? Сейчас ввод читает Python. Введите exit(), дождитесь $ и выполните строку целиком. В длинной опции два обычных дефиса.", "NameError mentioning python3 or version? Python is reading the input. Enter exit(), wait for $ and run the entire line. The long option starts with two hyphens."],
+      "exampleMode": "shell",
+      "taskMode": "shell",
+      "steps": [["Откройте в VS Code меню Terminal → New Terminal («Терминал» → «Создать терминал»). Если панель уже открыта, нажмите внутри неё. В этом уроке файл создавать не нужно.", "In VS Code choose Terminal → New Terminal. If the panel is open, click inside it. You do not need a file for this lesson."], ["В терминале команды принимает оболочка Bash. В нашем примере знак $ в конце приглашения означает, что оболочка ждёт команду. Вид приглашения может отличаться. Сам знак вводить не нужно.", "Bash is the shell that reads commands in this terminal. In our example the prompt ends in $ when the shell is ready. Prompts can look different. Do not type the prompt itself."], ["Интерпретатор Python — программа, которая выполняет код Python. В команде ниже python3 — имя программы, а --version — опция, то есть указание показать версию и завершить работу. Наберите всю строку и только потом нажмите Enter.", "The Python interpreter is the program that executes Python code. In the command below python3 is the program name. The --version option tells it to display its version and exit. Type the entire line before pressing Enter."]]
     },
     {
       "title": "Selecting Python in VS Code",
       "source": "vscode",
-      "explain": ["В одном окружении могут быть несколько установок Python. VS Code выбирает одну для запуска файла. Откройте учебную папку, создайте hello.py и проверьте, что расширение Python от Microsoft установлено именно в среде проекта.", "One environment may contain several Python installations. VS Code selects one for running files. Open your practice folder, create hello.py and check that Microsoft's Python extension is installed in that environment."],
-      "example": "Ctrl+Shift+P → Python: Select Interpreter",
-      "result": "Python 3.x",
-      "read": ["На Mac используйте Cmd+Shift+P. Выберите строку с нужной версией и откройте новый терминал. В Linux сравните путь из списка с результатом command -v python3. Ранее открытый терминал может использовать другую установку.", "On macOS use Cmd+Shift+P. Choose the desired version and open a new terminal. In Linux compare the selected path with command -v python3. An older terminal may still use a different installation."],
+      "explain": ["На одной машине может быть несколько интерпретаторов Python. В VS Code для рабочей папки можно выбрать, какой из них запускает файлы. Палитра команд — это поиск действий редактора. В ней выбирают команду VS Code по названию.", "A machine can have several Python interpreters. VS Code lets you select which one runs files in a workspace. The Command Palette is a search box for editor actions. Use it to select a VS Code command by name."],
+      "example": "Python: Select Interpreter",
+      "result": "Python 3.14.2",
+      "read": ["Пример показывает выбранную версию. У вас она может отличаться. Откройте новый терминал VS Code и выполните в Bash команду command -v python3. Сравните путь с выбором в редакторе. Старый терминал может продолжать использовать другую установку.", "This illustrates the selected version. Yours may vary. Open a new VS Code terminal and run command -v python3 in Bash. Compare the path with the editor selection. An older terminal may still use a different installation."],
       "task": ["Восстановите последнее слово команды палитры с заглавной буквы.", "Complete the command palette entry with a capitalised word."],
-      "blank": ["Python: Select ", "Interpreter", "", "Python 3.x"],
+      "blank": ["Python: Select ", "Interpreter", "", "Python 3.14.2"],
       "question": ["Два проекта требуют разных версий. Где выбирать интерпретатор?", "Two projects need different versions. Where should you select an interpreter?"],
       "options": [["В имени файла", "In the filename"], ["В настройках шрифта", "In font settings"], ["В каждом проекте", "In each project"]],
       "correct": 2,
       "why": ["Путь к программе связан с рабочей папкой. Сам текст hello.py при переключении остаётся прежним.", "The interpreter path belongs to the workspace. Switching it leaves hello.py unchanged."],
-      "textExample": true,
-      "textTask": true
+      "hint": ["Если команды нет в палитре, проверьте расширение Python от Microsoft в текущем Codespace. Последнее слово обозначает программу, которая выполняет код.", "If the palette lacks this command, check Microsoft's Python extension in the current codespace. The final word names the program that executes code."],
+      "exampleMode": "palette",
+      "taskMode": "palette",
+      "steps": [["В панели Explorer нажмите New File, введите hello.py и нажмите Enter. В Extensions найдите ms-python.python и при необходимости установите расширение Python от Microsoft в текущей среде.", "In Explorer choose New File, type hello.py and press Enter. In Extensions search for ms-python.python and install the Microsoft Python extension in the current environment if needed."], ["Откройте View → Command Palette. Можно использовать Ctrl+Shift+P, на Mac — Cmd+Shift+P. Введите название ниже и выберите нужную версию из списка.", "Choose View → Command Palette. You can also use Ctrl+Shift+P or Cmd+Shift+P on a Mac. Search for the action below and select a version from the list."]]
     },
     {
       "title": "The prompt and a script",
       "source": "interpreter",
-      "explain": ["Если ввести python3 без имени файла, появится приглашение >>>. Это интерактивная консоль Python. Она удобна для коротких опытов. Для повторного запуска сохраните инструкции без >>> в файле hello.py.", "Running python3 without a filename opens the >>> prompt. This interactive Python console is handy for short experiments. Save instructions without >>> in hello.py for reuse."],
+      "explain": ["Теперь запустим Python без опций специально. Интерактивная консоль выполняет одну введённую инструкцию за раз. В файле те же инструкции можно сохранить и повторять. Запись print(\"Ready\") просит Python вывести слово Ready.", "Now we will deliberately start Python without options. The interactive console executes one instruction at a time. A file lets you save and replay those instructions. The expression print(\"Ready\") asks Python to display Ready."],
       "example": "print(\"Ready\")",
       "result": "Ready",
-      "read": ["Введите эту строку после >>>. Затем завершите консоль сочетанием Ctrl+D в Linux. Запишите ту же строку в hello.py, сохраните и запустите из Bash командой python3 hello.py. В обоих случаях увидите Ready.", "Enter this line after >>>. In Linux press Ctrl+D to leave the console. Save the same line in hello.py and run python3 hello.py from Bash. Both produce Ready."],
+      "read": ["После Ready снова видно >>>. Введите exit() и нажмите Enter, чтобы вернуться к $. Откройте hello.py в редакторе, вставьте строку примера без >>> и сохраните. В Bash выполните python3 hello.py. Проверьте, что теперь после Ready сразу появляется приглашение оболочки.", "After Ready you see >>> again. Type exit() and press Enter to return to $. Open hello.py in the editor, paste the example without >>> and save. In Bash run python3 hello.py. Check that the shell prompt now returns immediately after Ready."],
       "task": ["Укажите имя сохранённого файла для запуска из терминала.", "Supply the saved filename to run from the terminal."],
       "blank": ["python3 ", "hello.py", "", "Ready"],
       "question": ["Что следует записать в hello.py?", "What belongs in hello.py?"],
       "options": [["print(\"Ready\")", "print(\"Ready\")"], [">>> print(\"Ready\")", ">>> print(\"Ready\")"], ["python3 hello.py", "python3 hello.py"]],
       "correct": 0,
       "why": ["Приглашение рисует консоль. Последняя команда предназначена для Bash.", "The console displays the prompt. The last command belongs in Bash."],
-      "textTask": true
+      "hint": ["При can't open file выполните pwd и ls в Bash. Убедитесь, что сохранённый файл называется hello.py и находится в этой папке.", "For can't open file, run pwd and ls in Bash. Check that the saved file is named hello.py and is in this folder."],
+      "exampleMode": "repl",
+      "taskMode": "shell",
+      "steps": [["Во встроенном терминале VS Code после $ наберите python3 и нажмите Enter. Дождитесь >>>. Теперь введите только строку примера и нажмите Enter.", "In the VS Code terminal type python3 at the $ prompt and press Enter. Wait for >>>. Now type just the example line and press Enter."]]
     },
     {
       "title": "Your first print call",
@@ -60,12 +67,15 @@
       "options": [["\"2 + 3\"", "\"2 + 3\""], ["2 + 3", "2 + 3"], ["5", "5"]],
       "correct": 1,
       "why": ["В кавычках знаки выражения воспринимаются буквально. Чтобы вычислить сумму, уберите обе кавычки.", "Inside quotes the expression is literal text. Remove both quotes to evaluate the sum."],
-      "quizCode": "print(\"2 + 3\")"
+      "quizCode": "print(\"2 + 3\")",
+      "hint": ["Если файл выполняется молча, проверьте, вызвали ли вы функцию вывода. Строка в кавычках сама по себе в файле ничего не печатает.", "If a file runs silently, check that you called the output function. A quoted string alone produces no output in a script."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Running a saved program",
       "source": "first",
-      "explain": ["Сохраните файл в учебной папке. Оболочка ищет указанное имя относительно текущего каталога. В терминале Linux проверьте pwd и ls. Из редактора тот же сценарий запускает кнопка Run Python File в правом верхнем углу.", "Save the file in your practice directory. The shell resolves the filename relative to the working directory. Check pwd and ls on Linux. In the editor use Run Python File at the upper right."],
+      "explain": ["Когда вы передаёте интерпретатору имя файла, он выполняет сохранённые в нём инструкции по порядку. В Bash выполните pwd, чтобы увидеть рабочую папку, и ls, чтобы найти в ней steps.py после сохранения. Кнопка Run Python File в VS Code также запускает файл.", "When given a filename, the interpreter executes its saved instructions in order. In Bash use pwd to see your working directory and ls to locate steps.py after saving it. The Run Python File button in VS Code can also start the script."],
       "example": "print(\"first\")\nprint(\"last\")",
       "result": "first\nlast",
       "read": ["Сохраните пример как steps.py и выполните python3 steps.py дважды. Каждый запуск начинает работу с первой инструкции. После редактирования сохраните файл перед повтором.", "Save as steps.py and run python3 steps.py twice. Each run starts with the first instruction. Save edits before running again."],
@@ -75,7 +85,9 @@
       "options": [["Кавычки внутри программы", "Quotes inside the program"], ["pwd и ls", "pwd and ls"], ["Цвет темы", "Theme colour"]],
       "correct": 1,
       "why": ["Если файл не удалось открыть, Python ещё не начал разбирать его содержимое.", "When the file cannot be opened, Python has not parsed its contents yet."],
-      "textTask": true
+      "hint": ["В Bash перед именем steps.py поставьте имя интерпретатора. Если вывод старый, сохраните изменения и повторите запуск.", "Put the interpreter name before steps.py in Bash. If the output is stale, save and rerun."],
+      "exampleMode": "script",
+      "taskMode": "shell"
     },
     {
       "title": "Symbols and comments",
@@ -90,7 +102,10 @@
       "options": [["A B", "A B"], ["B", "B"], ["A", "A"]],
       "correct": 1,
       "why": ["Первая строка целиком пропущена при разборе. Текст в ней не выводится.", "The first line is entirely a comment. Its text is never printed."],
-      "quizCode": "# print(\"A\")\nprint(\"B\")"
+      "quizCode": "# print(\"A\")\nprint(\"B\")",
+      "hint": ["Если Python пытается разобрать internal note как код, начните комментарий знаком решётки за пределами кавычек.", "If Python parses internal note as code, start a comment with a hash outside the quotes."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Reading a SyntaxError",
@@ -105,7 +120,10 @@
       "options": [["SyntaxError", "SyntaxError"], ["B", "B"], ["A", "A"]],
       "correct": 0,
       "why": ["В файле отсутствует закрывающая скобка. В интерактивной консоли вместо немедленной ошибки можно увидеть приглашение продолжить ввод.", "The file lacks a closing parenthesis. An interactive console may instead prompt for more input."],
-      "quizCode": "print(\"A\")\nprint(\"B\""
+      "quizCode": "print(\"A\")\nprint(\"B\"",
+      "hint": ["При unterminated string найдите открывающую кавычку и поставьте такую же перед закрывающей скобкой.", "For an unterminated string, match the opening quote just before the closing parenthesis."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.01.02": [
@@ -122,7 +140,10 @@
       "options": [["20055", "20055"], ["2010", "2010"], ["2005", "2005"]],
       "correct": 1,
       "why": ["Сумма равна 2010. Группировка цифр в исходном коде не переносится в вывод.", "The sum is 2010. Digit grouping in the source is omitted when printing."],
-      "quizCode": "print(2_005 + 5)"
+      "quizCode": "print(2_005 + 5)",
+      "hint": ["Если получилось 3, проверьте порядок вычитания. Из 12 нужно вычесть большее число.", "If you got 3, check subtraction order. Subtract the larger number from 12."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Floating-point numbers",
@@ -137,7 +158,10 @@
       "options": [["1 5", "1 5"], ["1.5", "1.5"], ["15", "15"]],
       "correct": 0,
       "why": ["Здесь переданы два аргумента. Обычно print ставит между ними пробел.", "There are two arguments. By default print separates them with a space."],
-      "quizCode": "print(1, 5)"
+      "quizCode": "print(1, 5)",
+      "hint": ["Если видите два числа, замените разделитель аргументов десятичной точкой без пробелов.", "If two numbers appear, replace the argument separator with a decimal point without spaces."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Operators and operands",
@@ -152,7 +176,10 @@
       "options": [["14", "14"], ["4", "4"], ["24", "24"]],
       "correct": 1,
       "why": ["Сначала получается 6 при умножении, затем это число вычитается из 10.", "The product is 6, which is then subtracted from 10."],
-      "quizCode": "print(10 - 2 * 3)"
+      "quizCode": "print(10 - 2 * 3)",
+      "hint": ["Буква x не умножает числа. В Python для умножения используют одну звёздочку.", "The letter x cannot multiply numbers. Python uses one asterisk."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Evaluation order",
@@ -167,7 +194,10 @@
       "options": [["6", "6"], ["14", "14"], ["10", "10"]],
       "correct": 0,
       "why": ["Сначала 12 − 4, затем 8 − 2. Запись 12 - (4 - 2) дала бы 10.", "First 12 minus 4, then 8 minus 2. Writing 12 - (4 - 2) would give 10."],
-      "quizCode": "print(12 - 4 - 2)"
+      "quizCode": "print(12 - 4 - 2)",
+      "hint": ["Если получили 12, сначала сгруппируйте сумму. Найдите пару для скобки сразу после 2.", "If you got 12, group the sum first. Match the parenthesis following 2."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Division and remainder",
@@ -182,7 +212,10 @@
       "options": [["2", "2"], ["-3", "-3"], ["-2", "-2"]],
       "correct": 1,
       "why": ["Результат обычного деления около −2,33. Округление вниз приводит к −3.", "Ordinary division gives about −2.33. Rounding down produces −3."],
-      "quizCode": "print(-7 // 3)"
+      "quizCode": "print(-7 // 3)",
+      "hint": ["Результат 2 означает число полных часов. Для оставшихся минут нужен оператор остатка от деления.", "A result of 2 counts full hours. For leftover minutes use the remainder operator."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Powers",
@@ -197,7 +230,10 @@
       "options": [["-6", "-6"], ["9", "9"], ["-9", "-9"]],
       "correct": 2,
       "why": ["Степень вычисляется до внешнего минуса. Для квадрата отрицательного основания напишите (-3) ** 2.", "Exponentiation precedes the outer minus. Use (-3) ** 2 to square a negative base."],
-      "quizCode": "print(-3 ** 2)"
+      "quizCode": "print(-3 ** 2)",
+      "hint": ["Одна звёздочка удвоит 7. Для возведения в квадрат нужен оператор степени из двух знаков.", "One asterisk doubles 7 here. Exponentiation needs two characters."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Precision and rounding",
@@ -212,7 +248,10 @@
       "options": [["2 3", "2 3"], ["2 4", "2 4"], ["3 4", "3 4"]],
       "correct": 1,
       "why": ["При точной середине round выбирает ближайшее чётное целое. У 2.5 это 2, у 3.5 это 4.", "On an exact tie round chooses the even integer. For 2.5 it is 2 and for 3.5 it is 4."],
-      "quizCode": "print(round(2.5), round(3.5))"
+      "quizCode": "print(round(2.5), round(3.5))",
+      "hint": ["Усечение даст 7.12. Нужна функция округления, её второй аргумент задаёт число знаков после точки.", "Truncation gives 7.12. Use the rounding function whose second argument sets decimal places."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.01.03": [
@@ -229,7 +268,10 @@
       "options": [["3 * 4", "3 * 4"], ["34", "34"], ["12", "12"]],
       "correct": 0,
       "why": ["Вся последовательность между кавычками — одно текстовое значение.", "Everything between the quotes forms one text value."],
-      "quizCode": "print('3 * 4')"
+      "quizCode": "print('3 * 4')",
+      "hint": ["Апостроф внутри I'm относится к тексту. Закройте строку тем же знаком, с которого она началась.", "The apostrophe inside I'm is text. Close the string with its opening delimiter."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Empty strings",
@@ -244,7 +286,10 @@
       "options": [["A  B", "A  B"], ["A B", "A B"], ["AB", "AB"]],
       "correct": 1,
       "why": ["Между буквами ровно один явно заданный пробел.", "Exactly one explicit space separates the letters."],
-      "quizCode": "print(\"A\" + \" \" + \"B\")"
+      "quizCode": "print(\"A\" + \" \" + \"B\")",
+      "hint": ["Если между скобками виден пробел, уберите его. Пустая строка состоит из двух соседних кавычек.", "If a space appears between the brackets, remove it. An empty string has two adjacent quotes."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Escaping characters",
@@ -259,7 +304,10 @@
       "options": [["x\\y", "x\\y"], ["xy", "xy"], ["x/y", "x/y"]],
       "correct": 0,
       "why": ["Две черты в исходном тексте представляют одну в значении.", "The pair in source stands for a single backslash."],
-      "quizCode": "print(\"x\\\\y\")"
+      "quizCode": "print(\"x\\\\y\")",
+      "hint": ["Внутренняя кавычка преждевременно завершает текст. Поставьте перед ней такой же обратный слеш, как после 42.", "The inner quote ends the text early. Escape it with a backslash like the one after 42."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Newlines and tabs",
@@ -274,7 +322,10 @@
       "options": [["A\\nB", "A\\nB"], ["A B", "A B"], ["AB", "AB"]],
       "correct": 0,
       "why": ["Двойная черта превращается в буквальную черту. Следующая буква n больше не задаёт перенос.", "The doubled backslash becomes literal. The following n no longer makes a newline."],
-      "quizCode": "print(\"A\\\\nB\")"
+      "quizCode": "print(\"A\\\\nB\")",
+      "hint": ["Если видите букву n на той же строке, проверьте направление слеша. Нужны два символа в исходном коде.", "If n appears on the same line, check the slash direction. Use two characters in the source."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Joining strings",
@@ -289,7 +340,10 @@
       "options": [["15", "15"], ["105", "105"], ["10 5", "10 5"]],
       "correct": 1,
       "why": ["Результат состоит из трёх символов. Арифметического сложения здесь нет.", "The result consists of three characters. No numeric addition occurs."],
-      "quizCode": "print(\"10\" + \"5\")"
+      "quizCode": "print(\"10\" + \"5\")",
+      "hint": ["Запятая добавит пробел. Соедините строки оператором сложения.", "A comma adds a space. Join the strings with the addition operator."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Repeating text",
@@ -304,7 +358,10 @@
       "options": [["[x]", "[x]"], ["[0]", "[0]"], ["[]", "[]"]],
       "correct": 2,
       "why": ["Умножение выполняется первым и даёт пустую строку. Остаются две границы.", "Multiplication comes first and yields empty text. Only the delimiters remain."],
-      "quizCode": "print(\"[\" + \"x\" * 0 + \"]\")"
+      "quizCode": "print(\"[\" + \"x\" * 0 + \"]\")",
+      "hint": ["Для повтора укажите целое число без кавычек. Сосчитайте звёздочки в результате.", "Use an unquoted integer for repetition. Count the stars in the result."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Unicode characters",
@@ -319,7 +376,10 @@
       "options": [["Ж", "Ж"], ["J", "J"], ["1046", "1046"]],
       "correct": 0,
       "why": ["Внутренний вызов получает число, внешний восстанавливает исходную букву.", "The inner call finds a number and the outer one restores the letter."],
-      "quizCode": "print(chr(ord(\"Ж\")))"
+      "quizCode": "print(chr(ord(\"Ж\")))",
+      "hint": ["ord идёт от символа к числу. Здесь нужен обратный переход от кода 65 к символу.", "ord maps a character to a number. Here convert code point 65 back to a character."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.01.04": [
@@ -336,7 +396,10 @@
       "options": [["NameError", "NameError"], ["tag", "tag"], ["blue", "blue"]],
       "correct": 1,
       "why": ["Кавычки делают tag строкой, обращение к переменной не происходит.", "The quotes make tag literal text and prevent a lookup."],
-      "quizCode": "tag = \"blue\"\nprint(\"tag\")"
+      "quizCode": "tag = \"blue\"\nprint(\"tag\")",
+      "hint": ["Если напечатано model, уберите кавычки вокруг имени. Нужна величина, связанная с этим именем.", "If model is printed, remove quotes around the name. You want the value bound to it."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Assignment",
@@ -351,7 +414,10 @@
       "options": [["3 4", "3 4"], ["3 3", "3 3"], ["4 4", "4 4"]],
       "correct": 0,
       "why": ["Вычисление b читает a, но не присваивает ему новое значение.", "Computing b reads a without assigning to it."],
-      "quizCode": "a = 3\nb = a + 1\nprint(a, b)"
+      "quizCode": "a = 3\nb = a + 1\nprint(a, b)",
+      "hint": ["Два знака равенства сравнивают. Для записи значения под именем нужен один.", "Two equals signs compare. Use one to assign a value to a name."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Execution order",
@@ -366,7 +432,10 @@
       "options": [["9", "9"], ["4", "4"], ["18", "18"]],
       "correct": 1,
       "why": ["b получил результат 4 до замены a. Формула автоматически не пересчитывается.", "b receives 4 before a changes. The expression does not recalculate automatically."],
-      "quizCode": "a = 2\nb = a * 2\na = 9\nprint(b)"
+      "quizCode": "a = 2\nb = a * 2\na = 9\nprint(b)",
+      "hint": ["При NameError проверьте строку выше. В вычислении доступно только уже заданное имя.", "For NameError check the line above. Use the name that already has a value."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Reassignment",
@@ -381,7 +450,10 @@
       "options": [["NameError", "NameError"], ["0", "0"], ["5", "5"]],
       "correct": 2,
       "why": ["Переназначение x не меняет связь y с числом 5.", "Rebinding x leaves y bound to 5."],
-      "quizCode": "x = 5\ny = x\nx = 0\nprint(y)"
+      "quizCode": "x = 5\ny = x\nx = 0\nprint(y)",
+      "hint": ["Если изменилось прошлое значение, проверьте левую часть присваивания. Обновить нужно текущее.", "If the previous value changed, check the assignment target. Update the current value."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Updating a value",
@@ -396,7 +468,10 @@
       "options": [["8", "8"], ["10", "10"], ["7", "7"]],
       "correct": 1,
       "why": ["Вторая строка сохраняет 5. Удвоение уже работает с пятёркой.", "The second line stores 5. Doubling uses that new value."],
-      "quizCode": "n = 2\nn += 3\nn = n * 2\nprint(n)"
+      "quizCode": "n = 2\nn += 3\nn = n * 2\nprint(n)",
+      "hint": ["Правая часть вычисляется первой. Начните её со старого значения того же счётчика.", "The right side is evaluated first. Start with the same counter's previous value."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Naming rules",
@@ -410,7 +485,10 @@
       "question": ["Какое имя допустимо?", "Which name is valid?"],
       "options": [["class", "class"], ["2batch", "2batch"], ["batch_2", "batch_2"]],
       "correct": 2,
-      "why": ["Начальная цифра запрещена, а class — ключевое слово Python.", "A leading digit is forbidden and class is reserved."]
+      "why": ["Начальная цифра запрещена, а class — ключевое слово Python.", "A leading digit is forbidden and class is reserved."],
+      "hint": ["Пробел разобьёт имя на два слова. Скопируйте разделитель из строки вывода.", "A space splits the name. Match the separator in the output statement."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Understanding NameError",
@@ -425,7 +503,10 @@
       "options": [["0", "0"], ["10", "10"], ["NameError", "NameError"]],
       "correct": 2,
       "why": ["При запуске сохранённого файла total на первой строке ещё не определён.", "In a fresh script total is still undefined on line one."],
-      "quizCode": "print(total)\ntotal = 10"
+      "quizCode": "print(total)\ntotal = 10",
+      "hint": ["При NameError сравните имя с первой строкой, включая регистр и окончание множественного числа.", "For NameError match the first line including case and the plural ending."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.01.05": [
@@ -442,7 +523,10 @@
       "options": [["14", "14"], ["9", "9"], ["77", "77"]],
       "correct": 2,
       "why": ["Строка повторяется два раза, даже если состоит из цифры.", "A string repeats twice even when it contains a digit."],
-      "quizCode": "print(\"7\" * 2)"
+      "quizCode": "print(\"7\" * 2)",
+      "hint": ["Если видите 33, вы повторили строку. Уберите кавычки, чтобы умножить число.", "If you see 33, you repeated text. Remove the quotes for numeric multiplication."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Inspecting types",
@@ -457,7 +541,10 @@
       "options": [["<class 'int'>", "<class 'int'>"], ["<class 'str'>", "<class 'str'>"], ["<class 'float'>", "<class 'float'>"]],
       "correct": 2,
       "why": ["Десятичная точка делает литерал числом типа float, даже когда дробная часть нулевая.", "A decimal point gives the literal type float even with a zero fractional part."],
-      "quizCode": "print(type(2.0))"
+      "quizCode": "print(type(2.0))",
+      "hint": ["Вопрос касается типа результата деления. Передайте всё выражение функции определения типа.", "Inspect the division result's type. Pass the whole expression to the type inspection function."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Reading input",
@@ -475,7 +562,10 @@
       "input": "Ada",
       "answerInput": "007",
       "quizCode": "x = input()\nprint(x + x)",
-      "quizInput": "5"
+      "quizInput": "5",
+      "hint": ["Если исчезли нули, код превратился в число. Прочитайте строку без преобразования. В терминале наберите 007 и нажмите Enter.", "If zeros disappear, a number conversion occurred. Read text directly. Enter 007 in the terminal and press Enter."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Parsing numbers",
@@ -492,7 +582,10 @@
       "why": ["При преобразовании уже готового float функция int отбрасывает дробную часть по направлению к нулю.", "For a float argument int truncates towards zero."],
       "input": "3\n2.5",
       "answerInput": "9",
-      "quizCode": "print(int(3.9))"
+      "quizCode": "print(int(3.9))",
+      "hint": ["При TypeError преобразуйте текст в целое число до сложения. Вводите 9 без кавычек.", "For TypeError convert text to an integer before adding. Enter 9 without quotes."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Converting to text",
@@ -507,7 +600,10 @@
       "options": [["23", "23"], ["203", "203"], ["60", "60"]],
       "correct": 1,
       "why": ["К моменту сложения обе части уже строки.", "Both operands have become strings before addition."],
-      "quizCode": "print(str(20) + str(3))"
+      "quizCode": "print(str(20) + str(3))",
+      "hint": ["Чтобы соединить префикс и число, сначала получите текстовое представление числа.", "Convert the number to text before joining it to the prefix."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "TypeError and ValueError",
@@ -522,7 +618,10 @@
       "options": [["TypeError", "TypeError"], ["ValueError", "ValueError"], ["2", "2"]],
       "correct": 1,
       "why": ["int умеет принимать текст, но слово two не записано цифрами. Это ошибка значения.", "int accepts strings but two is not a numeric literal. This is a value error."],
-      "quizCode": "print(int(\"two\"))"
+      "quizCode": "print(int(\"two\"))",
+      "hint": ["При ошибке сложения строки и числа приведите возраст к тому же типу, что и подпись.", "If adding text and a number fails, convert age to the label's type."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Formatted strings",
@@ -537,7 +636,10 @@
       "options": [["04", "04"], ["4", "4"], ["03", "03"]],
       "correct": 0,
       "why": ["Сначала получается 4. Спецификация 02d задаёт минимальную ширину два для целого с заполнением нулём.", "The value is 4. The 02d specifier pads an integer to at least two digits with zero."],
-      "quizCode": "n = 3\nprint(f\"{n + 1:02d}\")"
+      "quizCode": "n = 3\nprint(f\"{n + 1:02d}\")",
+      "hint": ["Если скобки выводятся буквально, перед первой кавычкой нужен префикс форматированной строки.", "If braces print literally, add the formatted string prefix before the opening quote."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ]
 }

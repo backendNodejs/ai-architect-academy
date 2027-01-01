@@ -13,7 +13,10 @@
       "options": [["True", "True"], ["None", "None"], ["False", "False"]],
       "correct": 0,
       "why": ["Здесь конструктор вызван один раз. Оба имени обозначают один объект.", "Only one instance is created. Both names refer to it."],
-      "quizCode": "class Item:\n    pass\na = Item()\nb = a\nprint(a is b)"
+      "quizCode": "class Item:\n    pass\na = Item()\nb = a\nprint(a is b)",
+      "hint": ["Для создания нового типа используйте объявление класса. Отступ относится к его телу.", "Declare a class to introduce a new type. Indent its body."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Initialisation and self",
@@ -28,7 +31,10 @@
       "options": [["TypeError", "TypeError"], ["3", "3"], ["2", "2"]],
       "correct": 1,
       "why": ["Метод инициализации сохранил результат вычисления 2 + 1.", "Initialisation stores the result of 2 + 1."],
-      "quizCode": "class A:\n    def __init__(self, n):\n        self.n = n + 1\nprint(A(2).n)"
+      "quizCode": "class A:\n    def __init__(self, n):\n        self.n = n + 1\nprint(A(2).n)",
+      "hint": ["Если имя не сохранилось на объекте, проверьте, кому присваивается атрибут. Нужен первый параметр метода.", "If the name was not stored on the object, assign the attribute on the method's first parameter."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Attributes",
@@ -43,7 +49,10 @@
       "options": [["None", "None"], ["0", "0"], ["AttributeError", "AttributeError"]],
       "correct": 2,
       "why": ["Атрибут size нигде не задан. Python не подставляет ноль автоматически.", "No size attribute was defined. Python supplies no implicit zero."],
-      "quizCode": "class A:\n    pass\nprint(A().size)"
+      "quizCode": "class A:\n    pass\nprint(A().size)",
+      "hint": ["При AttributeError сравните часть после точки с именем, которому только что присвоили значение.", "For AttributeError match the part after the dot to the attribute just assigned."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Instance methods",
@@ -58,7 +67,10 @@
       "options": [["7", "7"], ["TypeError", "TypeError"], ["None", "None"]],
       "correct": 0,
       "why": ["Экземпляр передаётся параметру self автоматически.", "The instance is supplied as self automatically."],
-      "quizCode": "class C:\n    def value(self):\n        return 7\nprint(C().value())"
+      "quizCode": "class C:\n    def value(self):\n        return 7\nprint(C().value())",
+      "hint": ["После точки укажите имя метода из объявления. Экземпляр передаётся автоматически, вручную нужен только аргумент 3.", "Use the method name from the definition after the dot. The instance is implicit, pass only 3."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Independent instance state",
@@ -73,7 +85,10 @@
       "options": [["[1]", "[1]"], ["AttributeError", "AttributeError"], ["[]", "[]"]],
       "correct": 0,
       "why": ["В этом варианте items найден в классе. Обе ссылки ведут к одному списку.", "Here items is found on the class. Both references lead to one list."],
-      "quizCode": "class Bag:\n    items = []\na, b = Bag(), Bag()\na.items.append(1)\nprint(b.items)"
+      "quizCode": "class Bag:\n    items = []\na, b = Bag(), Bag()\na.items.append(1)\nprint(b.items)",
+      "hint": ["Чтобы сумки не делили содержимое, создавайте новый пустой список при каждой инициализации.", "Allocate a fresh empty list on each initialization to keep bags independent."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.05.02": [
@@ -90,7 +105,10 @@
       "options": [["None", "None"], ["0", "0"], ["AttributeError", "AttributeError"]],
       "correct": 2,
       "why": ["Аннотация сама не задала начальное значение n.", "The annotation did not initialise n."],
-      "quizCode": "class A:\n    n: int\nprint(A().n)"
+      "quizCode": "class A:\n    n: int\nprint(A().n)",
+      "hint": ["После двоеточия укажите тип строкового значения без вызова функции. Одно объявление типа не создаёт значение.", "Annotate with the text type without calling it. An annotation alone does not create a value."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Data classes",
@@ -105,7 +123,10 @@
       "options": [["0", "0"], ["2", "2"], ["TypeError", "TypeError"]],
       "correct": 1,
       "why": ["Значение поля по умолчанию позволяет создать объект без аргументов.", "The default permits construction without arguments."],
-      "quizCode": "from dataclasses import dataclass\n@dataclass\nclass A:\n    x: int = 2\nprint(A().x)"
+      "quizCode": "from dataclasses import dataclass\n@dataclass\nclass A:\n    x: int = 2\nprint(A().x)",
+      "hint": ["Если Point не принимает аргументы, примените импортированный декоратор к классу.", "If Point takes no arguments, apply the imported decorator to the class."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Equality and identity",
@@ -120,7 +141,10 @@
       "options": [["None", "None"], ["False", "False"], ["True", "True"]],
       "correct": 1,
       "why": ["copy создаёт новый объект, даже когда значения совпадают.", "copy makes a new object even when the values match."],
-      "quizCode": "a = [1]\nb = a.copy()\nprint(a is b)"
+      "quizCode": "a = [1]\nb = a.copy()\nprint(a is b)",
+      "hint": ["Сравните содержимое кортежей. Проверка того, один ли это объект, не гарантирует правильного ответа.", "Compare tuple contents. Testing identity cannot guarantee the right result."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Invariants and properties",
@@ -135,7 +159,10 @@
       "options": [["AttributeError", "AttributeError"], ["1", "1"], ["2", "2"]],
       "correct": 0,
       "why": ["У свойства нет метода записи. Прямое присваивание вызывает AttributeError.", "There is no setter. Assignment raises AttributeError."],
-      "quizCode": "class A:\n    @property\n    def x(self):\n        return 1\na = A()\na.x = 2\nprint(a.x)"
+      "quizCode": "class A:\n    @property\n    def x(self):\n        return 1\na = A()\na.x = 2\nprint(a.x)",
+      "hint": ["Если вместо числа виден метод, превратите чтение width в обращение к свойству с помощью декоратора.", "If a method appears instead of a number, turn width into a property with a decorator."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Domain exceptions",
@@ -150,7 +177,10 @@
       "options": [["caught", "caught"], ["Bad", "Bad"], ["TypeError", "TypeError"]],
       "correct": 0,
       "why": ["Обработчик базового класса принимает и экземпляры его подклассов.", "A base-class handler also catches subclasses."],
-      "quizCode": "class Bad(ValueError):\n    pass\ntry:\n    raise Bad()\nexcept ValueError:\n    print(\"caught\")"
+      "quizCode": "class Bad(ValueError):\n    pass\ntry:\n    raise Bad()\nexcept ValueError:\n    print(\"caught\")",
+      "hint": ["Выберите родительский класс, которым уже обрабатывают недопустимое значение. Проверьте второй аргумент issubclass.", "Choose the parent for invalid values. Check the second argument of issubclass."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.05.03": [
@@ -167,7 +197,10 @@
       "options": [["AttributeError", "AttributeError"], ["None", "None"], ["path", "path"]],
       "correct": 0,
       "why": ["У простой строки нет метода read. Нужен объект источника с требуемой операцией.", "A plain string lacks read. Supply a compatible source."],
-      "quizCode": "def load(source):\n    return source.read()\nprint(load(\"path\"))"
+      "quizCode": "def load(source):\n    return source.read()\nprint(load(\"path\"))",
+      "hint": ["Найдите операцию, объявленную в Source. Вызовите её через точку у экземпляра.", "Find the operation defined by Source. Call it on the instance with dot notation."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Composition",
@@ -181,7 +214,10 @@
       "question": ["Какое отношение показывает композицию?", "Which relationship is composition?"],
       "options": [["Отчёт содержит форматтер", "Report contains a formatter"], ["Переменная равна нулю", "A variable equals zero"], ["Ошибка наследует ValueError", "Error extends ValueError"]],
       "correct": 0,
-      "why": ["Отчёт использует отдельный форматтер как составную часть.", "The report uses a separate formatter as a component."]
+      "why": ["Отчёт использует отдельный форматтер как составную часть.", "The report uses a separate formatter as a component."],
+      "hint": ["Сохраните переданный объект в атрибуте source. Справа требуется имя параметра конструктора.", "Store the supplied object in source. Put the constructor parameter name on the right."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Inheritance",
@@ -196,7 +232,10 @@
       "options": [["3", "3"], ["2", "2"], ["5", "5"]],
       "correct": 0,
       "why": ["Переопределённый метод найден в B. Автоматического сложения результатов нет.", "The override in B is used. Results are not combined implicitly."],
-      "quizCode": "class A:\n    def f(self):\n        return 2\nclass B(A):\n    def f(self):\n        return 3\nprint(B().f())"
+      "quizCode": "class A:\n    def f(self):\n        return 2\nclass B(A):\n    def f(self):\n        return 3\nprint(B().f())",
+      "hint": ["Если у Limit нет active, проверьте имя родительского класса в скобках.", "If Limit lacks active, check the base class name in parentheses."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Polymorphism",
@@ -211,7 +250,10 @@
       "options": [["2", "2"], ["False", "False"], ["True", "True"]],
       "correct": 1,
       "why": ["Для объединения правил all требует истинности каждого результата. Одного отказа достаточно.", "all requires each rule to pass. One failure suffices."],
-      "quizCode": "print(all([True, False, True]))"
+      "quizCode": "print(all([True, False, True]))",
+      "hint": ["Вызовите общий метод правила. Имя класса определяет, какая реализация будет выполнена.", "Call the rule's shared method. The class determines which implementation runs."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Dependency injection",
@@ -226,7 +268,10 @@
       "options": [["3", "3"], ["TypeError", "TypeError"], ["NameError", "NameError"]],
       "correct": 1,
       "why": ["Передана строка, которую программа попыталась вызвать как функцию. Контракт нарушен.", "The supplied string is not callable, so the contract is violated."],
-      "quizCode": "def run(fn):\n    return fn()\nprint(run(\"3\"))"
+      "quizCode": "def run(fn):\n    return fn()\nprint(run(\"3\"))",
+      "hint": ["Если получаете str object is not callable, передана готовая строка. Передайте функцию без скобок.", "If a str is not callable, you passed its result. Pass the function without parentheses."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ]
 }

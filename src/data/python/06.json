@@ -6,15 +6,17 @@
       "explain": ["Форматтер выравнивает пробелы, кавычки и переносы по общему стилю. В отдельной учебной среде из 02.04 установите инструменты через python -m pip install ruff pyright pytest coverage или uv add --dev ruff pyright pytest coverage.", "A formatter standardises spacing, quotes and line breaks. In the dedicated environment from 02.04 use python -m pip install ruff pyright pytest coverage or uv add --dev ruff pyright pytest coverage."],
       "example": "ruff format --diff app.py",
       "result": "-n=1+2\n+n = 1 + 2",
-      "read": ["Запишите n=1+2 в app.py. --diff предложит изменения, ruff format app.py применит их, а ruff check app.py проверит отдельные правила качества.", "Save n=1+2 in app.py. --diff previews edits, ruff format app.py applies them and ruff check app.py checks separate lint rules."],
+      "read": ["Знак минус отмечает старую строку, плюс показывает предложение Ruff. Команда с --diff оставляет файл неизменным. Перед упражнением примените форматирование в Bash командой ruff format app.py. После этого проверка должна пройти.", "The minus marks the old line and the plus shows Ruff’s suggestion. The --diff command leaves the file unchanged. Before the exercise apply ruff format app.py in Bash. The check should now pass."],
       "task": ["Проверьте формат без записи изменений.", "Check formatting without writing edits."],
       "blank": ["ruff format ", "--check", " app.py", "1 file already formatted"],
       "question": ["Что доказывает успешное форматирование?", "What does formatting success prove?"],
       "options": [["Правильность алгоритма", "Algorithm correctness"], ["Полноту тестов", "Complete tests"], ["Соответствие стилю форматтера", "Formatter style compliance"]],
       "correct": 2,
       "why": ["Даже аккуратно оформленная функция может вернуть неверную сумму. Проверяйте поведение отдельно.", "A formatted function can return a wrong total. Verify behaviour separately."],
-      "textExample": true,
-      "textTask": true
+      "hint": ["Если Ruff сообщает would reformat, сначала исправьте файл командой ruff format app.py. Затем используйте флаг проверки без записи.", "If Ruff reports would reformat, apply ruff format app.py first. Then use the check-only flag."],
+      "exampleMode": "shell",
+      "taskMode": "shell",
+      "setupFile": {"name": "app.py", "code": "n=1+2"}
     },
     {
       "title": "Function and collection hints",
@@ -29,7 +31,10 @@
       "options": [["ValueError", "ValueError"], ["TypeError", "TypeError"], ["abc", "abc"]],
       "correct": 2,
       "why": ["Аннотация не преобразует аргумент при запуске. Ошибку вызова должен найти статический анализатор.", "Annotations do not convert arguments at runtime. A type checker should flag this call."],
-      "quizCode": "def demo(x: int) -> int:\n    return x\nprint(demo(\"abc\"))"
+      "quizCode": "def demo(x: int) -> int:\n    return x\nprint(demo(\"abc\"))",
+      "hint": ["Аннотация после стрелки описывает результат len. Это число элементов, даже когда элементы строковые.", "The arrow describes what len returns. It counts items even if the items are strings."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Missing values and unions",
@@ -44,7 +49,10 @@
       "options": [["None", "None"], ["False", "False"], ["True", "True"]],
       "correct": 1,
       "why": ["Ноль является числом, отличным от специального объекта None.", "Zero is a number distinct from the None object."],
-      "quizCode": "n = 0\nprint(n is None)"
+      "quizCode": "n = 0\nprint(n is None)",
+      "hint": ["Проверяйте именно отсутствие значения. Сравнение по идентичности отличает None от нуля.", "Check specifically for absence. Identity distinguishes None from zero."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Structural protocols",
@@ -58,12 +66,15 @@
       "question": ["Что требуется от реализации Reader из примера?", "What does the example Reader require?"],
       "options": [["read(x) → int", "read(x) → int"], ["read() → str", "read() → str"], ["Только имя Reader", "Only the name Reader"]],
       "correct": 1,
-      "why": ["Значение имеют параметры вызова и ожидаемый тип результата.", "Both accepted parameters and the return type matter."]
+      "why": ["Значение имеют параметры вызова и ожидаемый тип результата.", "Both accepted parameters and the return type matter."],
+      "hint": ["Чтобы объявить требования к объекту, наследуйте от типа из typing, импортированного в первой строке.", "To specify structural requirements, use the base imported from typing on line one."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Static checks with Pyright",
       "source": "pyr",
-      "explain": ["Pyright анализирует исходный текст без выполнения функций. Создайте app.py с объявлением def count() -> int: и строкой return \"3\" с отступом. Запустите проверку из той же среды, где установлены зависимости.", "Pyright checks source without executing functions. Create app.py with def count() -> int: and an indented return \"3\". Run the checker in the environment holding project dependencies."],
+      "explain": ["Pyright проверяет типы без выполнения программы. В учебном файле функция обещает вернуть целое число, но возвращает строку. Сначала сохраните пример с ошибкой. Посмотрите, какую строку укажет анализатор.", "Pyright checks types without executing the program. This function promises an integer but returns a string. Save the faulty example first. Notice which line the checker flags."],
       "example": "pyright app.py",
       "result": "reportReturnType",
       "read": ["Функция обещает число, но возвращает строку. Исправьте возврат на return 3 и повторите. Смысл контракта важнее простого подавления диагностики.", "The function promises an integer but returns text. Change the line to return 3 and rerun. Preserve the intended contract."],
@@ -73,8 +84,10 @@
       "options": [["Скидка на одну поездку раньше", "Discount starts one ride early"], ["Строка вместо int", "String returned for int"], ["Опечатка в имени функции", "Misspelled function name"]],
       "correct": 0,
       "why": ["Сравнения > и >= корректны по типу. Отличие проявляется на самой границе.", "Both comparisons are type-correct. Behaviour differs at the boundary."],
-      "textExample": true,
-      "textTask": true
+      "hint": ["Если reportReturnType остался, уберите кавычки вокруг 3, сохраните app.py и снова запустите анализатор типов.", "If reportReturnType persists, remove the quotes around 3, save app.py and rerun the type checker."],
+      "exampleMode": "shell",
+      "taskMode": "shell",
+      "setupFile": {"name": "app.py", "code": "def count() -> int:\n    return \"3\""}
     }
   ],
   "02.06.02": [
@@ -90,7 +103,10 @@
       "question": ["Каким входом отличить n > 10 от n >= 10?", "Which input distinguishes n > 10 from n >= 10?"],
       "options": [["9", "9"], ["10", "10"], ["11", "11"]],
       "correct": 1,
-      "why": ["Только при равенстве условия дают разные ответы.", "Only equality distinguishes these comparisons."]
+      "why": ["Только при равенстве условия дают разные ответы.", "Only equality distinguishes these comparisons."],
+      "hint": ["Испытайте ровно десять поездок. Строгое сравнение теряет первую поездку со скидкой.", "Test exactly ten rides. A strict comparison misses the first discounted ride."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Breakpoints",
@@ -105,7 +121,9 @@
       "options": [["3", "3"], ["5", "5"], ["2", "2"]],
       "correct": 2,
       "why": ["Подсветка показывает следующую инструкцию. Присваивание с прибавлением пока не выполнено.", "The highlight shows the next statement. Increment has not happened yet."],
-      "textTask": true
+      "hint": ["Если браузер перехватывает клавишу, щёлкните слева от номера строки. Меню Run → Toggle Breakpoint подскажет сочетание для точки останова.", "If the browser intercepts the key, click the line margin. Run → Toggle Breakpoint shows the breakpoint shortcut."],
+      "exampleMode": "debug",
+      "taskMode": "keys"
     },
     {
       "title": "Stepping and the call stack",
@@ -120,7 +138,9 @@
       "options": [["В кадре scale", "In the scale frame"], ["В истории Git", "In Git history"], ["В списке файлов", "In the explorer"]],
       "correct": 0,
       "why": ["Параметр x локален для текущего вызова.", "Parameter x is local to this invocation."],
-      "textTask": true
+      "hint": ["Если функция уже завершилась, перезапустите отладку. На строке вызова выберите Step Into для входа в функцию.", "If the function already finished, restart debugging. Choose Step Into on the call line to enter it."],
+      "exampleMode": "debug",
+      "taskMode": "keys"
     },
     {
       "title": "Watching expressions",
@@ -134,7 +154,10 @@
       "question": ["Какое выражение изменит непустой список при просмотре?", "Which expression mutates a nonempty list while inspecting it?"],
       "options": [["a.pop()", "a.pop()"], ["a[0]", "a[0]"], ["len(a)", "len(a)"]],
       "correct": 0,
-      "why": ["pop удаляет элемент и меняет поведение дальнейших шагов программы.", "pop removes an item and changes subsequent behaviour."]
+      "why": ["pop удаляет элемент и меняет поведение дальнейших шагов программы.", "pop removes an item and changes subsequent behaviour."],
+      "hint": ["Для WATCH используйте функцию подсчёта элементов. Изменяющий список метод повлиял бы на ход программы.", "Watch the element count. A mutating method would change the program."],
+      "exampleMode": "debug",
+      "taskMode": "script"
     },
     {
       "title": "Profiling",
@@ -149,8 +172,10 @@
       "options": [["ncalls", "ncalls"], ["filename", "filename"], ["cumtime", "cumtime"]],
       "correct": 0,
       "why": ["Часто вызываемая быстрая функция может оказаться значимой суммарно.", "Many inexpensive calls can dominate the total."],
-      "textExample": true,
-      "textTask": true
+      "hint": ["Если видите только собственное время функции вверху, отсортируйте по суммарному времени с вложенными вызовами.", "If the report ranks self time first, sort by total time including nested calls."],
+      "exampleMode": "shell",
+      "taskMode": "shell",
+      "setupFile": {"name": "bench.py", "code": "for _ in range(100):\n    sum(range(10000))"}
     }
   ],
   "02.06.03": [
@@ -166,7 +191,10 @@
       "question": ["Какое имя функции обнаруживается автоматически?", "Which function name is auto-discovered?"],
       "options": [["sample", "sample"], ["empty_check", "empty_check"], ["test_empty", "test_empty"]],
       "correct": 2,
-      "why": ["Префикс test_ сообщает стандартному механизму обнаружения о тесте.", "The test_ prefix is recognised by default discovery."]
+      "why": ["Префикс test_ сообщает стандартному механизму обнаружения о тесте.", "The test_ prefix is recognised by default discovery."],
+      "hint": ["Пустой вывод при запуске через python3 может означать, что тест лишь определён. Внутри нужна проверка, запуск через pytest.", "A silent python3 run may only define the test. Put an assertion inside and run via pytest."],
+      "exampleMode": "pytest",
+      "taskMode": "pytest"
     },
     {
       "title": "Running and reading pytest",
@@ -181,8 +209,10 @@
       "options": [["Тесты не выполнялись", "No tests executed"], ["Все проверки прошли", "All passed"], ["Один тест упал", "One failed"]],
       "correct": 0,
       "why": ["Отсутствие выполненных тестов не подтверждает исправность программы.", "No executed tests means there is no evidence of a passing suite."],
-      "textExample": true,
-      "textTask": true
+      "hint": ["Если тест не найден, проверьте папку и имена. Имя файла и имя функции соединяют два двоеточия без пробела.", "If the test is missing, verify directory and names. Join file and function with two colons and no spaces."],
+      "exampleMode": "shell",
+      "taskMode": "shell",
+      "setupFile": {"name": "test_total.py", "code": "def test_total():\n    prices = [3, 5]\n    result = sum(prices)\n    assert result == 8"}
     },
     {
       "title": "Checking exceptions",
@@ -196,7 +226,10 @@
       "question": ["Что станет с тестом на ValueError при замене \"bad\" на \"2\"?", "What happens to the ValueError test if \"bad\" becomes \"2\"?"],
       "options": [["Тест упадёт", "It fails"], ["Тест пропускается", "It is skipped"], ["Тест пройдёт", "It passes"]],
       "correct": 0,
-      "why": ["Число 2 успешно разбирается. Ожидаемого исключения нет.", "Parsing 2 succeeds and the expected exception is missing."]
+      "why": ["Число 2 успешно разбирается. Ожидаемого исключения нет.", "Parsing 2 succeeds and the expected exception is missing."],
+      "hint": ["Укажите класс исключения от деления на ноль без скобок. Внутри блока должна быть сама операция.", "Supply the division-by-zero exception class without parentheses. Put the operation inside the block."],
+      "exampleMode": "pytest",
+      "taskMode": "pytest"
     },
     {
       "title": "Parametrised cases",
@@ -210,7 +243,10 @@
       "question": ["Сколько тестовых случаев даст таблица из пяти пар?", "How many cases come from five pairs?"],
       "options": [["5", "5"], ["1", "1"], ["10", "10"]],
       "correct": 0,
-      "why": ["Одна пара заполняет сразу два параметра одного запуска.", "Each pair supplies both arguments for one run."]
+      "why": ["Одна пара заполняет сразу два параметра одного запуска.", "Each pair supplies both arguments for one run."],
+      "hint": ["Ошибка при сборе тестов часто связана с написанием имени декоратора. Сверьте его с примером посимвольно.", "A collection error can mean a misspelled decorator. Compare its spelling with the example."],
+      "exampleMode": "pytest",
+      "taskMode": "pytest"
     },
     {
       "title": "Testing boundaries",
@@ -224,7 +260,10 @@
       "question": ["Порог включён. Какой набор лучше всего проверит границу 20?", "Which set best probes the inclusive threshold 20?"],
       "options": [["1, 2, 3", "1, 2, 3"], ["20, 20, 20", "20, 20, 20"], ["19, 20, 21", "19, 20, 21"]],
       "correct": 2,
-      "why": ["Соседние значения показывают переход, а точное равенство уточняет сторону включения.", "Neighbours expose the transition and equality checks inclusion."]
+      "why": ["Соседние значения показывают переход, а точное равенство уточняет сторону включения.", "Neighbours expose the transition and equality checks inclusion."],
+      "hint": ["Число 6 пройдёт даже при ошибочном строгом сравнении. Проверьте наименьшее допустимое значение.", "Six passes even with a wrong strict comparison. Test the smallest valid value."],
+      "exampleMode": "pytest",
+      "taskMode": "pytest"
     }
   ],
   "02.06.04": [
@@ -240,7 +279,10 @@
       "question": ["Как запросить фикстуру rows?", "How do you request fixture rows?"],
       "options": [["def test_size(rows):", "def test_size(rows):"], ["import rows", "import rows"], ["def rows_test():", "def rows_test():"]],
       "correct": 0,
-      "why": ["Подстановка основана на имени параметра теста.", "Injection is based on the test parameter name."]
+      "why": ["Подстановка основана на имени параметра теста.", "Injection is based on the test parameter name."],
+      "hint": ["При fixture not found проверьте декоратор функции подготовки и совпадение её имени с параметром теста.", "For fixture not found check the setup decorator and match its name to the test parameter."],
+      "exampleMode": "pytest",
+      "taskMode": "pytest"
     },
     {
       "title": "Temporary files",
@@ -254,7 +296,10 @@
       "question": ["Куда сохранить создаваемый тестом файл?", "Where should a test create its file?"],
       "options": [["Path.home() / \"data.txt\"", "Path.home() / \"data.txt\""], ["tmp_path / \"sample.txt\"", "tmp_path / \"sample.txt\""], ["\"/etc/data.txt\"", "\"/etc/data.txt\""]],
       "correct": 1,
-      "why": ["Изолированный каталог предотвращает перезапись пользовательских данных.", "An isolated directory avoids overwriting personal data."]
+      "why": ["Изолированный каталог предотвращает перезапись пользовательских данных.", "An isolated directory avoids overwriting personal data."],
+      "hint": ["Для отдельной папки pytest достаточно запросить встроенную фикстуру временного пути через имя параметра.", "Request pytest's built-in temporary path fixture through the parameter name for a separate folder."],
+      "exampleMode": "pytest",
+      "taskMode": "pytest"
     },
     {
       "title": "Replacing dependencies",
@@ -268,7 +313,10 @@
       "question": ["Когда pytest восстанавливает подмену стандартной фикстуры?", "When does the standard fixture restore a patch?"],
       "options": [["Никогда", "Never"], ["После теста", "After the test"], ["Только после перезагрузки", "Only after reboot"]],
       "correct": 1,
-      "why": ["Область действия фикстуры ограничивает влияние на следующие тесты.", "The fixture lifetime isolates subsequent tests."]
+      "why": ["Область действия фикстуры ограничивает влияние на следующие тесты.", "The fixture lifetime isolates subsequent tests."],
+      "hint": ["Если переменная окружения не изменилась, выберите метод monkeypatch для установки переменной среды. Изменение отменится после теста.", "Use the monkeypatch method for setting an environment variable. The change is undone after the test."],
+      "exampleMode": "pytest",
+      "taskMode": "pytest"
     },
     {
       "title": "Stubs and mocks",
@@ -283,7 +331,10 @@
       "options": [["2", "2"], ["1", "1"], ["0", "0"]],
       "correct": 0,
       "why": ["Каждый вызов увеличивает счётчик независимо от возвращаемого значения.", "Each invocation increments the counter regardless of the return value."],
-      "quizCode": "from unittest.mock import Mock\nf = Mock(return_value=2)\nf()\nf()\nprint(f.call_count)"
+      "quizCode": "from unittest.mock import Mock\nf = Mock(return_value=2)\nf()\nf()\nprint(f.call_count)",
+      "hint": ["Одного счётчика недостаточно для проверки аргумента 7. Запросите проверку единственного вызова с этим значением.", "A count alone cannot verify 7. Assert exactly one call with this argument."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Integration tests",
@@ -297,7 +348,10 @@
       "question": ["Что проверяет этот тест вместе с парсером?", "What does this test exercise alongside the parser?"],
       "options": [["Внешний API", "External API"], ["Очередь сообщений", "Message queue"], ["Файловый ввод и вывод", "File I/O"]],
       "correct": 2,
-      "why": ["Участвуют локальная файловая система и модуль json. Остальные интеграции остаются за пределами теста.", "The local filesystem and json module participate. Other integrations are outside the test."]
+      "why": ["Участвуют локальная файловая система и модуль json. Остальные интеграции остаются за пределами теста.", "The local filesystem and json module participate. Other integrations are outside the test."],
+      "hint": ["read_text возвращает строку. Разберите содержимое как JSON перед сравнением со списком.", "read_text returns text. Parse it as JSON before comparing it with a list."],
+      "exampleMode": "pytest",
+      "taskMode": "pytest"
     },
     {
       "title": "Coverage and its limits",
@@ -305,15 +359,18 @@
       "explain": ["Покрытие показывает, какие строки или ветви исполнялись в тестах. Установите coverage в учебную среду и запустите тесты под его управлением. В отчёте найдите непроверенные пути.", "Coverage reports executed lines or branches. Install coverage in your practice environment and run the suite under it. Look for unexplored paths."],
       "example": "python -m coverage run --branch -m pytest -q\npython -m coverage report -m",
       "result": "Name  Stmts  Miss  Branch  BrPart  Cover  Missing",
-      "read": ["Параметр --branch учитывает варианты переходов, -m у report выводит пропуски. Выполнение строки ещё не доказывает проверку её результата.", "--branch measures alternatives and report -m shows misses. Executing a line does not guarantee its outcome was checked."],
+      "read": ["В отчёте найдите строку test_positive.py. Тест проходит, но не проверяет возврат False. Добавьте второй тест для нуля и повторите обе команды. Сравните столбцы Branch и BrPart. Даже полное покрытие не доказывает правильность ответа.", "Find test_positive.py in the report. The test passes but does not check the False return. Add a second test for zero and run both commands again. Compare Branch and BrPart. Full coverage still does not prove correctness."],
       "task": ["Включите измерение ветвлений.", "Enable branch coverage."],
       "blank": ["python -m coverage run ", "--branch", " -m pytest -q", ".coverage"],
       "question": ["Что может остаться при 100% покрытия строк?", "What may remain even at 100% line coverage?"],
       "options": [["Неисполненная учтённая строка", "Unexecuted measured line"], ["Пропуск всех измеряемых строк", "Every measured line missed"], ["Неверная формула", "Wrong formula"]],
       "correct": 2,
       "why": ["Ошибочная формула может выполняться на каждом тесте, если ожидаемое значение проверяется слабо. Временно измените формулу и убедитесь, что тест упадёт.", "An incorrect formula can run in every test if assertions are weak. Temporarily change it and verify a failure."],
-      "textExample": true,
-      "textTask": true
+      "hint": ["Если столбца Branch нет, добавьте флаг учёта ветвлений к run и заново выполните тесты под coverage.", "If Branch is missing, add branch tracking to run and rerun the tests under coverage."],
+      "exampleMode": "shell",
+      "taskMode": "shell",
+      "setupFile": {"name": "test_positive.py", "code": "def positive(n):\n    if n > 0:\n        return True\n    return False\n\ndef test_positive():\n    assert positive(1) is True"},
+      "outcome": ["Создан файл .coverage", "The .coverage file is created"]
     }
   ]
 }

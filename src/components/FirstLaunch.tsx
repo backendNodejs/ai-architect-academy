@@ -117,19 +117,22 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
             ))}
             <LessonShot id={id} t={t} />
             <h2>{t('Разбор примера', 'Worked example')}</h2>
-            {py && <RunExample entry={py} id={id} t={t} />}
-            <div className="launchCode">
-              <small>{workshop ? t('Пример', 'Example') : t('Введите', 'Type')}</small>
-              <pre>
-                <code>{lesson.example}</code>
-              </pre>
-              <small>
-                {workshop ? t('Пример результата', 'Sample result') : t('Пример вывода', 'Sample output')}
-              </small>
-              <pre>
-                <samp>{lesson.result}</samp>
-              </pre>
-            </div>
+            {py ? (
+              <RunExample entry={py} id={id} t={t} pair={pair} />
+            ) : (
+              <div className="launchCode">
+                <small>{workshop ? t('Пример', 'Example') : t('Введите', 'Type')}</small>
+                <pre>
+                  <code>{lesson.example}</code>
+                </pre>
+                <small>
+                  {workshop ? t('Пример результата', 'Sample result') : t('Пример вывода', 'Sample output')}
+                </small>
+                <pre>
+                  <samp>{lesson.result}</samp>
+                </pre>
+              </div>
+            )}
             <p>{pair(lesson.read)}</p>
             {workshop && !py && (
               <small>
@@ -168,9 +171,9 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               <Terminal /> {t('Попробуйте сами', 'Try it yourself')}
             </h2>
             <p>{pair(lesson.task)}</p>
-            {py && <PythonTask entry={py} id={id} t={t} />}
+            {py && <PythonTask entry={py} id={id} t={t} pair={pair} />}
             {'blank' in lesson ? (
-              <FillPractice entry={lesson} t={t} pair={pair} onSuccess={() => solve(true)} />
+              <FillPractice python={py} entry={lesson} t={t} pair={pair} onSuccess={() => solve(true)} />
             ) : nav ? (
               <NavigationPractice t={t} index={index} onSuccess={() => solve(true)} />
             ) : (
@@ -220,29 +223,42 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
                 </div>
               </form>
             )}
-            <small>
-              {workshop
-                ? t(
-                    'Проверяется фрагмент из примера с учётом регистра. Код не исполняется. Не вводите секреты.',
-                    'Case-sensitive practice checks the missing text only. No code runs. Never enter secrets.',
-                  )
-                : t(
-                    'Это имитация Bash. Ввод остаётся на странице. Не вводите пароли и личные данные.',
-                    'This simulates Bash locally. Do not enter credentials or personal data.',
-                  )}
-            </small>
+            {!py && (
+              <small>
+                {workshop
+                  ? t(
+                      'Проверяется фрагмент из примера с учётом регистра. Код не исполняется. Не вводите секреты.',
+                      'Case-sensitive practice checks the missing text only. No code runs. Never enter secrets.',
+                    )
+                  : t(
+                      'Это имитация Bash. Ввод остаётся на странице. Не вводите пароли и личные данные.',
+                      'This simulates Bash locally. Do not enter credentials or personal data.',
+                    )}
+              </small>
+            )}
             <details>
               <summary>{t('Подсказка', 'Hint')}</summary>
               {pair(lesson.hint)}
               <details>
                 <summary>
-                  {workshop
-                    ? t('Показать решение', 'Show solution')
-                    : nav
-                      ? t('Показать шаги с начальной позиции', 'Show steps from the start')
-                      : t('Показать команду', 'Show command')}
+                  {py
+                    ? t('Показать оба варианта ответа', 'Show both accepted answers')
+                    : workshop
+                      ? t('Показать решение', 'Show solution')
+                      : nav
+                        ? t('Показать шаги с начальной позиции', 'Show steps from the start')
+                        : t('Показать команду', 'Show command')}
                 </summary>
                 <div className="launchCode">
+                  {py && (
+                    <>
+                      <small>{t('Только пропуск', 'Missing part only')}</small>
+                      <pre>
+                        <code>{py.blank[1]}</code>
+                      </pre>
+                      <small>{t('Весь образец для поля ответа', 'Complete answer for the field')}</small>
+                    </>
+                  )}
                   <pre>
                     <code>{lesson.command}</code>
                   </pre>
@@ -256,6 +272,12 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               <p>{pair(lesson.question)}</p>
               {py?.quizCode && (
                 <div className="launchCode">
+                  <small>
+                    {t(
+                      'Код Python для разбора · предскажите результат без запуска',
+                      'Python code · predict the result without running it',
+                    )}
+                  </small>
                   <pre>
                     <code>{py.quizCode}</code>
                   </pre>

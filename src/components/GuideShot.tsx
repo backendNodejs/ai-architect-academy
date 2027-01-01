@@ -2,6 +2,13 @@ import React from 'react';
 import type { Translate } from '../lib/course';
 
 const extra = {
+  terminal: [
+    'https://code.visualstudio.com/docs/terminal/basics',
+    1000,
+    535,
+    'Встроенный терминал VS Code. Сравните расположение панели, ваша строка приглашения может выглядеть иначе.',
+    'VS Code integrated terminal. Locate the panel. Your prompt may look different.',
+  ],
   interpreter: [
     'https://code.visualstudio.com/docs/python/environments',
     1000,
@@ -61,6 +68,7 @@ const extra = {
 } as const;
 type Kind = 'quota' | 'stop' | keyof typeof extra;
 const shotIds: Record<string, Kind> = {
+  '02.01.01.01': 'terminal',
   '02.01.01.02': 'interpreter',
   '02.01.01.05': 'run',
   '02.06.02.02': 'breakpoint',

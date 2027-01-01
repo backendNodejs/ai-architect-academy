@@ -13,7 +13,10 @@
       "options": [["4", "4"], ["2", "2"], ["3", "3"]],
       "correct": 2,
       "why": ["В последовательности \\n записаны два знака кода, но в самой строке это один перевод строки.", "The source uses two signs for \\n but the string holds one newline."],
-      "quizCode": "print(len(\"a\\nb\"))"
+      "quizCode": "print(len(\"a\\nb\"))",
+      "hint": ["Пробел тоже занимает позицию. Передайте всю строку функции измерения длины.", "The space occupies a position too. Pass the entire string to the length function."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Indexing",
@@ -28,7 +31,10 @@
       "options": [["I", "I"], ["A", "A"], ["IndexError", "IndexError"]],
       "correct": 2,
       "why": ["Доступны только позиции 0 и 1. Индекс 2 уже за пределами строки.", "Only 0 and 1 are valid nonnegative positions. Index 2 is outside."],
-      "quizCode": "print(\"AI\"[2])"
+      "quizCode": "print(\"AI\"[2])",
+      "hint": ["Индекс 1 даст второй символ. Для последнего начните отсчёт с конца отрицательным индексом.", "Index 1 gives the second character. Use a negative index to count from the end."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Slices and steps",
@@ -43,7 +49,10 @@
       "options": [["bd", "bd"], ["bdf", "bdf"], ["ce", "ce"]],
       "correct": 0,
       "why": ["Попадают позиции 1 и 3. На позиции 5 перебор уже завершён.", "Positions 1 and 3 are included. Position 5 is excluded."],
-      "quizCode": "print(\"abcdef\"[1:5:2])"
+      "quizCode": "print(\"abcdef\"[1:5:2])",
+      "hint": ["Если получили py, сдвиньте правую границу на одну позицию. Она сама в срез не входит.", "If you got py, move the right boundary one place. It is excluded from the slice."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Immutable text",
@@ -58,7 +67,10 @@
       "options": [["TypeError", "TypeError"], ["Abc", "Abc"], ["abc", "abc"]],
       "correct": 0,
       "why": ["Индекс позволяет прочитать символ, но строка не поддерживает присваивание по индексу.", "Indexing reads a character but strings do not support item assignment."],
-      "quizCode": "s = \"abc\"\ns[0] = \"A\"\nprint(s)"
+      "quizCode": "s = \"abc\"\ns[0] = \"A\"\nprint(s)",
+      "hint": ["Срез начинается с нужного символа включительно. Сосчитайте, сколько букв нужно отбросить до цифр.", "The slice includes its start. Count the letters to skip before the digits."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Calling methods",
@@ -73,7 +85,10 @@
       "options": [["2", "2"], ["3", "3"], ["4", "4"]],
       "correct": 0,
       "why": ["После первой пары поиск продолжается за ней, поэтому всего две пары.", "Searching resumes after the first pair, giving two pairs in total."],
-      "quizCode": "print(\"aaaa\".count(\"aa\"))"
+      "quizCode": "print(\"aaaa\".count(\"aa\"))",
+      "hint": ["Метод поиска первой позиции не скажет, сколько всего совпадений. Выберите метод подсчёта.", "A first-position search cannot tell how many matches exist. Use the counting method."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Case and whitespace",
@@ -88,7 +103,10 @@
       "options": [["a  b", "a  b"], ["a b", "a b"], ["ab", "ab"]],
       "correct": 0,
       "why": ["Оба внутренних пробела сохранились. strip работает только с краями.", "Both internal spaces survive. strip touches only the edges."],
-      "quizCode": "print(\" A  B \".strip().lower())"
+      "quizCode": "print(\" A  B \".strip().lower())",
+      "hint": ["Преобразование регистра не уберёт пробелы. Сначала очистите оба края строки.", "Changing case preserves spaces. Trim both ends first."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Searching and replacing",
@@ -103,7 +121,10 @@
       "options": [["-1", "-1"], ["3", "3"], ["0", "0"]],
       "correct": 0,
       "why": ["Ноль означал бы совпадение в начале. Отсутствие обозначено −1.", "Zero would indicate a match at the start. Absence is encoded as −1."],
-      "quizCode": "print(\"abc\".find(\"z\"))"
+      "quizCode": "print(\"abc\".find(\"z\"))",
+      "hint": ["Если пробелы остались, проверьте порядок аргументов метода замены. Сначала исходный текст, затем новый.", "If spaces remain, check replacement order. Supply the original text first, replacement second."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.01.07": [
@@ -120,7 +141,10 @@
       "options": [["False", "False"], ["<class 'bool'>", "<class 'bool'>"], ["<class 'str'>", "<class 'str'>"]],
       "correct": 2,
       "why": ["Кавычки создают строку. Смысл слова не меняет тип.", "Quotes create a string regardless of the word."],
-      "quizCode": "print(type(\"False\"))"
+      "quizCode": "print(type(\"False\"))",
+      "hint": ["При NameError проверьте заглавную первую букву логического значения. Кавычки превратят его в текст.", "For NameError check the initial capital of the Boolean value. Quotes turn it into text."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Numeric comparisons",
@@ -135,7 +159,10 @@
       "options": [["TypeError", "TypeError"], ["True", "True"], ["False", "False"]],
       "correct": 1,
       "why": ["Числа разных числовых типов могут представлять одну величину.", "Different numeric types can represent the same quantity."],
-      "quizCode": "print(2 == 2.0)"
+      "quizCode": "print(2 == 2.0)",
+      "hint": ["Строгое сравнение даст False при равенстве. Добавьте знак равенства после знака сравнения.", "Strict comparison fails for equal numbers. Put equals after the comparison sign."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Comparing strings",
@@ -150,7 +177,10 @@
       "options": [["False", "False"], ["2", "2"], ["True", "True"]],
       "correct": 0,
       "why": ["Регистр важен, пока вы явно не нормализовали обе стороны.", "Case matters unless you explicitly normalise both sides."],
-      "quizCode": "print(\"ai\" == \"AI\")"
+      "quizCode": "print(\"ai\" == \"AI\")",
+      "hint": ["Один знак равенства не проверит совпадение. Используйте оператор сравнения двух значений.", "A single equals sign cannot test equality. Use the value comparison operator."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Membership",
@@ -165,7 +195,10 @@
       "options": [["False", "False"], ["ValueError", "ValueError"], ["True", "True"]],
       "correct": 2,
       "why": ["Пустая подстрока содержится в любой строке. Учитывайте это при обработке пустого запроса.", "An empty substring occurs in any string. Handle empty queries explicitly."],
-      "quizCode": "print(\"\" in \"abc\")"
+      "quizCode": "print(\"\" in \"abc\")",
+      "hint": ["Не ищите позицию точки. Проверьте, входит ли она в имя файла.", "Instead of a position, test whether the filename contains a dot."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Negation",
@@ -180,7 +213,10 @@
       "options": [["False", "False"], ["3", "3"], ["True", "True"]],
       "correct": 0,
       "why": ["Сначала сравнение даёт True, затем отрицание меняет его на False.", "The comparison gives True first and negation changes it to False."],
-      "quizCode": "print(not (3 < 5))"
+      "quizCode": "print(not (3 < 5))",
+      "hint": ["Нужно получить противоположное логическое значение. Поставьте отрицание перед именем.", "Invert the Boolean value by placing negation before the name."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Combining conditions",
@@ -195,7 +231,10 @@
       "options": [["False", "False"], ["True", "True"], ["SyntaxError", "SyntaxError"]],
       "correct": 1,
       "why": ["Группировка соответствует True or (False and False). Истинной первой части достаточно.", "It groups as True or (False and False). The first true operand suffices."],
-      "quizCode": "print(True or False and False)"
+      "quizCode": "print(True or False and False)",
+      "hint": ["Проверьте также число 12. Оно больше нуля, но не проходит верхнюю границу. Требуются оба условия одновременно.", "Also try 12. It exceeds zero but fails the upper bound. Require both conditions together."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.01.08": [
@@ -212,7 +251,10 @@
       "options": [["A B", "A B"], ["A", "A"], ["B", "B"]],
       "correct": 2,
       "why": ["У B нет отступа, поэтому строка не зависит от False.", "B is unindented, so False does not suppress it."],
-      "quizCode": "if False:\n    print(\"A\")\nprint(\"B\")"
+      "quizCode": "if False:\n    print(\"A\")\nprint(\"B\")",
+      "hint": ["При expected ':' проверьте конец заголовка условия и отступ следующей строки.", "For expected ':' check the end of the condition header and indent the next line."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "The if statement",
@@ -227,7 +269,10 @@
       "options": [["4", "4"], ["5", "5"], ["6", "6"]],
       "correct": 1,
       "why": ["Условие проверяется один раз. После прибавления единицы выполнение идёт дальше.", "The condition is checked once. After the increment execution moves on."],
-      "quizCode": "n = 4\nif n == 4:\n    n += 1\nprint(n)"
+      "quizCode": "n = 4\nif n == 4:\n    n += 1\nprint(n)",
+      "hint": ["Для однократной проверки в начале блока используйте ключевое слово условия, без цикла.", "Begin a one-time check with the conditional keyword, without a loop."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "The else branch",
@@ -242,7 +287,10 @@
       "options": [["B", "B"], ["A B", "A B"], ["A", "A"]],
       "correct": 2,
       "why": ["Равенство входит в >=. Вторая ветка пропускается.", "Equality satisfies >= and the alternative is skipped."],
-      "quizCode": "if 4 >= 4:\n    print(\"A\")\nelse:\n    print(\"B\")"
+      "quizCode": "if 4 >= 4:\n    print(\"A\")\nelse:\n    print(\"B\")",
+      "hint": ["Первая проверка ложна. Ветка на все оставшиеся случаи не требует собственного условия.", "The first check is false. The fallback branch needs no condition."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Multiple branches",
@@ -257,7 +305,10 @@
       "options": [["A", "A"], ["A B", "A B"], ["B", "B"]],
       "correct": 0,
       "why": ["Первая проверка уже успешна, поэтому до второй дело не доходит.", "The first match prevents the second test."],
-      "quizCode": "x = 9\nif x > 0:\n    print(\"A\")\nelif x > 5:\n    print(\"B\")"
+      "quizCode": "x = 9\nif x > 0:\n    print(\"A\")\nelif x > 5:\n    print(\"B\")",
+      "hint": ["После первого условия стоит ещё одна проверка. Ветка с дополнительным условием отличается от запасной.", "A second test follows the first. Use a conditional branch rather than an unconditional fallback."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Nested conditions",
@@ -272,7 +323,10 @@
       "options": [["SyntaxError", "SyntaxError"], ["B", "B"], ["A", "A"]],
       "correct": 1,
       "why": ["Отступ else совпадает с внешним if. Выполнится внешняя альтернатива.", "The else aligns with the outer if and its alternative runs."],
-      "quizCode": "if False:\n    if True:\n        print(\"A\")\nelse:\n    print(\"B\")"
+      "quizCode": "if False:\n    if True:\n        print(\"A\")\nelse:\n    print(\"B\")",
+      "hint": ["Если получили NameError, возьмите логическую переменную из первой строки. Второе условие проверяется внутри первого.", "For NameError use the Boolean variable defined at the top. The second check is nested in the first."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Boundary cases",
@@ -287,7 +341,10 @@
       "options": [["out", "out"], ["in", "in"], ["True", "True"]],
       "correct": 0,
       "why": ["Цепочка сравнений требует обеих границ. Верхняя граница 5 исключена.", "Both comparisons must hold. The upper endpoint 5 is excluded."],
-      "quizCode": "n = 5\nif 0 <= n < 5:\n    print(\"in\")\nelse:\n    print(\"out\")"
+      "quizCode": "n = 5\nif 0 <= n < 5:\n    print(\"in\")\nelse:\n    print(\"out\")",
+      "hint": ["Проверьте 17, 18 и 19. Если ровно 18 не проходит, включите границу в сравнение.", "Try 17, 18 and 19. If exactly 18 fails, include the boundary."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.01.09": [
@@ -304,7 +361,10 @@
       "options": [["1 1", "1 1"], ["1 0", "1 0"], ["0 0", "0 0"]],
       "correct": 1,
       "why": ["Нулевая стоимость не меняет сумму, но поездка учитывается.", "A free ride still counts even though the total is unchanged."],
-      "quizCode": "n = 0\ns = 0\ns += 0\nn += 1\nprint(n, s)"
+      "quizCode": "n = 0\ns = 0\ns += 0\nn += 1\nprint(n, s)",
+      "hint": ["Если получили 12, прежняя сумма потеряна. Прибавьте к накопленному значению с сохранением результата.", "If you got 12, the old total was lost. Add to the running total and store the result."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "The while loop",
@@ -319,7 +379,10 @@
       "options": [["3", "3"], ["0", "0"], ["4", "4"]],
       "correct": 0,
       "why": ["Начальное условие ложно. Блок может выполниться ноль раз.", "The initial test fails. A loop can run zero times."],
-      "quizCode": "n = 3\nwhile n < 3:\n    n += 1\nprint(n)"
+      "quizCode": "n = 3\nwhile n < 3:\n    n += 1\nprint(n)",
+      "hint": ["При результате 1 условие проверено лишь однажды. Повторяйте блок, пока сравнение истинно.", "A result of 1 means the check ran once. Repeat while the comparison holds."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Termination",
@@ -334,7 +397,10 @@
       "options": [["-1", "-1"], ["1", "1"], ["0", "0"]],
       "correct": 0,
       "why": ["Последовательность 3, 1, −1 заканчивается при первом неположительном значении.", "The sequence 3, 1, −1 ends at the first nonpositive value."],
-      "quizCode": "n = 3\nwhile n > 0:\n    n -= 2\nprint(n)"
+      "quizCode": "n = 3\nwhile n > 0:\n    n -= 2\nprint(n)",
+      "hint": ["Если цикл не останавливается, нажмите Ctrl+C в терминале. На каждом шаге уменьшайте остаток на единицу.", "If the loop hangs, press Ctrl+C in the terminal. Decrease the remaining count by one each time."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Iterating over text",
@@ -349,7 +415,10 @@
       "options": [["0", "0"], ["2", "2"], ["3", "3"]],
       "correct": 2,
       "why": ["Пробел тоже является символом и даёт отдельную итерацию.", "The space is a character and gets its own iteration."],
-      "quizCode": "n = 0\nfor c in \"a b\":\n    n += 1\nprint(n)"
+      "quizCode": "n = 0\nfor c in \"a b\":\n    n += 1\nprint(n)",
+      "hint": ["Для перебора всех букв нужен цикл по элементам. Переменная ch получает одну букву за шаг.", "Use an element loop to visit every letter. Each step assigns one character to ch."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Integer ranges",
@@ -364,7 +433,10 @@
       "options": [["10", "10"], ["6", "6"], ["4", "4"]],
       "correct": 1,
       "why": ["Прибавляются только 1, 2 и 3. Сумма равна 6.", "Only 1, 2 and 3 contribute, giving 6."],
-      "quizCode": "s = 0\nfor i in range(1, 4):\n    s += i\nprint(s)"
+      "quizCode": "s = 0\nfor i in range(1, 4):\n    s += i\nprint(s)",
+      "hint": ["Правая граница диапазона исключена. Укажите число сразу после последнего нужного значения.", "The stop value is excluded. Pick the number after the last desired value."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Stopping early",
@@ -379,7 +451,10 @@
       "options": [["1", "1"], ["0", "0"], ["2", "2"]],
       "correct": 1,
       "why": ["Разделитель встретился первым. Прибавлений не было.", "The delimiter comes first so no increment runs."],
-      "quizCode": "n = 0\nfor c in \".ab\":\n    if c == \".\":\n        break\n    n += 1\nprint(n)"
+      "quizCode": "n = 0\nfor c in \".ab\":\n    if c == \".\":\n        break\n    n += 1\nprint(n)",
+      "hint": ["Если напечатано end, вы лишь пропустили точку. Завершите весь цикл при первой точке.", "If end was printed, you only skipped the dot. Exit the loop at the first dot."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Skipping an iteration",
@@ -394,7 +469,10 @@
       "options": [["6", "6"], ["5", "5"], ["0", "0"]],
       "correct": 1,
       "why": ["Остаются 0, 2, 3. При break цикл завершился бы до двойки.", "The retained values are 0, 2 and 3. A break would stop before two."],
-      "quizCode": "s = 0\nfor i in range(4):\n    if i == 1:\n        continue\n    s += i\nprint(s)"
+      "quizCode": "s = 0\nfor i in range(4):\n    if i == 1:\n        continue\n    s += i\nprint(s)",
+      "hint": ["Если видите только a, цикл завершился рано. Пропустите только текущий шаг и перейдите к следующей букве.", "If only a appears, the loop stopped early. Skip just this step and move to the next letter."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Nested loops",
@@ -409,7 +487,10 @@
       "options": [["6", "6"], ["5", "5"], ["3", "3"]],
       "correct": 0,
       "why": ["У каждого из трёх внешних шагов два внутренних. Итого шесть.", "Each of three outer steps has two inner steps, totalling six."],
-      "quizCode": "n = 0\nfor x in \"abc\":\n    for y in \"de\":\n        n += 1\nprint(n)"
+      "quizCode": "n = 0\nfor x in \"abc\":\n    for y in \"de\":\n        n += 1\nprint(n)",
+      "hint": ["На каждую букву приходится три вывода. Внутренний диапазон должен дать 0, 1 и 2.", "Each letter needs three outputs. The inner range must yield 0, 1 and 2."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.01.10": [
@@ -426,7 +507,10 @@
       "options": [["6", "6"], ["12", "12"], ["10", "10"]],
       "correct": 2,
       "why": ["Два независимых вызова вернули 4 и 6. Потом эти значения сложились.", "Independent calls produce 4 and 6. Addition follows."],
-      "quizCode": "def double(x):\n    return x * 2\nprint(double(2) + double(3))"
+      "quizCode": "def double(x):\n    return x * 2\nprint(double(2) + double(3))",
+      "hint": ["Вызовите функцию по имени после def. Число 3 попадёт в параметр km.", "Call the name following def. The number 3 becomes the km parameter."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Defining a function",
@@ -441,7 +525,10 @@
       "options": [["B", "B"], ["A B", "A B"], ["A", "A"]],
       "correct": 0,
       "why": ["В коде нет вызова show(). Печатается только B.", "There is no call to show(). Only B prints."],
-      "quizCode": "def show():\n    print(\"A\")\nprint(\"B\")"
+      "quizCode": "def show():\n    print(\"A\")\nprint(\"B\")",
+      "hint": ["Если имя ping ещё неизвестно, начните с объявления функции перед вызовом.", "If ping is unknown, begin with a function definition before the call."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Parameters and arguments",
@@ -456,7 +543,10 @@
       "options": [["11", "11"], ["5", "5"], ["-5", "-5"]],
       "correct": 2,
       "why": ["Первое значение стало уменьшаемым. Вычитание даёт −5.", "The first value is the minuend. Subtraction gives −5."],
-      "quizCode": "def diff(a, b):\n    return a - b\nprint(diff(3, 8))"
+      "quizCode": "def diff(a, b):\n    return a - b\nprint(diff(3, 8))",
+      "hint": ["Первый аргумент уже задаёт ширину 3. Разделите требуемую площадь на ширину.", "The first argument sets width to 3. Divide the target area by the width."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Returning a value",
@@ -471,7 +561,10 @@
       "options": [["3", "3"], ["1", "1"], ["2", "2"]],
       "correct": 1,
       "why": ["Управление возвращается при первом return. До второго выполнение не доходит.", "Control returns at the first return. The second is unreachable."],
-      "quizCode": "def f():\n    return 1\n    return 2\nprint(f())"
+      "quizCode": "def f():\n    return 1\n    return 2\nprint(f())",
+      "hint": ["Если получили None, функция не передала квадрат вызывающему коду. Верните выражение из тела функции.", "If you got None, return the squared expression from the function body to the caller."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Printing versus returning",
@@ -486,7 +579,10 @@
       "options": [["None", "None"], ["4", "4"], ["0", "0"]],
       "correct": 0,
       "why": ["Локальное присваивание само по себе не передаёт значение наружу.", "A local assignment alone does not return a value."],
-      "quizCode": "def f():\n    x = 4\nprint(f())"
+      "quizCode": "def f():\n    x = 4\nprint(f())",
+      "hint": ["Вывод 7 с последующим TypeError означает, что результат напечатан и утрачен. Передайте его в сложение.", "Seeing 7 then TypeError means the result was printed and lost. Return it for addition."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Checking examples with assert",
@@ -501,7 +597,10 @@
       "options": [["AssertionError", "AssertionError"], ["False", "False"], ["ok", "ok"]],
       "correct": 0,
       "why": ["Шесть отличается от пяти. Программа останавливается на проверке до вывода.", "Six differs from five. The assertion fails before print."],
-      "quizCode": "assert 2 * 3 == 5\nprint(\"ok\")"
+      "quizCode": "assert 2 * 3 == 5\nprint(\"ok\")",
+      "hint": ["Печать True не остановит программу при сбое. Нужна проверка, которая при ложном условии вызовет AssertionError.", "Printing True cannot stop on failure. Use a check that raises AssertionError for a false condition."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ]
 }

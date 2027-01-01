@@ -13,7 +13,10 @@
       "options": [["NameError", "NameError"], ["5", "5"], ["None", "None"]],
       "correct": 0,
       "why": ["Имя secret определено только внутри f. После вызова оно недоступно извне.", "The local name secret is unavailable outside f."],
-      "quizCode": "def f():\n    secret = 5\nf()\nprint(secret)"
+      "quizCode": "def f():\n    secret = 5\nf()\nprint(secret)",
+      "hint": ["Внутри read одноимённый параметр закрывает внешнее значение. При вызове в него попадёт 4.", "Inside read the parameter shadows the outer value. It receives 4 on this call."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Keyword arguments",
@@ -28,7 +31,10 @@
       "options": [["3", "3"], ["2", "2"], ["TypeError", "TypeError"]],
       "correct": 2,
       "why": ["У параметра a уже есть позиционное значение. Вызов прерывается до входа в тело.", "The positional argument already fills a. Binding fails before the body runs."],
-      "quizCode": "def f(a):\n    return a\nprint(f(2, a=3))"
+      "quizCode": "def f(a):\n    return a\nprint(f(2, a=3))",
+      "hint": ["Ошибка unexpected keyword означает несовпадение имени. Сверьте второй параметр в объявлении.", "For unexpected keyword match the second parameter name in the definition."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Default parameters",
@@ -43,7 +49,10 @@
       "options": [["None", "None"], ["0", "0"], ["8", "8"]],
       "correct": 1,
       "why": ["Ноль — явно переданный аргумент. Значение по умолчанию не применяется.", "Zero is explicit, so the default is unused."],
-      "quizCode": "def f(n=8):\n    return n\nprint(f(0))"
+      "quizCode": "def f(n=8):\n    return n\nprint(f(0))",
+      "hint": ["Цена единицы равна итогу, делённому на количество. Запишите её как значение по умолчанию.", "Divide the total by quantity for the unit price. Use it as the default."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Mutable defaults",
@@ -58,7 +67,10 @@
       "options": [["None", "None"], ["[1]", "[1]"], ["[1, 2]", "[1, 2]"]],
       "correct": 2,
       "why": ["Функция изменила сам переданный список. Если вход надо сохранить, скопируйте его до изменения.", "The function mutates the supplied list. Copy before changing if the input must survive."],
-      "quizCode": "def f(a):\n    a.append(2)\nx = [1]\nf(x)\nprint(x)"
+      "quizCode": "def f(a):\n    a.append(2)\nx = [1]\nf(x)\nprint(x)",
+      "hint": ["Общий список сохранит данные между вызовами. Возьмите специальное значение отсутствия и создавайте список внутри функции.", "A shared list retains previous data. Use a missing-value sentinel and create a fresh list inside."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Variable arguments",
@@ -73,7 +85,10 @@
       "options": [["2", "2"], ["0", "0"], ["1", "1"]],
       "correct": 2,
       "why": ["Передан один аргумент — целый список. Распаковка через f(*[1, 2]) дала бы два аргумента.", "One list is one argument. Calling f(*[1, 2]) would pass two."],
-      "quizCode": "def f(*xs):\n    return len(xs)\nprint(f([1, 2]))"
+      "quizCode": "def f(*xs):\n    return len(xs)\nprint(f([1, 2]))",
+      "hint": ["При ошибке числа аргументов поставьте перед именем один знак для сбора позиционных значений в кортеж.", "For an argument count error prefix the name with one symbol to collect positional values into a tuple."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.03.02": [
@@ -90,7 +105,10 @@
       "options": [["TypeError", "TypeError"], ["len", "len"], ["2", "2"]],
       "correct": 2,
       "why": ["Новое имя f ссылается на тот же вызываемый объект.", "f refers to the same callable."],
-      "quizCode": "f = len\nprint(f(\"ok\"))"
+      "quizCode": "f = len\nprint(f(\"ok\"))",
+      "hint": ["Передайте саму функцию модуля числа. Скобки для её вызова уже есть в теле apply.", "Pass the absolute value function itself. The call parentheses are already inside apply."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Pure functions",
@@ -105,7 +123,10 @@
       "options": [["[1, 2]", "[1, 2]"], ["[2, 1]", "[2, 1]"], ["None", "None"]],
       "correct": 2,
       "why": ["Метод sort меняет объект и возвращает None. Это частая причина неожиданной пустоты результата.", "sort mutates the object and returns None, often causing an unexpected missing result."],
-      "quizCode": "a = [2, 1]\nresult = a.sort()\nprint(result)"
+      "quizCode": "a = [2, 1]\nresult = a.sort()\nprint(result)",
+      "hint": ["Если получили None, вероятно, использовали метод изменения списка. Получите новый отсортированный список.", "If you got None, you may have sorted in place. Produce a new sorted list."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Lambda expressions",
@@ -120,7 +141,10 @@
       "options": [["3", "3"], ["2", "2"], ["5", "5"]],
       "correct": 2,
       "why": ["Первая пара скобок группирует определение, вторая вызывает созданную функцию.", "The first parentheses group the definition and the next call it."],
-      "quizCode": "print((lambda x: x + 3)(2))"
+      "quizCode": "print((lambda x: x + 3)(2))",
+      "hint": ["Перед s нужна конструкция короткой безымянной функции. После двоеточия уже задано её выражение.", "Introduce an anonymous function before s. Its expression follows the colon."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Mapping and filtering",
@@ -135,7 +159,10 @@
       "options": [["[2, 3]", "[2, 3]"], ["[3]", "[3]"], ["[False, False, True]", "[False, False, True]"]],
       "correct": 1,
       "why": ["filter возвращает прошедшие проверку элементы. Булевы ответы получились бы у map с тем же правилом.", "filter yields matching items. map with the same predicate would produce Booleans."],
-      "quizCode": "print(list(filter(lambda x: x > 2, [1, 2, 3])))"
+      "quizCode": "print(list(filter(lambda x: x > 2, [1, 2, 3])))",
+      "hint": ["Фильтр оставит исходные строки. Примените преобразование int к каждому элементу.", "Filtering retains the original strings. Apply int to every item."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Composition",
@@ -150,7 +177,10 @@
       "options": [["4", "4"], ["31", "31"], ["TypeError", "TypeError"]],
       "correct": 1,
       "why": ["Из длины 3 получена строка \"3\". Последняя операция соединяет текст.", "Length 3 becomes text before concatenation."],
-      "quizCode": "print(str(len(\"cat\")) + \"1\")"
+      "quizCode": "print(str(len(\"cat\")) + \"1\")",
+      "hint": ["Если длина равна 4, сначала удалите пробелы по краям. Затем измерьте результат.", "If length is 4, trim the edges before measuring."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.03.03": [
@@ -167,7 +197,10 @@
       "options": [["[('x', 1)]", "[('x', 1)]"], ["['x']", "['x']"], ["[1]", "[1]"]],
       "correct": 1,
       "why": ["Словарь отдаёт ключи при обычном переборе.", "Ordinary dictionary iteration yields keys."],
-      "quizCode": "print(list({\"x\": 1}))"
+      "quizCode": "print(list({\"x\": 1}))",
+      "hint": ["Если видите range(2, 5), получите список значений из диапазона.", "If you see range(2, 5), collect its values into a list."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Iterators and next",
@@ -182,7 +215,10 @@
       "options": [["[] []", "[] []"], ["[1, 2] []", "[1, 2] []"], ["[1, 2] [1, 2]", "[1, 2] [1, 2]"]],
       "correct": 1,
       "why": ["Первый вызов потребил все значения. Второму ничего не осталось.", "The first call consumes all values, leaving none for the second."],
-      "quizCode": "it = iter([1, 2])\nprint(list(it), list(it))"
+      "quizCode": "it = iter([1, 2])\nprint(list(it), list(it))",
+      "hint": ["Для чтения одного значения продвиньте существующий итератор на шаг. Повторный вызов даст уже 9.", "Advance the existing iterator once. A second call would give 9."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Generators and yield",
@@ -197,7 +233,10 @@
       "options": [["[1, 2]", "[1, 2]"], ["[1]", "[1]"], ["[2]", "[2]"]],
       "correct": 1,
       "why": ["После return генератор завершён. Второй yield недостижим.", "return ends the generator before the second yield."],
-      "quizCode": "def g():\n    yield 1\n    return\n    yield 2\nprint(list(g()))"
+      "quizCode": "def g():\n    yield 1\n    return\n    yield 2\nprint(list(g()))",
+      "hint": ["Обычный возврат завершит функцию после первого квадрата. Выдавайте значения с возможностью продолжить.", "A normal return ends at the first square. Emit a value and suspend so iteration can continue."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Lazy computation",
@@ -212,7 +251,10 @@
       "options": [["4", "4"], ["2", "2"], ["0", "0"]],
       "correct": 1,
       "why": ["Первый запрос потребил ноль. Второй удваивает единицу.", "The first request consumes zero and the second doubles one."],
-      "quizCode": "g = (x * 2 for x in range(5))\nnext(g)\nprint(next(g))"
+      "quizCode": "g = (x * 2 for x in range(5))\nnext(g)\nprint(next(g))",
+      "hint": ["Ограничьте чтение двумя значениями до создания списка. Иначе в памяти окажется весь диапазон.", "Limit reading to two values before making the list to avoid materializing the full range."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ],
   "02.03.04": [
@@ -229,7 +271,10 @@
       "options": [["4", "4"], ["3", "3"], ["7", "7"]],
       "correct": 2,
       "why": ["Тройка сохранена во внешней области. Четвёрка приходит во внутренний вызов.", "Three is captured from the outer scope and four enters the inner call."],
-      "quizCode": "def add(n):\n    return lambda x: x + n\nf = add(3)\nprint(f(4))"
+      "quizCode": "def add(n):\n    return lambda x: x + n\nf = add(3)\nprint(f(4))",
+      "hint": ["Подставьте порог на единицу больше 7. Равный порог пропустит значение.", "Choose a threshold one above 7. An equal threshold lets the value through."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Wrappers",
@@ -244,7 +289,10 @@
       "options": [["TypeError", "TypeError"], ["None", "None"], ["3", "3"]],
       "correct": 1,
       "why": ["Внутренний вызов отработал, но обёртка не вернула его результат.", "The inner call runs but its result is discarded."],
-      "quizCode": "def wrap(fn):\n    def inner(x):\n        fn(x)\n    return inner\nprint(wrap(len)(\"abc\"))"
+      "quizCode": "def wrap(fn):\n    def inner(x):\n        fn(x)\n    return inner\nprint(wrap(len)(\"abc\"))",
+      "hint": ["При ошибке сложения функции с числом проверьте, что вы вызвали параметр с аргументом x.", "If adding a function to a number fails, call the parameter with x first."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Decorators",
@@ -259,7 +307,10 @@
       "options": [["2", "2"], ["3", "3"], ["4", "4"]],
       "correct": 1,
       "why": ["Имя f теперь вызывает обёртку, прибавляющую единицу.", "f now calls a wrapper that adds one."],
-      "quizCode": "def decorate(fn):\n    return lambda: fn() + 1\n@decorate\ndef f():\n    return 2\nprint(f())"
+      "quizCode": "def decorate(fn):\n    return lambda: fn() + 1\n@decorate\ndef f():\n    return 2\nprint(f())",
+      "hint": ["Поместите знак декоратора перед keep на строке над объявлением функции.", "Put the decorator marker before keep on the line above the definition."],
+      "exampleMode": "script",
+      "taskMode": "script"
     },
     {
       "title": "Recursion and base cases",
@@ -274,7 +325,10 @@
       "options": [["4", "4"], ["6", "6"], ["8", "8"]],
       "correct": 2,
       "why": ["Единица из базового случая удваивается трижды.", "The base value one doubles three times."],
-      "quizCode": "def f(n):\n    if n == 0:\n        return 1\n    return 2 * f(n - 1)\nprint(f(3))"
+      "quizCode": "def f(n):\n    if n == 0:\n        return 1\n    return 2 * f(n - 1)\nprint(f(3))",
+      "hint": ["При RecursionError проследите за n. Каждый новый вызов должен приблизить его к нулю.", "For RecursionError trace n. Each call must bring it closer to zero."],
+      "exampleMode": "script",
+      "taskMode": "script"
     }
   ]
 }
