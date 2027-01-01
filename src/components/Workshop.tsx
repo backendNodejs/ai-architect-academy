@@ -1,3 +1,4 @@
+import { PythonLab } from './PythonPractice';
 import { assessmentTitle } from '../data/assessments';
 import React, { useState } from 'react';
 import type { Pair, Translate } from '../lib/course';
@@ -9,7 +10,7 @@ export function FillPractice({
   t,
   pair,
   onSuccess,
-}: TextProps & { entry: Workshop; onSuccess: () => void }) {
+}: TextProps & { entry: Pick<Workshop, 'blank' | 'hint' | 'command'>; onSuccess: () => void }) {
   const [before, key, after, out] = entry.blank;
   const [value, setValue] = useState('');
   const [trial, attempt] = useState('');
@@ -75,6 +76,7 @@ export function FillPractice({
 type Lab = { task: Pair; setup: string; solution: string; check: Pair };
 const labs = records as unknown as Record<string, Lab>;
 export function Lab({ id, t, pair }: TextProps & { id: string }) {
+  if (id.startsWith('02.')) return <PythonLab id={id} t={t} pair={pair} />;
   const lab = labs[id];
   if (!lab) return null;
   const assessment = Boolean(assessmentTitle(id));

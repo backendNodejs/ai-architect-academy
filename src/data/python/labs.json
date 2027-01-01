@@ -1,0 +1,576 @@
+{
+  "02.01.01": {
+    "task": [
+      "Создайте hello.py в пустой папке. Попробуйте вывести Ready и Python на отдельных строках. Во второй строке заготовки пропущена кавычка. До исправления найдите номер строки в сообщении.",
+      "Create hello.py in a new folder. Print Ready and Python on separate lines. The starter lacks a quote on line two. Locate the line number in the diagnostic before editing."
+    ],
+    "filename": "hello.py",
+    "starter": "print(\"Ready\")\nprint(\"Python)",
+    "solution": "print(\"Ready\")\nprint(\"Python\")",
+    "run": "python3 hello.py",
+    "check": [
+      "Сначала ожидается SyntaxError. После исправления видны две строки без кавычек, в нужном порядке. Поменяйте сообщения местами и проверьте ещё раз.",
+      "Expect SyntaxError first. After the fix two lines appear in order without quotes. Swap the messages and retest."
+    ]
+  },
+  "02.01.02": {
+    "task": [
+      "В 135 минутах выделите количество полных часов и остаток минут. Используйте два выражения с числами. Повторите для 59 и 60.",
+      "Split 135 minutes into full hours and remaining minutes. Use two numeric expressions. Repeat for 59 and 60."
+    ],
+    "filename": "minutes.py",
+    "starter": "print(135 / 60)",
+    "solution": "print(135 // 60)\nprint(135 % 60)",
+    "run": "python3 minutes.py",
+    "check": [
+      "Получите 2 и 15. Для 59 нужны 0 и 59, для 60 — 1 и 0. Проверьте обратным действием — часы умножить на 60 и прибавить остаток.",
+      "Expect 2 and 15. For 59 expect 0 and 59, for 60 expect 1 and 0. Multiply hours by 60 and add remaining minutes to reconstruct the input."
+    ]
+  },
+  "02.01.03": {
+    "task": [
+      "Одним print выведите две строки. В первой напишите Model \"A\", во второй после слова Status поставьте табуляцию и напишите ready. Сохраните кавычки вокруг A.",
+      "Use one print for two lines. Show Model \"A\" first, then Status followed by a tab and ready. Preserve the quotes around A."
+    ],
+    "filename": "caption.py",
+    "starter": "print(\"Model A\")",
+    "solution": "print('Model \"A\"\\nStatus\\tready')",
+    "run": "python3 caption.py",
+    "check": [
+      "Первая строка содержит две видимые кавычки. Буквы n и t от управляющих последовательностей не видны. Ширина табуляции может различаться.",
+      "Check for two visible quotes. The escape letters n and t do not appear. Tab width can vary."
+    ]
+  },
+  "02.01.04": {
+    "task": [
+      "Спрогнозируйте значение n после каждой из трёх правок. Запишите прогноз на бумаге. Добавьте вывод после каждого изменения для сверки.",
+      "Predict n after each of three updates. Write your predictions down. Print after each update to verify."
+    ],
+    "filename": "trace.py",
+    "starter": "n = 4\nn = n + 2\nn = n * 3\nn = n - 5",
+    "solution": "n = 4\nn = n + 2\nprint(n)\nn = n * 3\nprint(n)\nn = n - 5\nprint(n)",
+    "run": "python3 trace.py",
+    "check": [
+      "Последовательность 6, 18, 13. Переставьте первые две операции и объясните, почему последним числом теперь будет 9.",
+      "Expect 6, 18 and 13. Swap the first two updates and explain why the result becomes 9."
+    ]
+  },
+  "02.01.05": {
+    "task": [
+      "Примите две строки из терминала. Сначала соедините их как текст, затем сложите как целые числа. Введите 07 и 3 на разных строках.",
+      "Read two terminal lines. Join them as text and then add them as integers. Type 07 and 3 on separate lines."
+    ],
+    "filename": "inputs.py",
+    "starter": "a = input()\nb = input()",
+    "solution": "a = input()\nb = input()\nprint(a + b)\nprint(int(a) + int(b))",
+    "run": "python3 inputs.py",
+    "check": [
+      "Сначала 073, затем 10. Попробуйте заменить 07 на слово seven и назовите тип ошибки преобразования. Восстановите корректный ввод.",
+      "Expect 073 then 10. Replace 07 with seven and identify the conversion error. Restore valid input."
+    ]
+  },
+  "02.01.06": {
+    "task": [
+      "Нормализуйте имя для поиска. Удалите внешние пробелы, приведите к нижнему регистру и замените каждый внутренний пробел дефисом. Печатайте исходное и новое значения отдельно.",
+      "Normalise a search name. Trim the ends, lowercase and replace each internal space with a hyphen. Print original and new values separately."
+    ],
+    "filename": "name.py",
+    "starter": "raw = input()",
+    "solution": "raw = input()\nkey = raw.strip().lower().replace(\" \", \"-\")\nprint(f\"[{raw}]\")\nprint(f\"[{key}]\")",
+    "run": "python3 name.py",
+    "check": [
+      "Введите пробел, Anna Lee и ещё пробел. Получите [ Anna Lee ] и [anna-lee]. Два внутренних пробела дадут два дефиса. У пустой строки обе пары скобок пусты.",
+      "Enter a space, Anna Lee and another space. Expect [ Anna Lee ] and [anna-lee]. Double internal spaces produce two hyphens. Empty input yields two empty bracket pairs."
+    ]
+  },
+  "02.01.07": {
+    "task": [
+      "Для целого ввода проверьте принадлежность интервалу от 10 включительно до 20 исключительно. Выводите только логическое значение.",
+      "Check if an integer lies between 10 inclusive and 20 exclusive. Print only a Boolean."
+    ],
+    "filename": "interval.py",
+    "starter": "n = int(input())",
+    "solution": "n = int(input())\nprint(10 <= n < 20)",
+    "run": "python3 interval.py",
+    "check": [
+      "Запустите четыре раза. Для 9, 10, 19, 20 нужны False, True, True, False. Запишите эквивалентное выражение через and.",
+      "Run four times. For 9, 10, 19, 20 expect False, True, True, False. Write the equivalent expression with and."
+    ]
+  },
+  "02.01.08": {
+    "task": [
+      "Составьте расчёт стоимости билета. До 7 лет бесплатно, с 7 до 17 включительно цена 50, затем 100. Отрицательный возраст должен дать invalid.",
+      "Calculate a fare. Below 7 is free, ages 7 to 17 inclusive cost 50, older passengers pay 100. Negative ages must yield invalid."
+    ],
+    "filename": "ticket.py",
+    "starter": "age = int(input())",
+    "solution": "age = int(input())\nif age < 0:\n    print(\"invalid\")\nelif age < 7:\n    print(0)\nelif age < 18:\n    print(50)\nelse:\n    print(100)",
+    "run": "python3 ticket.py",
+    "check": [
+      "Для −1, 0, 6, 7, 17 и 18 сверяйте invalid, 0, 0, 50, 50 и 100. Проверьте, что при одном вводе напечатана одна строка.",
+      "For −1, 0, 6, 7, 17 and 18 expect invalid, 0, 0, 50, 50 and 100. Verify exactly one output line per input."
+    ]
+  },
+  "02.01.09": {
+    "task": [
+      "Подсчитайте все символы до первой точки, включая пробелы. Саму точку не считайте. Решите перебором с остановкой, затем проверьте пустую строку.",
+      "Count every character before the first period, including spaces but excluding the period. Use early exit and test empty input."
+    ],
+    "filename": "prefix.py",
+    "starter": "text = input()\ncount = 0",
+    "solution": "text = input()\ncount = 0\nfor char in text:\n    if char == \".\":\n        break\n    count += 1\nprint(count)",
+    "run": "python3 prefix.py",
+    "check": [
+      "Для a b.c должно получиться 3, для .abc и пустого ввода 0, для abc без точки 3. Сравните с find и объясните отличие при отсутствии точки.",
+      "Expect 3 for a b.c, 0 for .abc or empty input and 3 for abc without a period. Compare with find when no period occurs."
+    ]
+  },
+  "02.01.10": {
+    "task": [
+      "Оформите цену одной поездки как функцию. При нулевой длине плата 0. Иначе посадка стоит 20 и каждый целый километр 7. Вход — неотрицательное целое. Добавьте три проверки.",
+      "Write a fare function for nonnegative integer kilometres. Zero distance costs 0. Otherwise charge 20 plus 7 per kilometre. Include three checks."
+    ],
+    "filename": "fare.py",
+    "starter": "def fare(km):\n    return 0",
+    "solution": "def fare(km):\n    if km == 0:\n        return 0\n    return 20 + 7 * km\n\nassert fare(0) == 0\nassert fare(1) == 27\nassert fare(5) == 55\nprint(\"ok\")",
+    "run": "python3 fare.py",
+    "check": [
+      "Проверьте, что функция возвращает число и не печатает внутри. При правильном решении единственная строка вывода — ok. Поменяйте ставку на 8 и найдите первую упавшую проверку.",
+      "The function must return a number without printing. Only ok should appear. Change the rate to 8 and identify the first failing assertion."
+    ]
+  },
+  "02.02.01": {
+    "task": [
+      "Сожмите серии одинаковых соседних измерений до одного значения. Несоседние повторы сохраните. Функция должна вернуть новый список и оставить вход прежним.",
+      "Collapse each run of equal adjacent measurements to one item. Keep nonadjacent repetitions and leave the input unchanged."
+    ],
+    "filename": "runs.py",
+    "starter": "data = [3, 3, 1, 3, 3]\ndef compress(values):\n    return []",
+    "solution": "def compress(values):\n    result = []\n    for value in values:\n        if not result or result[-1] != value:\n            result.append(value)\n    return result\n\ndata = [3, 3, 1, 3, 3]\nbefore = data.copy()\nassert compress(data) == [3, 1, 3]\nassert data == before\nassert compress([]) == []\nassert compress([0, 0]) == [0]\nprint(compress(data))",
+    "run": "python3 runs.py",
+    "check": [
+      "Ожидается [3, 1, 3]. При пустом результате левая сторона or уже истинна, поэтому обращения к последнему элементу нет. Объясните, почему set здесь потерял бы данные.",
+      "Expect [3, 1, 3]. An empty result satisfies the left side of or, avoiding a last-item lookup. Explain why set would lose information."
+    ]
+  },
+  "02.02.02": {
+    "task": [
+      "В двух текстах без пунктуации найдите общие слова и частоты слов первого текста. Регистр игнорируйте. split() без аргументов разбивает по пробельным символам.",
+      "Find shared words and first-text frequencies in two punctuation-free texts. Ignore case. split() without arguments separates words on whitespace."
+    ],
+    "filename": "words.py",
+    "starter": "first = \"AI data AI\"\nsecond = \"data lab ai\"",
+    "solution": "first = \"AI data AI\"\nsecond = \"data lab ai\"\na = first.lower().split()\nb = second.lower().split()\ncounts = {}\nfor word in a:\n    counts[word] = counts.get(word, 0) + 1\ncommon = sorted(set(a) & set(b))\nassert counts == {\"ai\": 2, \"data\": 1}\nassert common == [\"ai\", \"data\"]\nprint(counts, common)",
+    "run": "python3 words.py",
+    "check": [
+      "Проверьте частоту ai, равную двум. Замените второй текст на пустой. Общих слов теперь нет, частоты первого должны остаться прежними. Измените вторую проверку соответственно.",
+      "Check that ai occurs twice. Empty the second text. Shared words disappear while frequencies stay unchanged. Update the second assertion accordingly."
+    ]
+  },
+  "02.02.03": {
+    "task": [
+      "Найдите первую позицию со значением не меньше порога в отсортированном списке. Напишите двоичный поиск самостоятельно, затем используйте bisect_left только для сверки.",
+      "Find the first value at least a threshold in a sorted list. Implement binary search yourself and use bisect_left only for verification."
+    ],
+    "filename": "boundary.py",
+    "starter": "values = [2, 4, 4, 8]\ndef boundary(values, target):\n    return 0",
+    "solution": "from bisect import bisect_left\n\ndef boundary(values, target):\n    lo, hi = 0, len(values)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if values[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n\nvalues = [2, 4, 4, 8]\nfor target in [0, 4, 5, 9]:\n    answer = boundary(values, target)\n    assert answer == bisect_left(values, target)\n    print(target, answer)\nassert boundary([], 1) == 0",
+    "run": "python3 boundary.py",
+    "check": [
+      "Позиции 0, 1, 3 и 4. При двух четвёрках вернулась первая. Для порога 9 вернулась граница после последнего элемента, её нельзя использовать как индекс.",
+      "Expect positions 0, 1, 3 and 4. Repeated fours return the first. For 9 the returned endpoint is not a valid index."
+    ]
+  },
+  "02.02.04": {
+    "task": [
+      "Решите, содержит ли граф зависимостей цикл. Для каждого начала положите в стек пару из вершины и пути. Цикл есть при повторе в текущем пути. Проверьте сходящиеся пути, петлю и отдельную несвязанную компоненту.",
+      "Detect cycles in a dependency graph. Store pairs of vertices and paths on the stack. A repeated vertex on its own path proves a cycle. Test convergence, self-loops and disconnected components."
+    ],
+    "filename": "cycles.py",
+    "starter": "graph = {\"a\": [\"b\", \"c\"], \"b\": [\"c\"], \"c\": []}",
+    "solution": "def cyclic(graph):\n    for start in graph:\n        stack = [(start, [])]\n        while stack:\n            node, path = stack.pop()\n            if node in path:\n                return True\n            for child in graph.get(node, []):\n                stack.append((child, path + [node]))\n    return False\n\nassert not cyclic({\"a\": [\"b\", \"c\"], \"b\": [\"c\"], \"c\": []})\nassert cyclic({\"a\": [\"a\"]})\nassert cyclic({\"x\": [], \"a\": [\"b\"], \"b\": [\"a\"]})\nprint(\"ok\")",
+    "run": "python3 cycles.py",
+    "check": [
+      "Цикл найден только во втором и третьем примерах. Это прозрачное решение для маленьких графов. На большом графе повторный просмотр одних путей дорог. Предложите способ отмечать полностью обработанные вершины.",
+      "Only cases two and three are cyclic. This teaching version is for small graphs. Revisiting paths is expensive at scale. Consider tracking fully explored vertices."
+    ]
+  },
+  "02.03.01": {
+    "task": [
+      "Запустите заготовку и объясните накопление значений. Исправьте функцию, чтобы вызовы без списка были независимы, а переданный явно список можно было пополнять.",
+      "Run the starter and explain the shared state. Make default calls independent while allowing updates to an explicitly supplied list."
+    ],
+    "filename": "default.py",
+    "starter": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nprint(add(1))\nprint(add(2))",
+    "solution": "def add(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n\nassert add(1) == [1]\nassert add(2) == [2]\ncustom = []\nassert add(3, custom) is custom\nprint(custom)",
+    "run": "python3 default.py",
+    "check": [
+      "Начальная версия печатает [1] и [1, 2]. После правки проверка с пустым custom подтверждает, что функция не подменяет переданный объект новым списком.",
+      "The starter shows [1] and [1, 2]. Testing an explicitly empty custom list proves that the fix respects object identity."
+    ]
+  },
+  "02.03.02": {
+    "task": [
+      "Одна функция должна сортировать слова по правилу, полученному извне. Сравните лексикографический порядок и длину. Сохраните исходный список.",
+      "Sort words through one function that receives a key externally. Compare alphabetic order and length. Preserve the original."
+    ],
+    "filename": "order.py",
+    "starter": "words = [\"zoo\", \"a\", \"cat\"]",
+    "solution": "def order(words, key):\n    return sorted(words, key=key)\n\nwords = [\"zoo\", \"a\", \"cat\"]\nassert order(words, str.lower) == [\"a\", \"cat\", \"zoo\"]\nassert order(words, len) == [\"a\", \"zoo\", \"cat\"]\nassert words == [\"zoo\", \"a\", \"cat\"]\nprint(order(words, len))",
+    "run": "python3 order.py",
+    "check": [
+      "При равной длине zoo остаётся перед cat. Добавьте правило по последней букве через lambda для непустых слов.",
+      "The length tie keeps zoo before cat. Add a lambda key for the final character of nonempty words."
+    ]
+  },
+  "02.03.03": {
+    "task": [
+      "Получите только первые три положительных кратных семи из большого потока. Подсчитайте, сколько входов пришлось запросить. Избегайте списка всех исходных чисел.",
+      "Take the first three positive multiples of seven from a large stream. Count the inputs consumed. Avoid materialising all numbers."
+    ],
+    "filename": "stream.py",
+    "starter": "from itertools import islice\nnumbers = range(1, 10**9)",
+    "solution": "from itertools import islice\n\ndef matches(numbers, stats):\n    for n in numbers:\n        stats[\"read\"] += 1\n        if n % 7 == 0:\n            yield n\n\nstats = {\"read\": 0}\nstream = matches(range(1, 10**9), stats)\nfirst = list(islice(stream, 3))\nassert first == [7, 14, 21]\nassert stats[\"read\"] == 21\nprint(first, stats)",
+    "run": "python3 stream.py",
+    "check": [
+      "Нужно 21 чтение. Вызовите next(stream) после проверки и объясните, почему он вернёт 28. Счётчик здесь намеренно меняется для измерения работы.",
+      "Expect 21 reads. Ask for next(stream) and explain why 28 appears. The mutable counter intentionally measures work."
+    ]
+  },
+  "02.03.04": {
+    "task": [
+      "Добавьте счётчик вызовов к функции square, сохранив её тело. Декоратор должен принимать разные аргументы, возвращать исходный результат и позволять прочитать число вызовов.",
+      "Count calls to square without altering its body. The decorator should forward arguments, preserve the result and expose the count."
+    ],
+    "filename": "calls.py",
+    "starter": "def square(n):\n    return n * n",
+    "solution": "from functools import wraps\n\ndef counted(fn):\n    @wraps(fn)\n    def inner(*args, **kwargs):\n        inner.calls += 1\n        return fn(*args, **kwargs)\n    inner.calls = 0\n    return inner\n\n@counted\ndef square(n):\n    return n * n\n\nassert square(2) == 4\nassert square(n=3) == 9\nprint(square.calls, square.__name__)",
+    "run": "python3 calls.py",
+    "check": [
+      "Результат 2 square. Атрибут calls хранится на самой обёртке. Измените код для подсчёта только успешно завершённых вызовов, перенеся увеличение после вызова fn.",
+      "Expect 2 square. The wrapper stores its own calls attribute. Move the increment after fn to count only successful calls."
+    ]
+  },
+  "02.04.01": {
+    "task": [
+      "Различите отсутствие поля size и неверную запись числа. Возвращайте целое число, missing или invalid. Проверьте ноль.",
+      "Distinguish a missing size field from a malformed number. Return an integer, missing or invalid. Test zero."
+    ],
+    "filename": "size.py",
+    "starter": "def size(row):\n    return int(row[\"size\"])",
+    "solution": "def size(row):\n    try:\n        return int(row[\"size\"])\n    except KeyError:\n        return \"missing\"\n    except (ValueError, TypeError):\n        return \"invalid\"\n\nfor row in ({}, {\"size\": \"x\"}, {\"size\": \"0\"}, {\"size\": None}):\n    print(size(row))",
+    "run": "python3 size.py",
+    "check": [
+      "Четыре строки — missing, invalid, 0, invalid. Почему значение по умолчанию 0 скрыло бы пропущенное поле?",
+      "Expect missing, invalid, 0, invalid. Why would a default of zero hide a missing field?"
+    ]
+  },
+  "02.04.02": {
+    "task": [
+      "Перенесите текст из source.txt в новый copy.txt, сохранив смешанные окончания строк. Сравните файлы побайтно. Запускайте в пустом каталоге.",
+      "Copy source.txt into a new copy.txt preserving mixed line endings. Compare bytes. Use an empty directory."
+    ],
+    "filename": "copy_text.py",
+    "starter": "from pathlib import Path\nPath(\"source.txt\").write_bytes(\"Мир\\r\\nёж\\n\".encode(\"utf-8\"))",
+    "solution": "from pathlib import Path\nsrc, dst = Path(\"source.txt\"), Path(\"copy.txt\")\nsrc.write_bytes(\"Мир\\r\\nёж\\n\".encode(\"utf-8\"))\nwith src.open(encoding=\"utf-8\", newline=\"\") as reader:\n    with dst.open(\"x\", encoding=\"utf-8\", newline=\"\") as writer:\n        writer.write(reader.read())\nprint(src.read_bytes() == dst.read_bytes())",
+    "run": "python3 copy_text.py",
+    "check": [
+      "Ожидается True. При повторном запуске режим x защищает копию от перезаписи. Повторите в другой папке без newline=\"\" при чтении и объясните False.",
+      "Expect True. Mode x protects the copy on rerun. In another folder omit newline=\"\" on read and explain False."
+    ]
+  },
+  "02.04.03": {
+    "task": [
+      "Разберите строку с названием из двух слов, разделённых запятой. Запишите массив объектов в cities.json и прочитайте обратно.",
+      "Parse the quoted name containing a comma. Save an array of objects in cities.json and read it back."
+    ],
+    "filename": "cities.py",
+    "starter": "data = 'id,name\\n7,\"Омск, центр\"\\n'",
+    "solution": "import csv\nimport io\nimport json\nfrom pathlib import Path\ndata = 'id,name\\n7,\"Омск, центр\"\\n'\nrows = list(csv.DictReader(io.StringIO(data)))\nout = Path(\"cities.json\")\nout.write_text(json.dumps(rows, ensure_ascii=False), encoding=\"utf-8\")\nsaved = json.loads(out.read_text(encoding=\"utf-8\"))\nassert saved == rows\nprint(len(saved[0]), saved[0][\"name\"])",
+    "run": "python3 cities.py",
+    "check": [
+      "Получите 2 Омск, центр. Сравните с разбиением строки через split(\",\"). Откуда взялось бы третье поле?",
+      "Expect 2 Омск, центр. Compare against split(\",\"). Why would it produce a third field?"
+    ]
+  },
+  "02.04.04": {
+    "task": [
+      "Оформите удвоение числа как команду с одним целым аргументом. При импорте модуль должен оставлять терминал пустым.",
+      "Make a CLI that doubles one integer. Importing the module should leave the terminal empty."
+    ],
+    "filename": "double.py",
+    "starter": "def double(n):\n    return n * 2",
+    "solution": "import argparse\n\ndef double(n):\n    return n * 2\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"number\", type=int)\n    args = parser.parse_args()\n    print(double(args.number))\n\nif __name__ == \"__main__\":\n    main()",
+    "run": "python3 double.py -3\npython3 -c \"import double\"\npython3 double.py --help",
+    "check": [
+      "Ожидаются −6, тишина, затем справка. Запуск с abc должен дать понятную ошибку аргумента и ненулевой код выхода.",
+      "Expect -6, silence, then help. Passing abc should give an argument error and nonzero exit status."
+    ]
+  },
+  "02.04.05": {
+    "task": [
+      "В пустой папке с установленным uv зафиксируйте pytest. Перенесите только код и файлы проекта в чистый каталог и сравните версии до и после. Для загрузки нужен интернет.",
+      "With uv installed, lock pytest in an empty directory. Copy just code and project files to a clean directory and compare versions. Downloads need internet."
+    ],
+    "filename": "version.py",
+    "starter": "from importlib.metadata import version",
+    "solution": "from importlib.metadata import version\nprint(version(\"pytest\"))",
+    "run": "uv init --bare --no-workspace\nuv add pytest\nuv run --locked python version.py\nmkdir restored\ncp version.py pyproject.toml uv.lock restored/\ncd restored\nuv sync --locked\nuv run --locked python version.py",
+    "check": [
+      "Версии совпадают. В restored появился собственный .venv. Добавьте вручную новую зависимость в pyproject.toml и убедитесь, что --locked сообщает о рассогласовании.",
+      "Versions match and restored has its own .venv. Manually add a dependency in pyproject.toml and confirm --locked reports a stale lock."
+    ]
+  },
+  "02.05.01": {
+    "task": [
+      "Реализуйте метод step, увеличивающий значение счётчика на один. Для двух экземпляров выполните два и один шаг соответственно.",
+      "Implement step to increment a counter. Advance two instances twice and once respectively."
+    ],
+    "filename": "counter.py",
+    "starter": "class Counter:\n    def __init__(self):\n        self.value = 0",
+    "solution": "class Counter:\n    def __init__(self):\n        self.value = 0\n    def step(self):\n        self.value += 1\n\na, b = Counter(), Counter()\na.step()\nb.step()\na.step()\nprint(a.value, b.value)\nassert a is not b",
+    "run": "python3 counter.py",
+    "check": [
+      "Получите 2 1. Создайте третий экземпляр после вызовов и проверьте, что он начинает с нуля.",
+      "Expect 2 1. Instantiate a third object after the calls and verify it starts at zero."
+    ]
+  },
+  "02.05.02": {
+    "task": [
+      "Создайте неизменяемый интервал. Разрешите совпадающие границы, запретите начало после конца при создании.",
+      "Build an immutable interval. Allow equal endpoints but reject reversed bounds at construction time."
+    ],
+    "filename": "interval.py",
+    "starter": "from dataclasses import dataclass\n\n@dataclass\nclass Interval:\n    start: int\n    end: int",
+    "solution": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Interval:\n    start: int\n    end: int\n    def __post_init__(self):\n        if self.start > self.end:\n            raise ValueError(\"start > end\")\n\nprint(Interval(4, 4))\ntry:\n    Interval(5, 4)\nexcept ValueError as exc:\n    print(exc)\nelse:\n    raise AssertionError(\"invalid interval accepted\")",
+    "run": "python3 interval.py",
+    "check": [
+      "Сначала виден Interval(start=4, end=4), затем start > end. Попробуйте изменить end у готового объекта и объясните исключение.",
+      "Expect Interval(start=4, end=4) then start > end. Try assigning to end afterwards and explain the exception."
+    ]
+  },
+  "02.05.03": {
+    "task": [
+      "Дайте источникам в памяти и на диске общий метод read. Посчитайте слова одной функцией без проверки типа источника.",
+      "Give memory and disk sources the same read method. Count words using one function with no type checks."
+    ],
+    "filename": "sources.py",
+    "starter": "def count(source):\n    return len(source.read().split())",
+    "solution": "from pathlib import Path\nfrom io import StringIO\n\ndef count(source):\n    return len(source.read().split())\n\ntext = \"два слова\"\npath = Path(\"sample.txt\")\npath.write_text(text, encoding=\"utf-8\")\nwith path.open(encoding=\"utf-8\") as file:\n    print(count(file), count(StringIO(text)))",
+    "run": "python3 sources.py",
+    "check": [
+      "Оба результата равны 2. Замените текст пустой строкой, получите два нуля. Почему повторное чтение того же потока без возврата к началу даёт иной ответ для исходного текста?",
+      "Both return 2. Empty text yields two zeros. Why does reading the original stream twice without rewinding change the answer?"
+    ]
+  },
+  "02.06.01": {
+    "task": [
+      "Найдите ветку, нарушающую обещание вернуть int. Сначала запустите Pyright, затем исправьте функцию и проверьте обе ветки.",
+      "Locate the branch that violates the int return type. Run Pyright first, then fix and exercise both branches."
+    ],
+    "filename": "amount.py",
+    "starter": "def amount(text: str) -> int:\n    return int(text) if text else \"0\"",
+    "solution": "def amount(text: str) -> int:\n    return int(text) if text else 0\n\nprint(amount(\"\"), amount(\"7\"))",
+    "run": "pyright amount.py\npython3 amount.py",
+    "check": [
+      "До исправления ошибка типа результата, после — 0 ошибок и числа 0 7. Сравните типы через type, одинаковое отображение может скрыть строку.",
+      "A return type error becomes zero errors and 0 7. Inspect with type since printed strings may resemble numbers."
+    ]
+  },
+  "02.06.02": {
+    "task": [
+      "Стоимость двух билетов по 80 со скидкой 10 на каждый должна равняться 140. Поставьте точку останова на строке gross и шагайте по одной строке. Запишите первую неверную переменную.",
+      "Two tickets at 80 with 10 off each should cost 140. Break at gross and step line by line. Record the first incorrect variable."
+    ],
+    "filename": "tickets.py",
+    "starter": "price, count, discount = 80, 2, 10\ngross = price * count\nsaving = discount\ntotal = gross - saving\nprint(total)",
+    "solution": "price, count, discount = 80, 2, 10\ngross = price * count\nsaving = discount * count\ntotal = gross - saving\nprint(total)\nassert total == 140",
+    "run": "python3 tickets.py",
+    "check": [
+      "До исправления gross = 160 верно, saving = 10 вместо 20. При count = 1 ошибка незаметна. Подберите ещё одну проверку для трёх билетов.",
+      "Originally gross is correctly 160 but saving is 10 instead of 20. A single ticket masks it. Add a check for three tickets."
+    ]
+  },
+  "02.06.03": {
+    "task": [
+      "Проверьте допуск от 1 до 3 включительно на пяти значениях. Один параметризованный тест должен различать каждую границу и ближайшее значение за ней.",
+      "Test the inclusive interval 1 through 3 on five inputs. Use a single parameterized test with both boundaries and their immediate neighbors."
+    ],
+    "filename": "test_range.py",
+    "starter": "def allowed(n: int) -> bool:\n    return 1 <= n <= 3",
+    "solution": "import pytest\n\ndef allowed(n: int) -> bool:\n    return 1 <= n <= 3\n\n@pytest.mark.parametrize(\"n, ok\", [(0, False), (1, True), (2, True), (3, True), (4, False)])\ndef test_allowed(n: int, ok: bool) -> None:\n    assert allowed(n) is ok",
+    "run": "python3 -m pytest -q test_range.py",
+    "check": [
+      "Пять проверок проходят. При замене правого <= на < должна упасть только проверка для 3. Верните правильное условие.",
+      "Five pass. Change the right <= to < and only the case for 3 should fail. Restore the condition."
+    ]
+  },
+  "02.06.04": {
+    "task": [
+      "Смоделируйте отказ в доступе при записи с помощью Mock. Функция должна сообщить об ошибке через False и не повторять запись.",
+      "Simulate a permission failure using Mock. Return False and do not retry the write."
+    ],
+    "filename": "test_save.py",
+    "starter": "def save(write, text):\n    write(text)\n    return True",
+    "solution": "from unittest.mock import Mock\n\ndef save(write, text):\n    try:\n        write(text)\n    except PermissionError:\n        return False\n    return True\n\ndef test_save():\n    write = Mock(side_effect=PermissionError)\n    assert save(write, \"report\") is False\n    write.assert_called_once_with(\"report\")\n\ndef test_ok():\n    assert save(Mock(), \"report\") is True",
+    "run": "python3 -m coverage run -m pytest -q test_save.py\npython3 -m coverage report -m test_save.py",
+    "check": [
+      "Два теста проходят без создания report. Замените PermissionError на OSError в имитации и объясните, почему это другая проверка.",
+      "Two tests pass without creating report. Replace PermissionError with OSError in the mock and explain why this is a different case."
+    ]
+  },
+  "02.07.01": {
+    "task": [
+      "Измерьте две последовательные паузы 60 и 40 мс. Отметьте начало и конец каждой относительно одного старта, нарисуйте интервалы на общей оси.",
+      "Time consecutive 60 and 40 ms sleeps. Log start and end relative to the same origin and plot the intervals on a shared axis."
+    ],
+    "filename": "timeline.py",
+    "starter": "from time import perf_counter, sleep\nstart = perf_counter()",
+    "solution": "from time import perf_counter, sleep\nstart = perf_counter()\nfor name, delay in [(\"A\", .06), (\"B\", .04)]:\n    left = perf_counter() - start\n    sleep(delay)\n    right = perf_counter() - start\n    print(name, round(left * 1000), round(right * 1000))",
+    "run": "python3 timeline.py",
+    "check": [
+      "Примерно A 0 60 и B 60 100. Проверьте, что B начинается после A. Почему нельзя требовать точного равенства миллисекунд?",
+      "Roughly A 0 60 and B 60 100. B starts after A ends. Why would exact millisecond equality be unreliable?"
+    ]
+  },
+  "02.07.02": {
+    "task": [
+      "Сравните по два ожидания по 80 мс сначала по очереди, затем совместно. Сохраните одинаковые результаты и измеряйте всё ожидание.",
+      "Compare two 80 ms waits in sequence and together. Preserve results and time the full wait."
+    ],
+    "filename": "waits.py",
+    "starter": "import asyncio\nasync def load(n):\n    await asyncio.sleep(.08)\n    return n",
+    "solution": "import asyncio\nfrom time import perf_counter\n\nasync def load(n):\n    await asyncio.sleep(.08)\n    return n\n\nasync def main():\n    start = perf_counter()\n    first = [await load(1), await load(2)]\n    middle = perf_counter()\n    second = await asyncio.gather(load(1), load(2))\n    assert first == second\n    print(round(middle - start, 3), round(perf_counter() - middle, 3))\n\nasyncio.run(main())",
+    "run": "python3 waits.py",
+    "check": [
+      "Обычно около 0,16 и 0,08 секунды. Повторите трижды. Объясните, почему суммарное время ожидания уменьшилось без ускорения отдельной операции.",
+      "Typically around 0.16 and 0.08 seconds. Repeat three times and explain why total time drops while a single operation takes as long."
+    ]
+  },
+  "02.07.03": {
+    "task": [
+      "Ограничьте ожидание события, которое никто не установит. Убедитесь, что освобождение ресурса отмечено до обработки тайм-аута.",
+      "Bound a wait for an event nobody will set. Check that cleanup is recorded before timeout handling."
+    ],
+    "filename": "cleanup.py",
+    "starter": "import asyncio\nasync def wait():\n    await asyncio.Event().wait()",
+    "solution": "import asyncio\n\nasync def wait(log):\n    try:\n        await asyncio.Event().wait()\n    finally:\n        log.append(\"closed\")\n\nasync def main():\n    log = []\n    try:\n        async with asyncio.timeout(.05):\n            await wait(log)\n    except TimeoutError:\n        log.append(\"timeout\")\n    assert log == [\"closed\", \"timeout\"]\n    print(log)\n\nasyncio.run(main())",
+    "run": "python3 cleanup.py",
+    "check": [
+      "Виден порядок closed, timeout. Замените ожидание на asyncio.sleep(0) и измените проверку — теперь в списке только closed.",
+      "Expect closed, timeout. Substitute asyncio.sleep(0) and adjust the assertion to expect closed only."
+    ]
+  },
+  "02.07.04": {
+    "task": [
+      "Сравните потоки и процессы на четырёх одинаковых ожиданиях и на четырёх вычислениях. Замерьте также последовательную обработку. Обоснуйте выбор с учётом старта процессов.",
+      "Compare threads and processes for four equal waits and four computations. Time sequential work too. Account for process startup when explaining your choice."
+    ],
+    "filename": "workers.py",
+    "starter": "from time import sleep\ndef pause(n):\n    sleep(.05)\n    return n\ndef cpu(n):\n    return sum(i * i for i in range(n))",
+    "solution": "from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor\nfrom time import perf_counter, sleep\n\ndef pause(n):\n    sleep(.05)\n    return n\n\ndef cpu(n):\n    return sum(i * i for i in range(n))\n\nif __name__ == \"__main__\":\n    for job in (pause, cpu):\n        data = [600_000] * 4\n        start = perf_counter()\n        expected = list(map(job, data))\n        print(job.__name__, \"serial\", perf_counter() - start)\n        for pool in (ThreadPoolExecutor, ProcessPoolExecutor):\n            start = perf_counter()\n            with pool(max_workers=2) as workers:\n                assert list(workers.map(job, data)) == expected\n            print(job.__name__, pool.__name__, perf_counter() - start)",
+    "run": "python3 workers.py",
+    "check": [
+      "Шесть замеров и совпадающие результаты. Для ожидания потоки часто выгодны. Для вычислений увеличьте n в пять раз. Сколько ядер реально доступно и окупился ли запуск процессов?",
+      "Six timings with matching outputs. Threads often help waits. Increase n fivefold for computation. How many cores are available and did starting processes pay off?"
+    ]
+  },
+  "02.01": {
+    "task": [
+      "Напишите калькулятор поездок. Введите двумя строками число городских и пригородных поездок. Тарифы 50 и 80. От пяти поездок суммарно скидка 10% на весь заказ. При отрицательном количестве выведите invalid. Вводите только целые числа. Вынесите вычисление в функцию и добавьте проверки.",
+      "Build a trip calculator. Read city and suburban trip counts on separate lines at 50 and 80 per ride. Five or more rides in total earn 10% off the entire order. Print invalid for negative counts. Use integer inputs only. Extract the calculation and add checks."
+    ],
+    "filename": "trips.py",
+    "starter": "def price(city, outer):\n    return city * 50 + outer * 80\n\na = int(input())\nb = int(input())\nprint(price(a, b))",
+    "solution": "def price(city, outer):\n    if city < 0 or outer < 0:\n        return \"invalid\"\n    total = city * 50 + outer * 80\n    if city + outer >= 5:\n        total = total * 9 // 10\n    return total\n\nassert price(0, 0) == 0\nassert price(0, 4) == 320\nassert price(0, 5) == 360\nassert price(3, 2) == 279\nassert price(-1, 2) == \"invalid\"\na = int(input())\nb = int(input())\nprint(price(a, b))",
+    "run": "python3 trips.py",
+    "check": [
+      "Введите 3, затем 2. Итог 279. Проверьте пары (0, 0) → 0, (0, 4) → 320, (0, 5) → 360 и (−1, 2) → invalid. Объясните, почему при этих тарифах целочисленное деление не теряет доли.",
+      "Enter 3 then 2 for 279. Check (0, 0) → 0, (0, 4) → 320, (0, 5) → 360 and (−1, 2) → invalid. Explain why integer division is exact for these fares."
+    ]
+  },
+  "02.02": {
+    "task": [
+      "Найдите все повторяющиеся идентификаторы двумя способами. Сравните каждую пару, затем пройдите данные с множеством уже встреченных значений. Верните множество повторов и счётчик сравнений пар либо проверок принадлежности. Составьте таблицу для 10, 100 и 1000 разных идентификаторов.",
+      "Find all duplicate IDs twice. Compare each pair, then scan using a set of seen values. Return the duplicate set and a count of pair comparisons or membership checks. Tabulate 10, 100 and 1000 distinct IDs."
+    ],
+    "filename": "duplicates.py",
+    "starter": "def pairs(ids):\n    return set(), 0\n\ndef scan(ids):\n    return set(), 0\n\nprint(pairs([1, 1, 2]), scan([1, 1, 2]))",
+    "solution": "def pairs(ids):\n    found, checks = set(), 0\n    for i in range(len(ids)):\n        for j in range(i):\n            checks += 1\n            if ids[i] == ids[j]:\n                found.add(ids[i])\n    return found, checks\n\ndef scan(ids):\n    seen, found, checks = set(), set(), 0\n    for item in ids:\n        checks += 1\n        if item in seen:\n            found.add(item)\n        seen.add(item)\n    return found, checks\n\nfor ids, expected in [([], set()), ([1], set()), ([1, 2, 1, 1, 2], {1, 2})]:\n    assert pairs(ids)[0] == scan(ids)[0] == expected\nfor n in (10, 100, 1000):\n    ids = list(range(n))\n    left, a = pairs(ids)\n    right, b = scan(ids)\n    assert left == right == set()\n    print(n, a, b)",
+    "run": "python3 duplicates.py",
+    "check": [
+      "Для [1,2,1,1,2] получите {1,2}, для пустого списка — пустое множество. Ожидаемые пары счётчиков 45/10, 4950/100, 499500/1000. Выведите формулу n(n−1)/2 и объясните расход памяти seen. Счётчики не измеряют секунды.",
+      "Expect {1,2} for [1,2,1,1,2] and an empty set for []. Counts should be 45/10, 4950/100, 499500/1000. Derive n(n−1)/2 and discuss memory for seen. Counts do not measure seconds."
+    ]
+  },
+  "02.03": {
+    "task": [
+      "Подготовьте тексты к индексации. Уберите пробелы по краям в новых копиях записей. Исключите пустой текст. Передайте второе правило функцией — сначала оставляйте длину от трёх, затем только язык ru. Сохраните порядок и исходные записи.",
+      "Prepare text for indexing. Trim whitespace in new records. Drop blank text. Pass a second rule as a function, first requiring at least three characters and then accepting ru only. Preserve order and inputs."
+    ],
+    "filename": "filter_rows.py",
+    "starter": "rows = [{\"text\": \" AI \", \"lang\": \"ru\"}, {\"text\": \" cat \", \"lang\": \"en\"}, {\"text\": \" \", \"lang\": \"ru\"}]\n\ndef prepare(rows, rule):\n    return rows",
+    "solution": "rows = [{\"text\": \" AI \", \"lang\": \"ru\"}, {\"text\": \" cat \", \"lang\": \"en\"}, {\"text\": \" \", \"lang\": \"ru\"}]\nbefore = [row.copy() for row in rows]\n\ndef clean(row):\n    return {**row, \"text\": row[\"text\"].strip()}\n\ndef prepare(rows, rule):\n    cleaned = map(clean, rows)\n    return [r for r in cleaned if r[\"text\"] and rule(r)]\n\nlonger = prepare(rows, lambda r: len(r[\"text\"]) >= 3)\nlocal = prepare(rows, lambda r: r[\"lang\"] == \"ru\")\nassert [r[\"text\"] for r in longer] == [\"cat\"]\nassert [r[\"text\"] for r in local] == [\"AI\"]\nassert prepare([], lambda r: True) == []\nprint(longer, local)\nlocal[0][\"text\"] = \"changed\"\nassert rows == before",
+    "run": "python3 filter_rows.py",
+    "check": [
+      "Первый результат содержит только cat, второй только AI. Измените результат и сравните оригинал с независимой копией. Предложите третье правило без правки prepare.",
+      "Expect only cat, then only AI. Mutate a result and compare inputs against an independent snapshot. Propose a third rule without editing prepare."
+    ]
+  },
+  "02.04": {
+    "task": [
+      "Сделайте консольный конвертер UTF-8. Вход — заголовок name,qty и одна CSV-запись на физическую строку. Имя непустое, количество целое от нуля. Сохраните корректные записи в result.json, остальные в errors.json с номером строки файла и причиной. Начните с образца из заготовки, добавьте путь к файлу через аргумент и повторите запуск в чистой папке.",
+      "Build a UTF-8 CLI converter. Expect a name,qty header and one CSV record per physical line. Names are required, quantities are nonnegative integers. Write valid items to result.json and rejected items to errors.json with file line numbers and reasons. Use the starter sample, support a path argument and run in a clean folder."
+    ],
+    "filename": "convert.py",
+    "starter": "import csv\nimport io\nsample = 'name,qty\\n\"Кофе, молоко\",2\\nЧай,x\\n,1\\nВода,0\\nСок,-1\\n'\nfor row in csv.reader(io.StringIO(sample)):\n    print(row)",
+    "solution": "import argparse\nimport csv\nimport io\nimport json\nfrom pathlib import Path\n\nsample = 'name,qty\\n\"Кофе, молоко\",2\\nЧай,x\\n,1\\nВода,0\\nСок,-1\\n'\n\ndef parse(line):\n    fields = next(csv.reader([line], strict=True))\n    if len(fields) != 2:\n        raise ValueError(\"expected two fields\")\n    name, raw = fields\n    if not name.strip():\n        raise ValueError(\"empty name\")\n    try:\n        qty = int(raw)\n    except ValueError:\n        raise ValueError(\"not an integer\") from None\n    if qty < 0:\n        raise ValueError(\"negative quantity\")\n    return {\"name\": name.strip(), \"qty\": qty}\n\ndef convert(stream):\n    if stream.readline().rstrip(\"\\r\\n\") != \"name,qty\":\n        raise ValueError(\"bad header\")\n    good, errors = [], []\n    for number, line in enumerate(stream, 2):\n        try:\n            good.append(parse(line))\n        except (ValueError, csv.Error) as exc:\n            errors.append({\"line\": number, \"reason\": str(exc)})\n    return good, errors\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"path\", nargs=\"?\", type=Path)\n    path = parser.parse_args().path\n    with path.open(encoding=\"utf-8\", newline=\"\") if path else io.StringIO(sample) as stream:\n        good, errors = convert(stream)\n    for name, rows in [(\"result.json\", good), (\"errors.json\", errors)]:\n        with open(name, \"x\", encoding=\"utf-8\") as out:\n            json.dump(rows, out, ensure_ascii=False, indent=2)\n    print(len(good), len(errors))\n\nif __name__ == \"__main__\":\n    main()",
+    "run": "python3 convert.py",
+    "check": [
+      "Без аргументов ожидается 2 3. Сохранены Кофе, молоко и Вода. Причины ошибок на строках 3, 4 и 6 различаются. Скопируйте скрипт в новую папку, создайте там items.csv с тем же заголовком и строкой Яблоко,1. Запустите python3 convert.py items.csv и проверьте 1 0. Решение не перезаписывает готовые файлы.",
+      "Without arguments expect 2 3. Keep Кофе, молоко and Вода. Lines 3, 4 and 6 have distinct reasons. Copy the script to a clean folder, create items.csv with the same header and one row Яблоко,1. Run python3 convert.py items.csv and verify 1 0. The sample solution refuses to overwrite output files."
+    ]
+  },
+  "02.05": {
+    "task": [
+      "Соберите валидатор текстов из объектов с методом check. Верните все причины отказа. Сначала запретите пустые строки и текст длиннее пяти символов. Затем добавьте правило без цифр, меняя только состав правил. Проверьте замену ограничения длины на десять.",
+      "Compose a text validator from objects with a check method. Collect all failure reasons. Reject blank text and more than five characters. Then disallow digits by changing the rule list alone. Test replacing the length limit with ten."
+    ],
+    "filename": "rules.py",
+    "starter": "class Required:\n    def check(self, text):\n        if not text.strip():\n            return \"empty\"\n\ndef validate(text, rules):\n    return []",
+    "solution": "class Required:\n    def check(self, text):\n        if not text.strip():\n            return \"empty\"\n\nclass Limit:\n    def __init__(self, maximum):\n        self.maximum = maximum\n    def check(self, text):\n        if len(text) > self.maximum:\n            return \"long\"\n\nclass NoDigits:\n    def check(self, text):\n        if any(c.isdigit() for c in text):\n            return \"digit\"\n\ndef validate(text, rules):\n    errors = []\n    for rule in rules:\n        reason = rule.check(text)\n        if reason:\n            errors.append(reason)\n    return errors\n\nbase = [Required(), Limit(5)]\nextended = base + [NoDigits()]\nassert validate(\" \", base) == [\"empty\"]\nassert validate(\"hello\", extended) == []\nassert validate(\"hello2\", base) == [\"long\"]\nassert validate(\"hello2\", [Required(), Limit(10)]) == []\nprint(validate(\"hello2\", extended))",
+    "run": "python3 rules.py",
+    "check": [
+      "Пробел даёт empty, hello проходит, hello2 даёт long и digit при трёх правилах. Проверьте, что validate не знает имён конкретных классов и замена лимита не меняет старый набор.",
+      "A space gives empty, hello passes, hello2 produces long and digit under all three rules. Check validate knows no concrete class names and replacing the limit leaves the old list intact."
+    ]
+  },
+  "02.06": {
+    "task": [
+      "Импорт показаний теряет ноль. Сначала воспроизведите дефект тестом из заготовки. Пропущенное значение обозначается None или пустой строкой, целое 0 и строка \"0\" допустимы. Добавьте тесты для всех случаев и неверного числа. Сохраните вывод до и после исправления.",
+      "A readings importer loses zero. Reproduce the defect using the starter test. Only None and the empty string are missing. Integer 0 and string \"0\" are valid. Test each case plus a malformed value. Save before and after results."
+    ],
+    "filename": "test_import.py",
+    "starter": "def parse(raw: str | int | None) -> int | None:\n    if not raw:\n        return None\n    return int(raw)\n\ndef test_zero() -> None:\n    assert parse(0) == 0",
+    "solution": "import pytest\n\n\ndef parse(raw: str | int | None) -> int | None:\n    if raw is None or raw == \"\":\n        return None\n    return int(raw)\n\n\n@pytest.mark.parametrize(\"raw, expected\", [(0, 0), (\"0\", 0), (None, None), (\"\", None), (\"7\", 7)])\ndef test_parse(raw: str | int | None, expected: int | None) -> None:\n    assert parse(raw) == expected\n\n\ndef test_bad_value() -> None:\n    with pytest.raises(ValueError):\n        parse(\"bad\")",
+    "run": "python3 -m pytest -q test_import.py\nruff check test_import.py\npyright test_import.py",
+    "check": [
+      "Первый запуск теста показывает None вместо 0. После исправления — шесть успешных проверок, Ruff и Pyright без ошибок. Верните старое условие на минуту и убедитесь, что тест ловит регрессию.",
+      "The starter returns None for zero. Expect six passing cases and clean Ruff and Pyright checks after the fix. Temporarily restore the old condition to prove the test catches a regression."
+    ]
+  },
+  "02.07": {
+    "task": [
+      "Соберите ответы трёх локальных источников. Ограничьте одновременную работу двумя вызовами. A и C отвечают, B ждёт бесконечно. Дайте каждому 0,2 секунды после получения слота. Сохраните ответы, зарегистрируйте отмену B и проверьте освобождение всех слотов. Сеть и ключи не нужны.",
+      "Collect three local responses. Limit active calls to two. A and C respond while B hangs. Allow 0.2 seconds per call after acquiring a slot. Preserve successes, record cancellation of B and verify all slots are released. No network or keys needed."
+    ],
+    "filename": "collect.py",
+    "starter": "import asyncio\n\nasync def source(name):\n    if name == \"B\":\n        await asyncio.Event().wait()\n    await asyncio.sleep(.01)\n    return name.lower()",
+    "solution": "import asyncio\n\nasync def source(name):\n    if name == \"B\":\n        await asyncio.Event().wait()\n    await asyncio.sleep(.01)\n    return name.lower()\n\nasync def main():\n    gate = asyncio.Semaphore(2)\n    active = peak = 0\n    cancelled = []\n    results = {}\n\n    async def fetch(name):\n        nonlocal active, peak\n        async with gate:\n            active += 1\n            peak = max(peak, active)\n            try:\n                async with asyncio.timeout(.2):\n                    try:\n                        results[name] = await source(name)\n                    except asyncio.CancelledError:\n                        cancelled.append(name)\n                        raise\n            except TimeoutError:\n                results[name] = \"timeout\"\n            finally:\n                active -= 1\n\n    async with asyncio.TaskGroup() as group:\n        for name in \"ABC\":\n            group.create_task(fetch(name))\n    assert results == {\"A\": \"a\", \"B\": \"timeout\", \"C\": \"c\"}\n    assert cancelled == [\"B\"] and active == 0 and peak == 2\n    async with asyncio.timeout(.2):\n        async with gate, gate:\n            print(results, cancelled, peak, active)\n\nasyncio.run(main())",
+    "run": "python3 collect.py",
+    "check": [
+      "Порядок ключей не важен. A → a, B → timeout, C → c. Отменён только B, пик 2, активных 0. Повторный захват обоих слотов завершается. Затем задайте лимит 1, измените ожидаемый пик и проверку захвата на один слот. Объясните разницу во времени.",
+      "Ignore key order. A → a, B → timeout, C → c. Only B is cancelled, peak 2, active 0. Both permits can be acquired again. Change the limit to one, update the peak and probe one permit only. Explain the timing difference."
+    ]
+  }
+}

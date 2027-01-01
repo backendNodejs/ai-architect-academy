@@ -2,21 +2,22 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { courses } from '../src/lib/workload';
-import { engineering, ids } from '../src/data/available';
+import { activeCourses, ids } from '../src/data/available';
 import { assessmentTitle, assessmentRoute } from '../src/data/assessments';
+import pyLabs from '../src/data/python/labs.json';
 import records from '../src/data/labs.json';
 
-test('Each complete course has a named independent assessment outside the 112 lesson IDs', () => {
+test('Each complete course has a named independent assessment outside the 302 lesson IDs', () => {
   const courseIds = courses.map((c) => c.id);
   assert.deepEqual(
-    courseIds.filter((id) => Object.hasOwn(records, id)),
+    courseIds.filter((id) => Object.hasOwn(records, id) || Object.hasOwn(pyLabs, id)),
     courseIds.filter(assessmentTitle),
   );
   assert.deepEqual(
     courseIds.filter(assessmentTitle),
-    engineering.map((c) => c.id),
+    activeCourses.map((c) => c.id),
   );
-  assert.equal(ids.length, 112);
+  assert.equal(ids.length, 302);
   assert.equal(new Set(courseIds.map(assessmentRoute)).size, courses.length);
 });
 
@@ -67,7 +68,7 @@ test('Course outlines, search, last lessons and standalone assessment pages shar
       await go(target);
       assert.equal(href('.assessmentPage .heading a'), '#outline/' + c.id);
       assert.equal(href('.assessmentList [aria-current]'), target);
-      assert.equal(doc.querySelectorAll('.assessmentList a').length, 4);
+      assert.equal(doc.querySelectorAll('.assessmentList a').length, c.id.startsWith('01.') ? 4 : 7);
       assert.equal(doc.querySelectorAll('.realLab').length, 1);
       assert.equal(
         href('.assessmentPage .primary'),
@@ -76,7 +77,9 @@ test('Course outlines, search, last lessons and standalone assessment pages shar
       assert.equal(doc.querySelectorAll('.launchQuiz').length, 0);
       await act(async () => one('.tabs button:nth-child(2)').click());
       assert.equal(one('.assessmentPage h1 .paired').textContent, assessmentTitle(c.id)![1]);
-      assert.equal(one('.realLab > .launchCode pre code').textContent?.includes('pwd'), true);
+      if (c.id.startsWith('01.'))
+        assert.equal(one('.realLab > .launchCode pre code').textContent?.includes('pwd'), true);
+      else assert.equal(doc.querySelectorAll('.realLab a[download]').length, 2);
       if (c.id === '01.04') assert.match(one('.gitlabExport').textContent!, /MR !7/);
     }
     await go('#course');

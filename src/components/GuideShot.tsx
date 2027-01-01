@@ -2,6 +2,34 @@ import React from 'react';
 import type { Translate } from '../lib/course';
 
 const extra = {
+  interpreter: [
+    'https://code.visualstudio.com/docs/python/environments',
+    1000,
+    371,
+    'Выбор интерпретатора Python в VS Code.',
+    'Select the Python interpreter in VS Code.',
+  ],
+  run: [
+    'https://code.visualstudio.com/docs/python/python-tutorial',
+    1000,
+    280,
+    'Запуск файла Python в терминале.',
+    'Run a Python file in the terminal.',
+  ],
+  breakpoint: [
+    'https://code.visualstudio.com/docs/python/python-tutorial',
+    763,
+    291,
+    'Точка останова рядом с номером строки.',
+    'Breakpoint beside a line number.',
+  ],
+  debug: [
+    'https://code.visualstudio.com/docs/debugtest/debugging',
+    1000,
+    528,
+    'Панель отладки и стек вызовов.',
+    'Debug controls and the call stack.',
+  ],
   clone: [
     'https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository',
     926,
@@ -33,6 +61,10 @@ const extra = {
 } as const;
 type Kind = 'quota' | 'stop' | keyof typeof extra;
 const shotIds: Record<string, Kind> = {
+  '02.01.01.02': 'interpreter',
+  '02.01.01.05': 'run',
+  '02.06.02.02': 'breakpoint',
+  '02.06.02.03': 'debug',
   '01.03.03.03': 'clone',
   '01.04.03.01': 'issues',
   '01.04.03.02': 'pr',
@@ -49,6 +81,7 @@ export function GuideShot({ t, kind }: { t: Translate; kind: Kind }) {
     typeof __GUIDE_SHOTS__ === 'undefined'
       ? (shot ? './guide-' : './codespaces-') + kind + '.png'
       : __GUIDE_SHOTS__[kind];
+  const ms = shot?.[0].startsWith('https://code.visualstudio.com/');
   const caption = shot
     ? t(shot[3], shot[4])
     : kind === 'quota'
@@ -82,11 +115,19 @@ export function GuideShot({ t, kind }: { t: Translate; kind: Kind }) {
       <figcaption>
         {caption}{' '}
         <a href={source} target="_blank" rel="noreferrer">
-          GitHub Docs
+          {ms ? 'Microsoft · VS Code Docs' : 'GitHub Docs'}
         </a>{' '}
         ·{' '}
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
-          CC BY 4.0
+        <a
+          href={
+            ms
+              ? 'https://creativecommons.org/licenses/by/3.0/us/'
+              : 'https://creativecommons.org/licenses/by/4.0/'
+          }
+          target="_blank"
+          rel="noreferrer"
+        >
+          {ms ? 'CC BY 3.0 US' : 'CC BY 4.0'}
         </a>
       </figcaption>
     </figure>

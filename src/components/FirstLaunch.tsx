@@ -1,3 +1,4 @@
+import { RunExample, PythonTask, UserInput } from './PythonPractice';
 import { assessmentRoute } from '../data/assessments';
 import { parallelText, ReadingTabs } from './Reading';
 import { FillPractice, Lab } from './Workshop';
@@ -42,6 +43,7 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
   const { entry: lesson, group, index } = available[i];
   const unit = group.unit,
     nav = unit.id === navigation.id;
+  const py = 'py' in lesson ? lesson : null;
   const workshop = 'blank' in lesson;
   const courseId = unit.id.split('.').slice(0, 2).join('.');
   const courseEnd = !ids[i + 1]?.startsWith(courseId + '.');
@@ -115,6 +117,7 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
             ))}
             <LessonShot id={id} t={t} />
             <h2>{t('Разбор примера', 'Worked example')}</h2>
+            {py && <RunExample entry={py} id={id} t={t} />}
             <div className="launchCode">
               <small>{workshop ? t('Пример', 'Example') : t('Введите', 'Type')}</small>
               <pre>
@@ -128,7 +131,7 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               </pre>
             </div>
             <p>{pair(lesson.read)}</p>
-            {workshop && (
+            {workshop && !py && (
               <small>
                 {t(
                   'Пример показан для разбора. Команды для самостоятельного запуска и исходные данные — в конце раздела.',
@@ -165,6 +168,7 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               <Terminal /> {t('Попробуйте сами', 'Try it yourself')}
             </h2>
             <p>{pair(lesson.task)}</p>
+            {py && <PythonTask entry={py} id={id} t={t} />}
             {'blank' in lesson ? (
               <FillPractice entry={lesson} t={t} pair={pair} onSuccess={() => solve(true)} />
             ) : nav ? (
@@ -250,6 +254,14 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
             <section className="card stack launchQuiz">
               <h2>{t('Самопроверка', 'Knowledge check')}</h2>
               <p>{pair(lesson.question)}</p>
+              {py?.quizCode && (
+                <div className="launchCode">
+                  <pre>
+                    <code>{py.quizCode}</code>
+                  </pre>
+                </div>
+              )}
+              {py && <UserInput value={py.quizInput} t={t} />}
               {lesson.options.map((o, n) => (
                 <button
                   className={'secondary answer' + (choice === n ? (ok ? ' correct' : ' wrong') : '')}
