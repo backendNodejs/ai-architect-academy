@@ -1,0 +1,1443 @@
+{
+  "01.01.01.01": {
+    "purpose": [
+      "На ноутбуке открыты браузер и редактор. Кто решает, сколько памяти получит каждый? Это первая проверка для инженера, когда обучение модели внезапно останавливается.",
+      "A browser and editor share your laptop. Who decides how much memory each can use? This matters when model training suddenly stops."
+    ],
+    "walk": [
+      "Прочитайте uname как запрос о системе. Найдите ниже поле со знаком $, щёлкните в нём и напечатайте команду задания латинскими буквами. Linux в ответе — имя ядра учебной машины. Ваша собственная ОС при этом не меняется.",
+      "Read uname as a system query. Find the field beside $ below, click it and type the exercise command in Latin characters. Linux identifies the simulated kernel. Your own operating system stays unchanged."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "На смартфоне и сервере одинаковое имя ядра. Значит ли это, что программы у них одинаковые?",
+        "A phone and server share a kernel name. Are their applications identical?"
+      ],
+      [
+        "Нет. uname -s сообщает имя ядра. Набор программ по нему определить нельзя.",
+        "No. uname -s identifies the kernel, not the installed applications."
+      ]
+    ]
+  },
+  "01.01.01.02": {
+    "purpose": [
+      "У двух коллег команда uname показала Linux, но инструкции по установке программ отличаются. Чтобы выбрать правильную инструкцию, нужно узнать название дистрибутива.",
+      "Two colleagues see Linux from uname, yet their setup instructions differ. Identify the distribution to choose the right instructions."
+    ],
+    "walk": [
+      "cat читает текст файла и показывает его на экране. После пробела указан адрес файла. Сравните только строку, которая начинается с ID=. Сходное поле VERSION_ID описывает версию. В примере Fedora, а в тренажёре другой дистрибутив.",
+      "cat reads and displays a text file. Its path follows the space. Compare only the line starting with ID=. VERSION_ID describes the version. The demonstration uses Fedora and the trainer uses another distribution."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "В файле две строки, ID=debian и VERSION_ID=\"12\". Какую инструкцию искать?",
+        "A file has ID=debian and VERSION_ID=\"12\". Which guide fits?"
+      ],
+      [
+        "Для Debian 12. Первая строка задаёт семейство системы, вторая уточняет выпуск.",
+        "Debian 12. The first names the distribution and the second identifies the release."
+      ]
+    ]
+  },
+  "01.01.01.03": {
+    "purpose": [
+      "Вы нажали Enter. Как понять, выполнит действие сама оболочка или ей придётся найти отдельную программу на диске?",
+      "After you press Enter, will the shell handle the request or look for a separate program on disk?"
+    ],
+    "walk": [
+      "Мысленно разделите строку на действие type и проверяемое имя. Путь вроде /usr/bin/uname указывает на файл программы. Если увидите shell builtin, команда встроена в оболочку. Не вводите английский текст ответа обратно.",
+      "Split the line into the action type and the name being examined. A path such as /usr/bin/uname identifies a program file. A shell builtin is part of the shell. Do not type the English response back."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "Для cd команда type показала shell builtin. Где Bash нашёл это действие?",
+        "For cd, type printed shell builtin. Where did Bash find this action?"
+      ],
+      [
+        "В самой оболочке. Искать исполняемый файл cd на диске для этого действия не требуется.",
+        "In the shell itself. No separate cd file is required."
+      ]
+    ]
+  },
+  "01.01.01.04": {
+    "purpose": [
+      "Проверим, где выполняются команды. Браузер показывает редактор VS Code. Его встроенный терминал связан с удалённой средой Linux. Открывать командную строку вашего компьютера для этого упражнения не нужно.",
+      "Locate where commands run. The browser displays VS Code. Its integrated terminal connects to a remote Linux environment. You can leave your computer’s local command prompt closed."
+    ],
+    "walk": [
+      "Сравните строку до и после Enter. Приглашение появляется снова, между ними видна версия Bash. Знак $ внутри кавычек относится к тексту команды, а знак перед полем ввода рисует оболочка. Если видите >>>, наберите exit() и нажмите Enter.",
+      "Compare the prompt before and after pressing Enter. The Bash version appears between prompts. The dollar sign inside quotes belongs to the command. The shell draws the one before the input field. At >>> type exit() and press Enter."
+    ],
+    "kind": "shell",
+    "variation": [
+      [
+        "Вы закрыли вкладку VS Code на перерыв. Как убедиться, что вычисления больше не расходуют квоту?",
+        "You closed VS Code for a break. How do you verify that compute usage stopped?"
+      ],
+      [
+        "Откройте список Codespaces, найдите свою среду. Остановите её через Stop codespace, если она активна. Дождитесь остановки. Место на диске всё ещё занято.",
+        "Open the Codespaces list and find your environment. Use Stop codespace if active. Wait for it to stop. Storage remains allocated."
+      ]
+    ]
+  },
+  "01.01.01.05": {
+    "purpose": [
+      "При разборе ошибок доступа важно знать, от чьего имени выполняется программа. В приглашении рядом могут стоять логин, имя машины и папка.",
+      "For access problems identify the account running a program. The prompt may also show a host name and a directory."
+    ],
+    "walk": [
+      "Щёлкните в поле справа от $. До Enter текст можно стереть клавишей Backspace. После Enter прочитайте следующую строку. Если скопировали само приглашение, начните заново с имени команды.",
+      "Click to the right of $. Backspace edits the line before Enter. After Enter read the next line. If you copied the prompt too, restart with the command name."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "В записи $ whoami следующая строка — alex. Что вводил пользователь?",
+        "In a transcript $ whoami is followed by alex. What did the user type?"
+      ],
+      [
+        "Только whoami. Знак $ был виден до ввода, alex появился после Enter.",
+        "Only whoami. The prompt preceded input and alex appeared after Enter."
+      ]
+    ]
+  },
+  "01.01.01.06": {
+    "purpose": [
+      "Перед запуском обработки проверьте, есть ли нужная папка. Иногда вывод сотен имён внутри неё только мешает.",
+      "Before processing data, check whether a folder exists. Listing hundreds of names inside can get in the way."
+    ],
+    "walk": [
+      "Прочитайте слева направо. ls запрашивает список, -d меняет способ показа, /etc задаёт объект. Перед d стоит короткий дефис. Между частями оставьте пробелы. Длинный список внутри каталога означает, что опция пропущена.",
+      "Read left to right. ls requests a listing, -d changes how it is shown and /etc specifies the object. Use a short hyphen before d. Separate the parts with spaces. A long directory listing suggests the option is missing."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "Разделите ls -d /tmp на команду, опцию и путь.",
+        "Split ls -d /tmp into command, option and path."
+      ],
+      [
+        "ls показывает имена, -d указывает на сам каталог, /tmp задаёт его адрес.",
+        "ls lists names, -d selects the directory itself, /tmp gives its path."
+      ]
+    ]
+  },
+  "01.01.01.07": {
+    "purpose": [
+      "Справка пригодится, если пример из интернета рассчитан на другую оболочку. Начните со встроенного описания именно вашей версии Bash.",
+      "Online examples may assume another shell. Start with the documentation built into your own Bash version."
+    ],
+    "walk": [
+      "Первое слово после двоеточия — имя, далее показаны допустимые части команды. Квадратные скобки в справке означают необязательную часть. Вводить сами скобки не нужно. Если help не знает ls, это внешняя программа, для неё попробуйте ls --help в Linux.",
+      "The first word after the colon is the command. Square brackets mark optional parts. Omit the brackets when typing. If help cannot find ls, use ls --help for this external Linux program."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "Как запросить краткую справку Bash для cd вместо type?",
+        "How would you ask Bash for short help about cd instead of type?"
+      ],
+      [
+        "help -s cd. Сохраните опцию -s и поменяйте только имя действия.",
+        "help -s cd. Keep -s and change only the action name."
+      ]
+    ]
+  },
+  "01.01.02.01": {
+    "purpose": [
+      "Распаковали набор данных и потеряли исходную папку. Корень и домашняя папка дают две известные точки, от которых можно начать путь заново.",
+      "After extracting a dataset you lost your original location. Root and home are two reliable starting points."
+    ],
+    "walk": [
+      "Посмотрите путь над строкой ввода. После ls / он не меняется. Лишь cd меняет текущую папку. Когда cd ничего не печатает, проверьте новый путь над полем. Тренажёр использует имя student.",
+      "Look above the input. The path stays the same after ls /. Only cd changes it. If cd prints nothing, check the path above the field. The trainer uses student."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "Пользователь пришёл из /tmp в домашнюю папку. Изменился ли путь к корню?",
+        "A user moved home from /tmp. Has the path to the root changed?"
+      ],
+      [
+        "Нет. Корень остаётся /, меняется только текущее положение пользователя.",
+        "No. Root remains /, only the user's current location changes."
+      ]
+    ]
+  },
+  "01.01.02.02": {
+    "purpose": [
+      "Два файла report.txt могут лежать в разных местах. Сначала установите, в какой папке ищет файлы ваша программа.",
+      "Two folders can both contain report.txt. First find where your program is looking."
+    ],
+    "walk": [
+      "Наберите pwd без имени файла и сравните ответ с адресом над полем. Последняя часть после / — имя текущего каталога. Если ответ оканчивается на academy, это верно для старта задания, даже если в разборе показана data.",
+      "Enter pwd without a filename. Compare the output with the displayed path. The final component names the current directory. Here the exercise starts in academy even though the example uses data."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "Ответ pwd равен /home/ira/ml/data. Как называется родительская папка?",
+        "pwd prints /home/ira/ml/data. What is the parent folder called?"
+      ],
+      [
+        "ml. Уберите последнее имя data и получите /home/ira/ml.",
+        "ml. Drop data to get /home/ira/ml."
+      ]
+    ]
+  },
+  "01.01.02.03": {
+    "purpose": [
+      "Папка выглядит пустой, хотя программа читает из неё настройки. Файлы настроек часто скрыты при обычном просмотре.",
+      "A directory looks empty even though a program reads settings there. A normal listing often hides configuration files."
+    ],
+    "walk": [
+      "Сравните два списка по именам, не по позициям. Файлы, начинающиеся с точки, видны с -a. Настоящий ls может также показать . и .., которые обозначают сам каталог и его родителя.",
+      "Compare names across both listings regardless of order. Use -a to see dotfiles. Real ls may also include . and .. for the current and parent directories."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "В каталоге есть .config и config. Сколько из этих двух имён покажет обычный ls?",
+        "A directory contains .config and config. How many of these two names does plain ls show?"
+      ],
+      [
+        "Одно, config. Для обоих используйте ls -a.",
+        "One, config. Use ls -a for both."
+      ]
+    ]
+  },
+  "01.01.02.04": {
+    "purpose": [
+      "Загрузку обучающих примеров нужно запустить из подпапки, а проверку — из родительской папки. Пройдите этот маршрут вручную.",
+      "Load training samples in a subdirectory, then check them from its parent. Walk the route manually."
+    ],
+    "walk": [
+      "После каждого перехода выполните pwd отдельной строкой. Если получаете No such file or directory, проверьте текущий адрес и регистр букв. В этой среде data и Data различаются.",
+      "Run pwd separately after each move. For No such file or directory check where you are and the spelling. Here data and Data are distinct."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "Вы в /home/ira/ml. Куда приведут два последовательных перехода cd ..?",
+        "Starting in /home/ira/ml, where do two successive cd .. commands lead?"
+      ],
+      [
+        "Сначала в /home/ira, потом в /home. Каждый переход поднимает на один уровень.",
+        "First /home/ira, then /home. Each step moves up one level."
+      ]
+    ]
+  },
+  "01.01.02.05": {
+    "purpose": [
+      "Путь к файлу работает в терминале коллеги, но ломается у вас. Проверьте, зависит ли адрес от начального каталога.",
+      "A colleague’s file path fails in your terminal. Determine if it depends on your starting directory."
+    ],
+    "walk": [
+      "Начните с адреса, показанного тренажёром. Для ../models сначала мысленно уберите последнюю часть текущего пути и затем добавьте models. Начальный / в полном пути сбрасывает эту точку отсчёта.",
+      "Read the initial trainer path. For ../models remove the last component in your head, then add models. An initial slash starts again at the filesystem root."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "Из /work/raw перейдите в соседнюю /work/clean двумя способами.",
+        "From /work/raw reach /work/clean in two ways."
+      ],
+      [
+        "cd ../clean и cd /work/clean. Первый вариант зависит от начальной папки.",
+        "cd ../clean and cd /work/clean. The first depends on the starting folder."
+      ]
+    ]
+  },
+  "01.01.02.06": {
+    "purpose": [
+      "Кто-то назвал каталог My Notes. Без кавычек оболочка разделит имя на два аргумента, хотя папка одна.",
+      "A folder is called My Notes. Without quotes the shell splits its name into two arguments."
+    ],
+    "walk": [
+      "Откройте кавычку перед M и закройте после s. Используйте прямые кавычки клавиатуры. Если в настоящем Bash появился один знак >, оболочка может ждать закрывающую кавычку. Нажмите Ctrl+C и повторите строку.",
+      "Open the quote before M and close it after s. Use straight keyboard quotes. A lone > in a real Bash session can mean it is waiting for the closing quote. Press Ctrl+C and retry."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "Сформулируйте команду для перехода в папку July Logs, лежащую в текущей папке.",
+        "Give the command to enter July Logs under the current folder."
+      ],
+      [
+        "cd \"July Logs\". Обе части имени передаются вместе.",
+        "cd \"July Logs\". Both words travel as one argument."
+      ]
+    ]
+  },
+  "01.01.02.07": {
+    "purpose": [
+      "Длинные пути легко набрать с ошибкой. Попробуйте дополнить имя автоматически и повторить последнюю проверку, не набирая её заново.",
+      "Long paths invite mistakes. Complete one automatically and repeat the check without retyping."
+    ],
+    "walk": [
+      "Введите только начало имени. Нажмите кнопку Tab тренажёра и проверьте получившийся путь до Enter. Стрелка вверх возвращает строку для редактирования. В браузере клавиша Tab может перемещать фокус, поэтому предусмотрена отдельная кнопка.",
+      "Enter a prefix. Use the trainer’s Tab button and check the completed path before Enter. Up recalls the previous command for editing. A dedicated button avoids browser focus navigation."
+    ],
+    "kind": "browser",
+    "variation": [
+      [
+        "Вы вызвали предыдущую команду стрелкой вверх и заметили неверный путь. Выполнилась ли она?",
+        "You recall a command with Up and spot an incorrect path. Did it run?"
+      ],
+      [
+        "Нет. Исправьте текст перед Enter. В Bash отменить текущую строку можно через Ctrl+C.",
+        "No. Edit before pressing Enter. In Bash Ctrl+C cancels the current input."
+      ]
+    ]
+  },
+  "01.01.03.01": {
+    "purpose": [
+      "Для нового эксперимента нужны папка исходных данных и файл списка. Попробуйте создать вложенные каталоги за один шаг.",
+      "A new experiment needs an input folder and an inventory file. Create the nested directories in one step."
+    ],
+    "walk": [
+      "Сначала mkdir создаёт путь, затем touch создаёт отсутствующий файл. Проверяйте именно через ls study/raw. Если видите No such file or directory, убедитесь, что создали родительские папки до touch.",
+      "mkdir creates the path, then touch creates a missing file. Check with ls study/raw. For No such file or directory create the parent directories before using touch."
+    ],
+    "kind": "shell"
+  },
+  "01.01.03.02": {
+    "purpose": [
+      "Нужно увидеть начало журнала и найти paused. Маленький файл удобно вывести сразу, длинный лучше просмотреть частями.",
+      "Find paused in a log. Display a small file at once, or page through a long one."
+    ],
+    "walk": [
+      "После cat терминал сразу ждёт новую команду. В less нажмите /, напишите paused и нажмите Enter. Клавиша q возвращает в Bash. Если less отсутствует, для короткой учебной копии достаточно cat.",
+      "cat returns to the prompt immediately. In less press /, type paused and press Enter. Press q to return to Bash. If less is missing, use cat for this short practice file."
+    ],
+    "kind": "shell",
+    "setup": "printf 'ready\\npaused\\n' > status.txt"
+  },
+  "01.01.03.03": {
+    "purpose": [
+      "После экспорта проверьте заголовок таблицы и последнюю запись без открытия всего набора данных.",
+      "Inspect the header and last record of an export without loading the entire dataset."
+    ],
+    "walk": [
+      "Сначала найдите названия полей в первой строке. Затем сравните последнюю запись с двумя последними. Если видите заголовок вместо хвоста, проверьте, выбрали ли команду чтения с конца.",
+      "Find the field names on the first line. Compare the last record to the last two. A header instead of the ending suggests you read from the beginning."
+    ],
+    "kind": "shell",
+    "setup": "printf 'id,score\\n7,0.82\\n8,0.93\\n' > scores.csv"
+  },
+  "01.01.03.04": {
+    "purpose": [
+      "Программа берёт настройки с диска. Даже правильный текст во вкладке редактора не влияет на запуск, пока файл не сохранён.",
+      "A program reads settings from disk. Changes in an editor tab only take effect once saved."
+    ],
+    "walk": [
+      "В nano впишите ready, удерживайте Ctrl и нажмите букву O, подтвердите имя клавишей Enter и выйдите через Ctrl+X. В строке подсказок ^ означает Ctrl. Если nano отсутствует, сохраните текст в редакторе VS Code и перечитайте файл через cat.",
+      "In nano type ready, press Ctrl and letter O together, confirm the filename with Enter and exit with Ctrl+X. A caret in its help bar means Ctrl. If nano is absent, save in VS Code and read the file back with cat."
+    ],
+    "kind": "shell"
+  },
+  "01.01.03.05": {
+    "purpose": [
+      "Перед изменениями сохраните исходный набор и дайте рабочей копии понятное имя. По списку файлов можно проверить оба действия.",
+      "Preserve a dataset and give the copy a meaningful name. Check both operations by listing the files."
+    ],
+    "walk": [
+      "В обеих строках первым указан источник, вторым назначение. После копирования имён два. После переименования изменилась только копия. Если на вопрос о замене ответить n, прежний файл останется.",
+      "Both lines put the source first and destination second. Copying produces two names. Renaming changes only the copy. Answer n to an overwrite prompt to keep an existing file."
+    ],
+    "kind": "shell",
+    "setup": "echo ready > note.txt"
+  },
+  "01.01.03.06": {
+    "purpose": [
+      "Проверьте, что при очистке папки удаляется только лишняя копия. Сначала научитесь отменять действие.",
+      "When cleaning up a folder verify only the spare copy is targeted. Practise declining first."
+    ],
+    "walk": [
+      "В английском приглашении найдите полное имя. Для первого опыта введите n, затем повторите ls и убедитесь, что оба имени остались. Если путь отличается, отмените действие. В задании на портале удаление не выполняется.",
+      "Read the full name in the English prompt. First enter n, then list again and confirm both files remain. If the path differs, decline. The trainer deletes nothing."
+    ],
+    "kind": "shell",
+    "setup": "touch draft.txt draft-copy.txt"
+  },
+  "01.01.03.07": {
+    "purpose": [
+      "Части набора данных лежат в разных подпапках. Один поиск от корня эксперимента поможет составить список входных файлов.",
+      "Dataset pieces live in different folders. Search from the experiment root to list inputs."
+    ],
+    "walk": [
+      "Точка задаёт начало обхода. Кавычки передают маску программе find целиком. Без них Bash может заранее заменить маску именами из текущей папки. Порядок найденных путей может отличаться.",
+      "The dot sets the search root. Quotes pass the pattern intact to find. Otherwise Bash may expand it to local names before find runs. Result order may vary."
+    ],
+    "kind": "shell",
+    "setup": "mkdir raw archive\ntouch raw/a.csv archive/b.csv"
+  },
+  "01.01.04.01": {
+    "purpose": [
+      "Из простого журнала с двумя полями нужны только задержки запросов. Определите, что стоит перед разделителем и после него.",
+      "Extract request latencies from a simple two-field log. Identify both sides of the separator."
+    ],
+    "walk": [
+      "printf создаёт строки, обратный слеш с n завершает каждую, вертикальная черта передаёт их в cut. Поля отсчитываются с единицы. Если запятая встречается внутри значения в кавычках, такой способ уже ненадёжен.",
+      "printf creates lines, backslash n terminates each one and the pipe passes them to cut. Fields start at one. Quoted commas inside fields require a real CSV reader."
+    ],
+    "kind": "shell"
+  },
+  "01.01.04.02": {
+    "purpose": [
+      "Версии model.7 и modelX7 похожи. При поиске конкретного имени точка должна обозначать обычный символ.",
+      "Versions model.7 and modelX7 look alike. A literal name needs an ordinary dot."
+    ],
+    "walk": [
+      "Уберите -F в примере и сравните число строк. В обычном шаблоне точка совпадает и с буквой x. В режиме буквального поиска совпадёт только точка.",
+      "Remove -F from the example and compare line counts. A pattern dot also matches x. Fixed-string matching accepts only the actual dot."
+    ],
+    "kind": "shell"
+  },
+  "01.01.04.03": {
+    "purpose": [
+      "Компоненты записали уровень предупреждения разным регистром. Нужно передать коллеге номера обеих строк для проверки.",
+      "Two components used different capitalization for warnings. Send a colleague both line numbers."
+    ],
+    "walk": [
+      "Разберите 2:WARN как номер строки и её текст. Отключите -i и проверьте, какая запись исчезла. Номера относятся к исходному файлу, поэтому после отбора возможны пропуски.",
+      "Read 2:WARN as line number and content. Remove -i and see which record disappears. The original line numbers can have gaps after filtering."
+    ],
+    "kind": "shell"
+  },
+  "01.01.04.04": {
+    "purpose": [
+      "Журнал содержит настоящие ошибки и обычные сообщения со словом ERROR. Выберите только записи нужного формата.",
+      "A log contains actual errors and ordinary messages mentioning ERROR. Select only records of the requested form."
+    ],
+    "walk": [
+      "Проверьте две границы. В начале строки ищем уровень и пробел. Для отдельной строки DONE дополнительно требуется конец сразу после E. Даже пробел в конце нарушает условие.",
+      "Check both boundaries. Match a level followed by space at the beginning. A standalone DONE must end immediately after E. Even a trailing space breaks that condition."
+    ],
+    "kind": "shell"
+  },
+  "01.01.04.05": {
+    "purpose": [
+      "В одной строке ошибка может быть упомянута дважды. Для отчёта о событиях посчитайте затронутые строки.",
+      "An error may be mentioned twice on one line. Count affected lines for an event report."
+    ],
+    "walk": [
+      "Отметьте карандашом каждую строку с red ровно один раз. Сравните с grep без -c. Если отчёт требует число отдельных слов, одного подсчёта строк недостаточно.",
+      "Mark each line containing red once. Compare to grep without -c. A line count alone cannot answer a request for individual word counts."
+    ],
+    "kind": "shell"
+  },
+  "01.01.05.01": {
+    "purpose": [
+      "Перед импортом нужно сверить число записей. Договоримся, что каждая завершается переводом строки.",
+      "Check record counts before an import. Assume each record ends with a newline."
+    ],
+    "walk": [
+      "Знак < направляет содержимое файла на вход wc. Параметр -l считает символы перевода строки. Если файл заканчивается сразу после текста, последняя запись не увеличит этот счётчик.",
+      "The < operator supplies file contents to wc. Option -l counts newlines. A final unterminated record adds no newline to that count."
+    ],
+    "kind": "shell",
+    "setup": "printf 'A\\nB\\nC\\n' > names.txt"
+  },
+  "01.01.05.02": {
+    "purpose": [
+      "При объединении файлов часть данных прочиталась, а часть оказалась недоступна. Разделите результат и сообщение об ошибке.",
+      "Some inputs were readable and others missing. Separate the data from the error message."
+    ],
+    "walk": [
+      "После запуска проверьте экран, затем прочитайте errors.txt. Цифра 2 перед > обозначает поток ошибок. Если поставить между ними пробел, оболочка иначе разберёт строку.",
+      "Check the screen, then read errors.txt. The 2 immediately before > selects standard error. Adding a space changes how the shell parses the command."
+    ],
+    "kind": "shell",
+    "setup": "echo ready > ok.txt"
+  },
+  "01.01.05.03": {
+    "purpose": [
+      "Программа записывает ход эксперимента. Первая строка должна начать новый отчёт, следующие — продолжить его.",
+      "An experiment log needs a fresh first entry followed by appended events."
+    ],
+    "walk": [
+      "Сверьте число строк после каждого шага. Если осталось только последнее сообщение, найдите одиночный знак > там, где ожидалось добавление. Повторный запуск строки с >> добавит ещё одну запись.",
+      "Count the lines after each step. If only the last message remains, look for a single > where you intended to append. Repeating a line with >> adds another entry."
+    ],
+    "kind": "shell"
+  },
+  "01.01.05.04": {
+    "purpose": [
+      "Хотим получить число ошибок без промежуточного файла. Каждую операцию можно сначала проверить отдельно.",
+      "Count errors without an intermediate file. Check each operation separately first."
+    ],
+    "walk": [
+      "Закройте правую часть от последней вертикальной черты и предскажите промежуточные строки. Затем верните wc. Ноль на выходе не доказывает, что файл удалось открыть.",
+      "Hide everything from the last pipe and predict the intermediate lines. Restore wc. Zero alone does not prove that the file opened successfully."
+    ],
+    "kind": "shell"
+  },
+  "01.01.05.05": {
+    "purpose": [
+      "По меткам ответов модели составьте таблицу частот. Проверьте случай, когда одинаковые метки находятся далеко друг от друга.",
+      "Build a frequency table of model labels. Check equal labels that occur far apart."
+    ],
+    "walk": [
+      "Без первой сортировки uniq объединяет только соседей. Сначала сгруппируйте строки, затем посчитайте группы. Последняя сортировка в задании упорядочивает готовые числа по убыванию.",
+      "Without sorting, uniq merges only adjacent entries. Group the lines, count runs, then sort the resulting counts in descending order."
+    ],
+    "kind": "shell"
+  },
+  "01.01.05.06": {
+    "purpose": [
+      "Отчёт показывает ноль ошибок. Выясните, прочитан ли файл вообще, прежде чем передавать результат дальше.",
+      "A report shows zero errors. Verify the input was read before forwarding the result."
+    ],
+    "walk": [
+      "Сразу после grep выполните строку с $?. Для GNU grep код 1 означает отсутствие совпадений, 2 — проблему чтения или другую ошибку. Любая вставленная команда заменит интересующий код своим.",
+      "Inspect $? immediately after grep. For GNU grep, 1 means no matches and 2 means a read or other error. Any intermediate command replaces that status."
+    ],
+    "kind": "shell"
+  },
+  "01.01.06.01": {
+    "purpose": [
+      "Программа в терминале и фоновая служба могут работать под разными учётными записями. От этого зависит доступ к файлам.",
+      "Terminal programs and background services may run under different accounts, affecting file access."
+    ],
+    "walk": [
+      "Сначала запросите имя, затем список групп. Сравните с числовым идентификатором в упражнении. Значение 1000 приведено для примера, на другой машине оно может отличаться.",
+      "Query the name, then group memberships. Compare with the numeric ID in the exercise. The example uses 1000. Your machine may differ."
+    ],
+    "kind": "shell"
+  },
+  "01.01.06.02": {
+    "purpose": [
+      "Скрипт виден в папке, но напрямую не запускается. Прочитайте разрешения до попытки что-либо менять.",
+      "A visible script may fail to start directly. Read its permissions before changing anything."
+    ],
+    "walk": [
+      "Первый знак обозначает тип объекта. Затем читайте тройки для владельца, группы и остальных. Дефис вместо x означает отсутствие разрешения на прямой запуск для этой группы пользователей.",
+      "The first character describes the object type. Read the next three triples for owner, group and others. A dash in place of x indicates no direct execute permission for that class."
+    ],
+    "kind": "shell",
+    "setup": "echo \"echo ready\" > start.sh\nchmod 640 start.sh"
+  },
+  "01.01.06.03": {
+    "purpose": [
+      "Можно знать точное имя файла и всё равно не получить к нему доступ. Разрешения проверяются и для каталогов по пути.",
+      "Even a known file path can be inaccessible. Directory permissions matter at every level."
+    ],
+    "walk": [
+      "В ls -ld найдите первую букву d. Для каталога r позволяет получить список имён, x — пройти к известному имени. Без -d вы изучили бы содержимое вместо самого каталога.",
+      "Find the leading d in ls -ld. For directories r permits listing names and x allows lookup of known entries. Without -d the listing would describe the contents instead."
+    ],
+    "kind": "shell",
+    "setup": "mkdir -m 750 data"
+  },
+  "01.01.06.04": {
+    "purpose": [
+      "Проверьте влияние одного разрешения на копии скрипта. Сравнение с оригиналом покажет точную границу изменения.",
+      "Test one permission change on a script copy. Compare with the original to isolate the effect."
+    ],
+    "walk": [
+      "u означает владельца файла. После u+x ищите x в первой тройке. Убедитесь, что разрешения оригинала прежние. Для обратного действия в упражнении замените плюс на минус.",
+      "u selects the owner. After u+x look for x in the first triple. Confirm the original permissions are unchanged. Reverse the change by replacing plus with minus."
+    ],
+    "kind": "shell",
+    "setup": "echo \"echo ready\" > start.sh\nchmod 640 start.sh"
+  },
+  "01.01.06.05": {
+    "purpose": [
+      "Программа не смогла сохранить отчёт. Выясните, под какой учётной записью она работает и кому принадлежит папка.",
+      "A program could not save a report. Identify its account and the folder owner."
+    ],
+    "walk": [
+      "Сопоставьте имя из whoami с владельцем из ls. Если это разные пользователи, проверьте группу и разрешения. В учебной задаче достаточно выбрать доступную свою папку, повышать права не требуется.",
+      "Compare whoami with the owner in ls. For different users check the group and permissions. Use a writable practice directory here without elevating privileges."
+    ],
+    "kind": "shell",
+    "setup": "mkdir output"
+  },
+  "01.01.06.06": {
+    "purpose": [
+      "На одной машине есть редактор nano, на другой его может не быть. Проверьте сведения о пакете до установки.",
+      "One machine may have nano and another may lack it. Inspect the package information before installation."
+    ],
+    "walk": [
+      "В Debian и Ubuntu поле Installed показывает установленную версию, Candidate — доступный вариант из известных источников. Пустая выдача бывает при отсутствии списка пакетов. Установка в этом уроке не нужна.",
+      "On Debian and Ubuntu Installed shows the local release and Candidate the available one. An empty listing can mean package metadata is unavailable. No installation is required."
+    ],
+    "kind": "shell"
+  },
+  "01.01.06.07": {
+    "purpose": [
+      "Одинаковая команда открывает разные версии утилиты на двух машинах. Начните с проверки того, какой файл выбрала оболочка.",
+      "The same command starts different tool versions on two machines. Determine which executable the shell picked."
+    ],
+    "walk": [
+      "command -v показывает, как Bash находит имя. Если результат пуст, проверьте опечатку и доступность программы в этой среде. Не добавляйте наугад чужие каталоги в PATH.",
+      "command -v reports how Bash resolves a name. For empty output check spelling and availability in this environment. Avoid adding unfamiliar directories to PATH."
+    ],
+    "kind": "shell"
+  },
+  "01.01.07.01": {
+    "purpose": [
+      "На машине работают несколько оболочек. Определите, какая запись в списке процессов относится к вашему терминалу.",
+      "Several shells are running. Identify the process record for your own terminal."
+    ],
+    "walk": [
+      "Сопоставьте число в первой строке с PID во второй команде. Если открыть ещё один терминал, его оболочка обычно получит другой номер. Числа из примера вводить не нужно.",
+      "Match the first number to the PID in the second command. A new terminal usually gets a different number. Never copy example process numbers."
+    ],
+    "kind": "shell"
+  },
+  "01.01.07.02": {
+    "purpose": [
+      "Во время ожидания задачи хочется продолжать вводить команды. Проверьте, когда управление возвращается оболочке.",
+      "Continue using a terminal while a task waits. Check when the shell returns control."
+    ],
+    "walk": [
+      "sleep имитирует ожидание. Символ & в конце освобождает строку ввода. Команда jobs показывает только задания этой оболочки. Если список пуст, короткая пауза могла уже завершиться.",
+      "sleep simulates a wait. A trailing & releases the prompt. jobs lists only this shell's jobs. An empty list may simply mean the short wait ended."
+    ],
+    "kind": "shell"
+  },
+  "01.01.07.03": {
+    "purpose": [
+      "Тестовая задача ждёт слишком долго. Нужно завершить только свой учебный процесс, не затронув соседние задания.",
+      "A practice job waits too long. Stop only your own process without affecting neighboring jobs."
+    ],
+    "walk": [
+      "Номера в квадратных скобках принадлежат Bash, длинные PID назначает ОС. В реальной среде проверьте только что созданное задание через jobs -l. Номер из виртуальной задачи нельзя переносить в настоящий терминал.",
+      "Bracketed job numbers belong to Bash. The OS assigns process IDs. Check the job you just created with jobs -l. Never reuse the simulation’s job number in your real shell."
+    ],
+    "kind": "shell"
+  },
+  "01.01.07.04": {
+    "purpose": [
+      "Перед запуском обработки выясните, хватает ли места для результата. Различайте оперативную память и объём диска.",
+      "Before processing a dataset check available storage. Distinguish working memory from disk capacity."
+    ],
+    "walk": [
+      "RSS у ps показывает резидентную память процесса, в Linux обычно в КиБ. У df найдите Avail для диска текущей папки. Это разные ресурсы, складывать показатели нельзя.",
+      "RSS in Linux ps shows resident memory, usually in KiB. In df read Avail for the filesystem of the current directory. They measure different resources and cannot be added."
+    ],
+    "kind": "shell"
+  },
+  "01.01.07.05": {
+    "purpose": [
+      "После перезапуска сервиса нужно понять, успел ли он перейти в состояние готовности. В контейнере системный журнал доступен не всегда.",
+      "After a service restart find whether it reached readiness. Containers may have no system journal."
+    ],
+    "walk": [
+      "Проверьте имя первого процесса. В Codespaces оно может отличаться от systemd. Для упражнения прочитайте последние пять строк отдельного учебного журнала. Найдите ready и последнюю завершённую операцию.",
+      "Check the first process name. In Codespaces it may differ from systemd. Read the last five lines of the sample service log. Locate ready and the last completed operation."
+    ],
+    "kind": "shell",
+    "setup": "printf 'boot\\nstart\\nready\\nread\\nsent\\nsaved\\n' > service.log",
+    "run": "ps -p 1 -o comm=\ntail -n 5 service.log"
+  },
+  "01.02.01.01": {
+    "purpose": [
+      "Сохраните повторяемую проверку готовности в файле, чтобы завтра запустить её одним действием.",
+      "Save a readiness check in a file so you can repeat it tomorrow."
+    ],
+    "walk": [
+      "Сравните две строки вывода. Первая показывает содержимое файла, вторая — работу команды из него. Если Bash не нашёл файл, выполните pwd и ls и проверьте написание hello.sh.",
+      "Compare the two lines. The first is the file content and the second comes from running it. If Bash cannot find it, check pwd, ls and the spelling of hello.sh."
+    ],
+    "kind": "shell",
+    "setup": "echo \"echo ready\" > hello.sh"
+  },
+  "01.02.01.02": {
+    "purpose": [
+      "Вы передаёте коллеге файл. Как система узнает, какой программой его читать при прямом запуске?",
+      "When you share a file, how does the system know which program to use for direct execution?"
+    ],
+    "walk": [
+      "Найдите #! в самом начале файла. Для прямого запуска сохраните файл, дайте ему право исполнения командой chmod u+x hello.sh и наберите ./hello.sh. При ошибке проверьте первую строку и формат концов строк LF.",
+      "Find #! at the very start. For direct execution save the file, grant execute permission with chmod u+x hello.sh and enter ./hello.sh. On error check the first line and LF line endings."
+    ],
+    "kind": "file",
+    "run": "cat > hello.sh <<'END_DEMO'\n#!/usr/bin/env bash\necho ready\nEND_DEMO\nbash hello.sh"
+  },
+  "01.02.01.03": {
+    "purpose": [
+      "Оставьте пояснение будущему читателю и сохраните обязательный символ # в результате.",
+      "Leave a note for the next reader while preserving a required # in the output."
+    ],
+    "walk": [
+      "Прочтите обе строки. В первой # открывает пояснение, во второй он заключён в кавычки. Уберите кавычки мысленно. После пробела #start теперь начал бы комментарий, и echo вывел бы пустую строку.",
+      "Compare both lines. The first # starts a comment, the second is quoted. Without quotes, #start after a space would begin a comment and echo would print an empty line."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\n# Keep the marker required by the reader\necho \"#start\"\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.01.04": {
+    "purpose": [
+      "Соберите имя каталога с версией из одной настройки. Тогда для смены проекта достаточно изменить одно значение.",
+      "Build a versioned directory name from a single setting. Switching projects changes just one value."
+    ],
+    "walk": [
+      "Найдите имя слева от = и его границы внутри фигурных скобок. Если видите только пустую строку, проверьте, не стало ли _v2 частью имени переменной. Пробелов вокруг = при присваивании нет.",
+      "Find the name left of = and its boundaries inside braces. If the result is blank, check whether _v2 became part of the variable name. Use no spaces around =."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\nfolder=demo\necho \"${folder}_v2\"\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.01.05": {
+    "purpose": [
+      "Путь с пробелами должен попасть в программу целиком. Сначала научимся выбирать, когда подставлять значение.",
+      "A path containing spaces must reach the program intact. First decide when to substitute a value."
+    ],
+    "walk": [
+      "Сравните строки после двух echo. В первой доллар останется видимым. Во второй увидите My Notes. Если появился знак > вместо ответа, закройте парную кавычку или отмените ввод через Ctrl+C и повторите.",
+      "Compare the two echo lines. The dollar stays visible in the first. The second prints My Notes. If a > prompt appears, close the matching quote or cancel with Ctrl+C and retry."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\nname='My Notes'\necho '$name'\necho \"$name\"\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.01.06": {
+    "purpose": [
+      "Проверьте, увидит ли запущенная программа настройку режима обработки.",
+      "Check whether a newly started program sees a processing mode."
+    ],
+    "walk": [
+      "Внешний Bash передаёт переменную внутреннему через export. Одинарные кавычки откладывают подстановку до запуска второго Bash. Повторите без export с новым именем переменной. Пустая строка покажет, что значение не передалось.",
+      "The outer Bash passes the variable with export. Single quotes defer expansion to the inner Bash. Try again without export using a fresh name. An empty line means no value was passed."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\nexport LAB_MODE=demo\nbash -c 'echo \"$LAB_MODE\"'\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.02.01": {
+    "purpose": [
+      "Один сценарий должен принимать разные пути к источнику и архиву без правок текста.",
+      "Use different source and archive paths without editing the script."
+    ],
+    "walk": [
+      "В строке запуска найдите два значения после имени скрипта. Кавычки объединяют My Logs в один аргумент. Если Target стал Logs, проверьте кавычки вокруг первого пути.",
+      "Find the two values after the script name in the launch line. Quotes keep My Logs together. If Target becomes Logs, check the quotes around the first path."
+    ],
+    "kind": "file",
+    "run": "cat > show.sh <<'END_DEMO'\necho \"Source: $1\"\necho \"Target: $2\"\nEND_DEMO\nbash show.sh \"My Logs\" archive"
+  },
+  "01.02.02.02": {
+    "purpose": [
+      "До чтения файлов выясните, передал ли пользователь оба пути.",
+      "Before reading files check whether the user supplied both paths."
+    ],
+    "walk": [
+      "Посчитайте значения после имени скрипта. Запустите ещё раз без второго значения. Счётчик уменьшится на один. Если получилось 0, проверьте, что аргументы добавлены к вызову bash, а не введены следующей командой.",
+      "Count values after the script name. Run again without the last value. The count drops by one. If it is zero, check that arguments follow the script name on the same line."
+    ],
+    "kind": "file",
+    "run": "cat > count.sh <<'END_DEMO'\necho \"$#\"\nEND_DEMO\nbash count.sh \"My Logs\" \"\""
+  },
+  "01.02.02.03": {
+    "purpose": [
+      "Сохраните пробелы по краям метки, чтобы сравнение записей дало точный результат.",
+      "Keep spaces around a label so comparisons remain exact."
+    ],
+    "walk": [
+      "Угловые скобки в ответе отмечают границы данных. Посчитайте пробелы с обеих сторон. Если запустили скрипт вручную и курсор ждёт, введите строку без кавычек и нажмите Enter.",
+      "Angle brackets mark the edges of the data. Count spaces on both sides. If the script waits for input when run manually, type a line without quotes and press Enter."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\nIFS= read -r label\necho \"<$label>\"\nEND_DEMO\nprintf '  demo  \\n' | bash demo.sh"
+  },
+  "01.02.02.04": {
+    "purpose": [
+      "Подготовьте единый формат счётчиков для журнала запуска.",
+      "Prepare consistent counters for a run log."
+    ],
+    "walk": [
+      "Сопоставьте %s со словом errors и %d с числом 3. Если Bash сообщает invalid number, проверьте порядок значений. Запустите ещё раз с нулём и сравните строки.",
+      "Match %s with errors and %d with 3. If Bash reports invalid number, check argument order. Run again with zero and compare."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\nprintf '%s=%d\\n' errors 3\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.02.05": {
+    "purpose": [
+      "Другая программа должна отличить отказ вашего скрипта от успешной обработки пустого файла.",
+      "Let another program distinguish a failure from successful processing of an empty file."
+    ],
+    "walk": [
+      "Запускайте только отдельный файл. Прямая команда exit закроет текущую оболочку. Сразу после завершения скрипта запросите echo \"$?\". Ожидается 2. Любая промежуточная команда заменит этот код.",
+      "Run a separate script only. An interactive exit closes your shell. Immediately after the script run echo \"$?\". Expect 2. Any intervening command replaces that status."
+    ],
+    "kind": "file",
+    "run": "cat > fail.sh <<'END_DEMO'\nprintf 'Missing file\\n' >&2\nexit 2\nEND_DEMO\nbash fail.sh\necho \"$?\""
+  },
+  "01.02.03.01": {
+    "purpose": [
+      "Прежде чем делать развилку, разберитесь, как оболочка распознаёт успех.",
+      "Before branching, learn how the shell recognises success."
+    ],
+    "walk": [
+      "Проследите пары команд. true молчит и оставляет 0, false молчит и оставляет 1. Если обе проверки дали 0, посмотрите, не проверили ли вы вторично сам echo.",
+      "Trace the pairs. true silently returns 0, false silently returns 1. If both results are zero, check whether you measured echo itself."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\ntrue\necho \"$?\"\nfalse\necho \"$?\"\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.03.02": {
+    "purpose": [
+      "Различайте отсутствие входного файла и файл, в котором пока нет строк.",
+      "Distinguish a missing input file from one with no lines yet."
+    ],
+    "walk": [
+      "После touch файл есть. Сравните результат -f с проверкой -s на непустой файл в той же папке. Оставляйте пробелы у обеих скобок, иначе Bash может искать команду с именем [[-f.",
+      "After touch the file exists. Compare -f with -s for a nonempty file in the same folder. Keep spaces inside both brackets or Bash may search for a command named [[-f."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\ntouch empty.txt\n[[ -f empty.txt ]]\necho \"$?\"\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.03.03": {
+    "purpose": [
+      "Порог срабатывает на числах. Проверьте, что произойдёт при сравнении разных записей одного числа.",
+      "A threshold works on numbers. Check two spellings of the same number."
+    ],
+    "walk": [
+      "Сначала сравните 10 и 2. Затем замените пары на 02 -eq 2 и 02 == 2. Числа равны, тексты различаются. Снимайте код после каждой проверки отдельно.",
+      "Compare 10 and 2. Then try 02 -eq 2 and 02 == 2. The numbers match, the text differs. Read each status separately."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\n[[ 10 -gt 2 ]]\necho \"$?\"\n[[ 10 == 2 ]]\necho \"$?\"\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.03.04": {
+    "purpose": [
+      "Выберите поведение при наличии входных данных и при их отсутствии.",
+      "Choose behaviour with and without input data."
+    ],
+    "walk": [
+      "Проследите путь от условия к одной строке echo. Замените note.txt на absent.txt в условии и повторите. Если редактор сообщает о незавершённой конструкции, найдите then и закрывающее fi.",
+      "Trace the condition to one echo line. Replace note.txt with absent.txt in the test and retry. If the construct is incomplete, look for then and the closing fi."
+    ],
+    "kind": "file",
+    "setup": "touch note.txt",
+    "run": "cat > demo.sh <<'END_DEMO'\nif [[ -f note.txt ]]; then\n  echo file\nelse\n  echo other\nfi\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.03.05": {
+    "purpose": [
+      "Запустите следующий шаг только после успешной проверки каталога.",
+      "Start the next step only after the directory check succeeds."
+    ],
+    "walk": [
+      "Сначала оцените каждую проверку слева. Первая успешна, вторая нет, поэтому обе подписи выводятся. Если одна пропала, проверьте ls и не перепутаны ли связки.",
+      "Evaluate the left tests first. The first succeeds and the second fails, so both labels appear. If one disappears, check ls and the operators."
+    ],
+    "kind": "file",
+    "setup": "mkdir raw",
+    "run": "cat > demo.sh <<'END_DEMO'\n[[ -d raw ]] && echo found\n[[ -d missing ]] || echo absent\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.04.01": {
+    "purpose": [
+      "Отберите только таблицы CSV в каталоге со смешанными файлами.",
+      "Select CSV tables in a folder containing mixed files."
+    ],
+    "walk": [
+      "Сравните результат с ls. Файл notes.txt останется за пределами выборки. Буквальный ответ *.csv в обычном Bash часто означает, что ничего не подошло или маску заключили в кавычки.",
+      "Compare with ls. notes.txt is excluded. A literal *.csv in default Bash often means no match or a quoted pattern."
+    ],
+    "kind": "file",
+    "setup": "touch a.csv b.csv notes.txt",
+    "run": "cat > demo.sh <<'END_DEMO'\nprintf '%s\\n' *.csv\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.04.02": {
+    "purpose": [
+      "Проверьте список путей перед обработкой пакета файлов.",
+      "Inspect a list of paths before processing a batch."
+    ],
+    "walk": [
+      "Проведите пальцем по двум значениям после in. Для каждого будет одна пара угловых скобок. Если строк три, верните кавычки вокруг my data.csv. Сами файлы здесь не открываются.",
+      "Trace the two values after in. Each gets one pair of angle brackets. If you see three lines, restore quotes around my data.csv. No files are opened here."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\nfor f in a.csv \"my data.csv\"; do\n  printf '<%s>\\n' \"$f\"\ndone\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.04.03": {
+    "purpose": [
+      "Прочитайте перечень меток из файла, сохраняя одну запись на строку.",
+      "Read labels from a file, keeping one record per line."
+    ],
+    "walk": [
+      "Начните чтение примера с конца. После < указан источник. Строка A B должна остаться целой. Если последняя запись пропала, проверьте завершающий перевод строки во входном файле.",
+      "Read the example from the end. The source follows <. A B should remain intact. If the final entry is missing, check for a final newline in the input."
+    ],
+    "kind": "file",
+    "setup": "printf 'A B\\nC\\n' > names.txt",
+    "run": "cat > demo.sh <<'END_DEMO'\nwhile IFS= read -r line; do\n  printf '<%s>\\n' \"$line\"\ndone < names.txt\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.04.04": {
+    "purpose": [
+      "Оформите повторяемое действие так, чтобы оно сохраняло внешние настройки скрипта.",
+      "Package a repeated action so it preserves outer settings."
+    ],
+    "walk": [
+      "При вызове show demo перейдите к телу функции. Запишите значение name внутри и после вызова. Если оба раза вышло demo, проверьте наличие local.",
+      "At show demo move to the function body. Record name inside and after the call. If both are demo, check for local."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\nname=outer\nshow() {\n  local name=\"$1\"\n  echo \"$name\"\n}\nshow demo\necho \"$name\"\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.04.05": {
+    "purpose": [
+      "Добавьте в отчёт каталог запуска, даже если на разных машинах путь отличается.",
+      "Include the run directory even when machines use different paths."
+    ],
+    "walk": [
+      "Сначала выполните мысленно pwd в скобках. Вставьте этот текст вместо подстановки. Сравните с выводом pwd в той же папке. Чужой путь из иллюстрации копировать не нужно.",
+      "Evaluate pwd in parentheses first. Substitute its text. Compare with pwd in the same directory. Your path will vary."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\nhere=$(pwd)\nprintf 'Folder: %s\\n' \"$here\"\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.05.01": {
+    "purpose": [
+      "Научитесь замечать ошибку первого шага, когда последний шаг обработки завершился успешно.",
+      "Detect an earlier failure even when the last processing stage succeeds."
+    ],
+    "walk": [
+      "Сравните две независимые оболочки. Одна видит статус последней команды, вторая учитывает сбой слева. Если ответы совпали, проверьте, где включён pipefail и когда запрошен статус.",
+      "Compare two separate shells. One sees the final command status, the other accounts for the earlier failure. If results match, check pipefail placement and when status is read."
+    ],
+    "kind": "shell"
+  },
+  "01.02.05.02": {
+    "purpose": [
+      "Проследите, во что Bash превращает имя переменной перед вызовом команды.",
+      "Trace how Bash expands a variable before invoking a command."
+    ],
+    "walk": [
+      "Прочтите строки с плюсом как пояснения оболочки. Последняя строка — обычный вывод. Если трассировка показывает значения, помните, что секреты тоже стали бы видны. Используйте только demo.",
+      "Read plus-prefixed lines as shell diagnostics. The final line is ordinary output. Tracing can expose secrets too. Use demo only."
+    ],
+    "kind": "shell"
+  },
+  "01.02.05.03": {
+    "purpose": [
+      "Найдите ошибку обработки путей ещё до первого запуска программы.",
+      "Catch a path handling error before running the program."
+    ],
+    "walk": [
+      "Прочитайте предупреждение SC2086. Проверьте, что аргумент после cat обёрнут в двойные кавычки в исправлении. Если ShellCheck отсутствует, разберите предупреждение здесь. Установка для этого шага не требуется.",
+      "Read warning SC2086. Check that the argument after cat is double quoted in the fix. If ShellCheck is missing, analyse the warning here. No installation is required."
+    ],
+    "kind": "case"
+  },
+  "01.02.05.04": {
+    "purpose": [
+      "После обрыва задания его часто запускают повторно. Проверьте, не множатся ли записи.",
+      "A job may restart after interruption. Check for duplicate records."
+    ],
+    "walk": [
+      "В той же папке запустите bash demo.sh ещё раз. Оба раза нужен ответ 1. Если счётчик растёт, проверьте, не заменили ли вы перезапись дозаписью.",
+      "Run bash demo.sh again in the same folder. Both runs should give 1. If the count grows, check whether append replaced overwrite."
+    ],
+    "kind": "file",
+    "run": "cat > demo.sh <<'END_DEMO'\nmkdir -p out\nprintf 'ready\\n' > out/status.txt\nwc -l < out/status.txt\nEND_DEMO\nbash demo.sh"
+  },
+  "01.02.05.05": {
+    "purpose": [
+      "Прочитайте расписание ежедневного отчёта, прежде чем передавать его на сервер.",
+      "Read a report schedule before handing it to a server."
+    ],
+    "walk": [
+      "Разделите первые пять полей. Первые два задают минуты и час, последнее ограничивает дни недели. Для проверки назовите следующий запуск после пятницы 09:16. Это понедельник 09:15 по времени планировщика. В Bash строку не вводите.",
+      "Split the first five fields. The first two set minutes and hour and the last restricts weekdays. After Friday 09:16 the next run is Monday 09:15 in scheduler time. Do not enter this line in Bash."
+    ],
+    "kind": "case"
+  },
+  "01.03.01.01": {
+    "purpose": [
+      "Сравните ручную копию и текущую версию одного текста. Это покажет, какую проблему решает история версий.",
+      "Compare a manual copy with the current text to see why version history matters."
+    ],
+    "walk": [
+      "Читайте по одной строке. Запишите, что хранится в saved перед второй записью в note. В конце cat читает сначала saved. Если обе строки одинаковы, проверьте, когда сделана копия.",
+      "Trace each line. Record saved before the second write to note. Finally cat reads saved first. If both values match, check when the copy was made."
+    ],
+    "kind": "shell"
+  },
+  "01.03.01.02": {
+    "purpose": [
+      "Прежде чем сохранять историю, выясните, доступен ли Git именно в вашей среде разработки.",
+      "Check that Git is available in your development environment before saving history."
+    ],
+    "walk": [
+      "Откройте встроенный терминал нужного окна VS Code. Сравните начало ответа с git version. При command not found проверьте, что открыли Codespaces, а не локальный терминал. Вход на GitHub для проверки версии не нужен.",
+      "Open the integrated terminal in the intended VS Code window. Look for git version. If the command is missing, verify you opened Codespaces rather than a local terminal. No GitHub login is needed for this check."
+    ],
+    "kind": "shell"
+  },
+  "01.03.01.03": {
+    "purpose": [
+      "Сделайте учебные записи от условного автора без изменения настроек в других проектах.",
+      "Attribute exercise commits to a fictional author without changing other projects."
+    ],
+    "walk": [
+      "Настройка --local действует внутри подготовленного репозитория. Сверьте ответ последней команды с введённым именем. Ошибка not in a git directory означает, что нужно вернуться к шагу подготовки. Авторство и вход на сервер независимы.",
+      "The local setting applies inside the prepared repository. Compare the final response with the name entered. For not in a git directory revisit setup. Authorship is separate from authentication."
+    ],
+    "kind": "shell",
+    "setup": "git init -q -b main"
+  },
+  "01.03.01.04": {
+    "purpose": [
+      "Создайте первый проект с собственной историей в пустом месте.",
+      "Create a first project with its own history in an empty location."
+    ],
+    "walk": [
+      "Первая часть создаёт временную папку и переходит в неё. Только после успеха срабатывает git init. Ищите .git среди скрытых имён. Если его нет, проверьте ключ -a и сообщение предыдущей строки.",
+      "The first part creates and enters a temporary directory. Only then does git init run. Look for the hidden .git entry. If missing, check -a and the previous message."
+    ],
+    "kind": "shell"
+  },
+  "01.03.01.05": {
+    "purpose": [
+      "Научитесь выбирать, какая редакция текста попадёт в историю, если работа ещё продолжается.",
+      "Choose which revision to save while editing continues."
+    ],
+    "walk": [
+      "Ведите две колонки на бумаге — файл и индекс. После add в обеих one. После второй записи выполните git show :note для просмотра индекса. Там всё ещё one. Если там two, проверьте, не повторили ли add.",
+      "Track file and index on paper. After add both hold one. After the second write use git show :note to inspect the index. It still holds one. If it holds two, check for a repeated add."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid"
+  },
+  "01.03.01.06": {
+    "purpose": [
+      "Сохраните контрольную точку, к которой можно будет обратиться по идентификатору.",
+      "Save a checkpoint you can reference by ID."
+    ],
+    "walk": [
+      "Перед commit выполните git diff --staged после add и проверьте строку с плюсом. После commit запросите git log -1 --oneline. Если Git просит имя, вернитесь к локальной настройке автора.",
+      "Between add and commit inspect the plus line with git diff --staged. After committing run git log -1 --oneline. If Git asks for identity, revisit local author setup."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho reading > note"
+  },
+  "01.03.02.01": {
+    "purpose": [
+      "Перед передачей работы найдите забытые файлы и несохранённые в истории правки.",
+      "Find missed files and edits before handing work over."
+    ],
+    "walk": [
+      "Читайте два символа перед именем, сохраняя начальный пробел. Сравните a.txt и b.txt. Для проверки выполните git diff --name-only и git diff --staged --name-only. Новый draft ищите отдельно по ??.",
+      "Read two positions before each name including the leading space. Compare a.txt and b.txt using git diff --name-only and git diff --staged --name-only. Look for the new draft under ?? separately."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\ntouch a.txt b.txt\ngit add a.txt b.txt\ngit commit -qm Base\necho x > a.txt\ngit add a.txt\necho y > b.txt\ntouch draft"
+  },
+  "01.03.02.02": {
+    "purpose": [
+      "Проверьте конкретное изменение параметра, которое уйдёт в следующий коммит.",
+      "Check the exact parameter change going into the next commit."
+    ],
+    "walk": [
+      "Сначала найдите строки с одним минусом и одним плюсом. Затем выполните git diff -- note без --staged. Там появится следующая правка до 12. Если смотрите только на файл, значение 8 легко пропустить.",
+      "Locate the single minus and plus lines. Then run git diff -- note without --staged. It shows a later edit to 12. Looking only at the file would miss 8."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\necho size=8 > note\ngit add note\necho size=12 > note"
+  },
+  "01.03.02.03": {
+    "purpose": [
+      "Найдите последнее изменение настройки среди коммитов проекта.",
+      "Find the latest configuration edit among project commits."
+    ],
+    "walk": [
+      "Прочтите сверху вниз сообщения двух коммитов. Выпишите первые символы идентификатора верхнего. При пустом выводе проверьте имя после -- и наличие коммитов с помощью git log --oneline.",
+      "Read the two messages top down. Copy the leading characters of the upper ID. For empty output check the name after -- and inspect git log --oneline."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\necho size=8 > note\ngit commit -qam \"Adjust size\""
+  },
+  "01.03.02.04": {
+    "purpose": [
+      "Посмотрите старое содержимое файла, сохранив текущие правки на месте.",
+      "Inspect a saved file without disturbing current edits."
+    ],
+    "walk": [
+      "Вместо номера из иллюстрации используйте HEAD для последней версии и HEAD~1 для её родителя. Сравните ответы 8 и 5. Ошибка invalid object name часто означает, что подставлен чужой идентификатор.",
+      "Use HEAD for the latest revision and HEAD~1 for its parent instead of the illustrated ID. Compare 8 and 5. An invalid object name may mean you used an ID from another project."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\necho size=8 > note\ngit commit -qam \"Adjust size\"",
+    "run": "git show HEAD:note\ngit show HEAD~1:note"
+  },
+  "01.03.02.05": {
+    "purpose": [
+      "Отделите временные данные расчётов от файлов проекта.",
+      "Separate temporary computation output from project files."
+    ],
+    "walk": [
+      "Сравните ls -a с коротким статусом. Для объяснения пропажи run.tmp выполните git check-ignore -v run.tmp. Если файл уже в истории, правило игнорирования само по себе его оттуда не уберёт.",
+      "Compare ls -a with short status. Run git check-ignore -v run.tmp to explain the omission. An ignore rule alone does not remove tracked files from history."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid"
+  },
+  "01.03.03.01": {
+    "purpose": [
+      "Проверьте адрес назначения до передачи каких-либо данных.",
+      "Check a destination before transferring any data."
+    ],
+    "walk": [
+      "Найдите псевдоним origin и две подписи назначения. Учебный адрес .invalid сохраняется локально. Не отправляйте на него данные. При remote origin already exists посмотрите git remote -v и откройте новый учебный каталог.",
+      "Find origin and its two purpose labels. The .invalid address is stored locally. Do not send anything to it. If origin already exists, inspect git remote -v and use a new practice directory."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid"
+  },
+  "01.03.03.02": {
+    "purpose": [
+      "Отличите два способа подключения ещё до запроса учётных данных.",
+      "Distinguish two connection methods before any credential prompt."
+    ],
+    "walk": [
+      "В карточке репозитория GitHub откройте Code → Local и сравните HTTPS и SSH. На учебных строках найдите https:// и git@. OWNER и REPO заменяют владельца и имя проекта. Это адреса, в терминал их не вводят.",
+      "In GitHub open Code → Local and compare HTTPS and SSH. Locate https:// and git@ in the sample. OWNER and REPO stand for the account and project. The addresses are not shell commands."
+    ],
+    "kind": "case"
+  },
+  "01.03.03.03": {
+    "purpose": [
+      "Получите вторую рабочую копию проекта и проверьте, откуда она получена.",
+      "Get a second working copy and identify its source."
+    ],
+    "walk": [
+      "В локальном опыте роль сервера выполняет соседняя папка. После clone войдите в lab-copy и запросите git remote -v. Если каталог уже есть, начните с новой временной папки, не удаляя прежнюю.",
+      "In the local exercise a sibling directory acts as the server. After cloning enter lab-copy and run git remote -v. If the directory exists, start in a fresh temporary folder and leave the old copy intact."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\ngit init -q --bare -b main ../hub.git\ngit remote add origin ../hub.git\ngit push -qu origin main",
+    "run": "git clone ../hub.git lab-copy\ncd lab-copy\ngit remote"
+  },
+  "01.03.03.04": {
+    "purpose": [
+      "Проверьте первую отправку учебного коммита и связь локальной ветки с местом назначения.",
+      "Check a first practice push and the link to the destination branch."
+    ],
+    "walk": [
+      "Перед push убедитесь, что адрес указывает на локальную папку hub.git. Затем проверьте git branch -vv. Ищите origin/main. При другом адресе остановитесь и повторите подготовку.",
+      "Before pushing ensure the destination points to the local hub.git folder. Then run git branch -vv and look for origin/main. Stop and repeat setup if the address differs."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\ngit init -q --bare -b main ../hub.git\ngit remote add origin ../hub.git"
+  },
+  "01.03.03.05": {
+    "purpose": [
+      "Узнайте, что добавил коллега, прежде чем объединять изменения.",
+      "See what a collaborator added before integrating it."
+    ],
+    "walk": [
+      "Сначала посмотрите git log -1 --oneline в своей копии. После fetch сравните с журналом диапазона и проверьте ls. Сообщение Add notes доступно, новый файл пока отсутствует. Пустой диапазон означает отсутствие новых коммитов справа.",
+      "Check git log -1 --oneline locally. After fetching compare with the range log and run ls. Add notes is visible but the file is absent. An empty range means no new commits on the right."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\ngit init -q --bare -b main ../hub.git\ngit remote add origin ../hub.git\ngit push -q -u origin main\ngit clone -q ../hub.git ../peer\ncd ../peer\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\ntouch notes\ngit add notes\ngit commit -qm \"Add notes\"\ngit push -q origin main\ncd ../lab"
+  },
+  "01.03.03.06": {
+    "purpose": [
+      "Подготовьте образец настройки для команды без значений ключей.",
+      "Share a configuration template with no key values."
+    ],
+    "walk": [
+      "Прочитайте список подготовленных имён. Затем выполните git diff --staged и убедитесь, что после API_KEY= пусто. Если замечен реальный секрет, остановитесь, не публикуйте его и следуйте процедуре замены ключей.",
+      "Read the staged names. Then check git diff --staged for an empty API_KEY= value. If you see a real secret, stop, avoid publishing it and follow your key replacement procedure."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid"
+  },
+  "01.03.04.01": {
+    "purpose": [
+      "Исключите черновик из следующего коммита, сохранив его текст.",
+      "Leave a draft out of the next commit while keeping its content."
+    ],
+    "walk": [
+      "Сравните git status -s после add и после restore. У нового файла A сменится на ??. Выполните cat draft.txt. Если Git не находит HEAD, проверьте наличие начального коммита.",
+      "Compare git status -s after add and restore. A becomes ?? for the new file. Run cat draft.txt. If HEAD is unknown, check for the initial commit."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\necho draft > draft.txt"
+  },
+  "01.03.04.02": {
+    "purpose": [
+      "Вернитесь к сохранённой редакции, оставив возможность свериться с черновиком.",
+      "Return to a saved version while keeping a draft for comparison."
+    ],
+    "walk": [
+      "Только в учебной папке прочтите разницу и проверьте, что имени note.backup ещё нет. После восстановления сравните cat note.backup и cat note. Правка до 12 останется в копии. Без резервной копии несохранённую правку легко потерять.",
+      "Only in the exercise folder inspect the diff and verify note.backup does not exist. After restoring compare cat note.backup and cat note. The edit to 12 survives in the backup. Unsaved edits are easy to lose."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\necho size=8 > note\ngit commit -qam \"Adjust size\"\necho size=12 > note"
+  },
+  "01.03.04.03": {
+    "purpose": [
+      "Исправьте описание последней локальной версии до отправки коллегам.",
+      "Correct the latest local message before sharing it."
+    ],
+    "walk": [
+      "Запишите git log -1 --oneline до исправления. При пустом git diff --staged поменяется только сообщение и идентификатор коммита. Если есть неожиданные правки в индексе, остановитесь и проверьте их.",
+      "Record git log -1 --oneline first. With an empty staged diff the message changes and so does the commit ID. Stop for unexpected staged edits."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\""
+  },
+  "01.03.04.04": {
+    "purpose": [
+      "Отмените неверную настройку так, чтобы у команды осталась история решения.",
+      "Undo an incorrect setting while preserving the decision history."
+    ],
+    "walk": [
+      "Сверьте верхний коммит с Change limit. При длинном выводе нажмите q для возврата. После отмены проверьте cat note. Должно вернуться size=5. Если верхний коммит другой, не продолжайте.",
+      "Confirm the top commit is Change limit. Press q to leave a long display. After reverting check cat note for size=5. Stop if a different commit was on top."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\necho size=8 > note\ngit commit -qam \"Change limit\""
+  },
+  "01.03.04.05": {
+    "purpose": [
+      "Освободите рабочую папку на время срочного исправления и верните черновик.",
+      "Clear a working directory for an urgent fix and recover your draft."
+    ],
+    "walk": [
+      "Найдите draft notes в списке. Проверьте git status -s, затем верните содержимое через git stash apply и прочитайте cat note. Если часть файлов осталась на месте, проверьте, отслеживал ли их Git.",
+      "Find draft notes in the list. Check git status -s, then use git stash apply and read cat note. For files that stayed in place check whether Git tracked them."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\necho draft >> note"
+  },
+  "01.04.01.01": {
+    "purpose": [
+      "Выясните, на какой линии разработки появится следующая версия документации.",
+      "Find which line of development will receive the next documentation change."
+    ],
+    "walk": [
+      "Начните с HEAD и следуйте стрелке к docs. Найдите main ниже. Сверьте ответ с git branch --show-current. Если стрелки нет, проверьте, не открыли ли вы отдельный коммит.",
+      "Follow HEAD to docs. Find main below it. Verify with git branch --show-current. If there is no arrow, check whether you opened a commit directly."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Start\"\ngit switch -qc docs\necho guide > guide\ngit add guide\ngit commit -qm \"Add guide\""
+  },
+  "01.04.01.02": {
+    "purpose": [
+      "Отведите место для черновика, сохранив основную ветку в исходном состоянии.",
+      "Make room for a draft while preserving the original main branch."
+    ],
+    "walk": [
+      "До переключения узнайте имя активной ветки. После команды ответ должен стать docs. При already exists посмотрите git branch и переходите в существующую ветку через git switch docs только в учебной папке.",
+      "Read the active branch before switching. Expect docs afterwards. For already exists inspect git branch and use git switch docs only in the exercise folder."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\""
+  },
+  "01.04.01.03": {
+    "purpose": [
+      "Продолжите работу коллеги в локальной ветке, связанной с нужной удалённой.",
+      "Continue a collaborator’s work on a local branch linked to its remote counterpart."
+    ],
+    "walk": [
+      "После fetch найдите origin/docs через git branch -r. После switch ищите звёздочку у docs и имя в квадратных скобках. Если удалённой ветки нет, проверьте источник через git remote -v.",
+      "After fetching find origin/docs with git branch -r. After switching look for the star next to docs and the name in brackets. For a missing branch inspect git remote -v."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\ngit init -q --bare -b main ../hub.git\ngit remote add origin ../hub.git\ngit push -q -u origin main\ngit clone -q ../hub.git ../peer\ncd ../peer\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\ngit switch -qc docs\necho guide > guide\ngit add guide\ngit commit -qm \"Guide\"\ngit push -q origin docs\ncd ../lab"
+  },
+  "01.04.01.04": {
+    "purpose": [
+      "Проверьте, можно ли включить правку документации без нового коммита слияния.",
+      "Check whether a documentation update can be integrated without a merge commit."
+    ],
+    "walk": [
+      "Сначала сравните ветки через git log --oneline --all --decorate. После слияния отметки совпадут. Если --ff-only отказал, ветки могли разойтись. Посмотрите граф без принудительного изменения истории.",
+      "Compare branches with git log --oneline --all --decorate. After merging their labels coincide. If --ff-only refuses, inspect the graph for divergence without forcing changes."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\ngit switch -qc docs\necho guide > guide\ngit add guide\ngit commit -qm \"Add guide\""
+  },
+  "01.04.02.01": {
+    "purpose": [
+      "Два инженера независимо меняют один лимит. Найдите файл, в котором Git ждёт решения человека.",
+      "Two engineers change one limit independently. Locate the file that requires a decision."
+    ],
+    "walk": [
+      "В опыте ожидается сообщение CONFLICT. Команду статуса выполните и после этого сообщения. UU означает, что обе стороны меняли файл. Для выхода без решения в этой чистой учебной копии выполните git merge --abort.",
+      "Expect CONFLICT. Run the status command even after that message. UU means both sides changed the file. To leave this clean exercise copy without resolving, use git merge --abort."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho limit=5 > settings\ngit add settings\ngit commit -qm Base\ngit switch -qc tune\necho limit=10 > settings\ngit commit -qam Tune\ngit switch -q main\necho limit=8 > settings\ngit commit -qam Raise"
+  },
+  "01.04.02.02": {
+    "purpose": [
+      "Закрепите согласованное значение 8 после двух конкурирующих правок.",
+      "Keep the agreed value 8 after competing edits."
+    ],
+    "walk": [
+      "Читайте блок как содержимое файла settings. Выше разделителя вариант текущей ветки. На бумаге оставьте только limit=8 без служебных строк. В настоящем файле после сохранения проверьте git diff --check перед добавлением в индекс.",
+      "Read the block as the contents of settings. The current branch is above the divider. On paper keep only limit=8 with no markers. For an actual edit check git diff --check before staging."
+    ],
+    "kind": "case"
+  },
+  "01.04.02.03": {
+    "purpose": [
+      "Команда ещё не выбрала лимит. Верните рабочую копию в состояние до пробного слияния.",
+      "The team has not decided the limit yet. Return to the state before the test merge."
+    ],
+    "walk": [
+      "Убедитесь, что статус сообщает о незавершённом слиянии. После abort короткий статус должен быть пуст, а cat settings показать limit=8. Если слияния нет, прерывать нечего.",
+      "Confirm status reports a merge in progress. After abort short status should be empty and cat settings should show limit=8. If no merge is in progress there is nothing to abort."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho limit=5 > settings\ngit add settings\ngit commit -qm Base\ngit switch -qc tune\necho limit=10 > settings\ngit commit -qam Tune\ngit switch -q main\necho limit=8 > settings\ngit commit -qam Raise\ngit merge tune || git status -s"
+  },
+  "01.04.02.04": {
+    "purpose": [
+      "Перенесите собственную неопубликованную правку поверх свежей основной ветки и оставьте точку сравнения.",
+      "Replay an unpublished edit on the latest main and preserve a comparison point."
+    ],
+    "walk": [
+      "После создания backup-draft сравните граф до и после rebase. У перенесённой правки сменится идентификатор. При неожиданном конфликте прервите активную операцию через git rebase --abort.",
+      "After creating backup-draft compare the graph before and after rebasing. The replayed edit gets a new ID. For an unexpected conflict cancel an active rebase with git rebase --abort."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\ngit switch -qc draft\ntouch draft\ngit add draft\ngit commit -qm Draft\ngit switch -q main\necho extra >> note\ngit commit -qam Update"
+  },
+  "01.04.02.05": {
+    "purpose": [
+      "Найдите версию до исправления последнего коммита, не передвигая текущую ветку.",
+      "Find the version before an amendment without moving your branch."
+    ],
+    "walk": [
+      "Найдите запись Draft и скопируйте её собственный идентификатор. Проверьте его через git show с этим номером. Если нужной строки нет, увеличьте глубину до git reflog -10. Журнал локален для копии.",
+      "Find Draft and copy its own ID. Inspect it using git show with that ID. If missing try git reflog -10. The log belongs to this copy."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Draft\"\ngit commit -q --amend -m Guide"
+  },
+  "01.04.03.01": {
+    "purpose": [
+      "Опишите сбой так, чтобы другой инженер мог воспроизвести его без переписки.",
+      "Document a failure so a colleague can reproduce it without follow-up messages."
+    ],
+    "walk": [
+      "На странице проекта GitHub раздел Issues → New issue открывает форму задачи. Здесь работайте с черновиком ниже. Сопоставьте вход, факт и ожидание. Если указан только текст ошибки, добавьте имя пустого файла и критерий успеха. Ничего не отправляйте.",
+      "On GitHub Issues → New issue opens an issue form. Use the draft below. Match input, actual and expected behaviour. If only an error is listed, add the empty file and success criterion. Submit nothing."
+    ],
+    "kind": "case"
+  },
+  "01.04.03.02": {
+    "purpose": [
+      "Предложите изменение документации и укажите проверяющему направление слияния.",
+      "Propose a documentation change with an explicit merge direction."
+    ],
+    "walk": [
+      "На GitHub форма открывается через Pull requests → New pull request. Найдите получателя base и источник compare. Прочитайте стрелку от docs к main. Если видите посторонние файлы, перепроверьте обе ветки. Публикация не требуется.",
+      "On GitHub use Pull requests → New pull request. Locate base as destination and compare as source. Read the direction from docs to main. For unrelated files recheck both branches. No publication is needed."
+    ],
+    "kind": "case"
+  },
+  "01.04.03.03": {
+    "purpose": [
+      "Поймайте ошибку пути с пробелами до объединения правок.",
+      "Catch a path containing spaces that would break after merging."
+    ],
+    "walk": [
+      "В запросе на слияние вкладка Files changed показывает разницу. Минус — убранная строка. Прочтите добавленную с аргументом input data.txt. Без кавычек cat получит два имени. Предложите вернуть кавычки и проверить такой путь.",
+      "Files changed shows a pull request diff. Minus marks a removal. Trace the added line with input data.txt. Without quotes cat receives two names. Suggest restoring quotes and testing that path."
+    ],
+    "kind": "case"
+  },
+  "01.04.03.04": {
+    "purpose": [
+      "Покажите проверяющему, что исходный сбой действительно устранён.",
+      "Show a reviewer evidence that the regression was fixed."
+    ],
+    "walk": [
+      "Проверьте ветку fix-input, затем вызов с одним путём в кавычках. В ответе на замечание приведите имя файла и число 2. Один успешный тест с простым именем ещё не проверяет пробелы.",
+      "Check fix-input and a call with one quoted path. Reply with the filename and count 2. A successful test with a simple name would miss the space."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\ngit switch -qc fix-input\nprintf 'ERROR x\\nERROR y\\n' > \"input data.txt\"\necho 'grep -c \"^ERROR \" \"$1\"' > count.sh"
+  },
+  "01.04.03.05": {
+    "purpose": [
+      "Укажите, какой именно коммит пользователи получат под именем релиза.",
+      "Identify exactly which commit users will receive under a release name."
+    ],
+    "walk": [
+      "В учебной копии сравните git log -1 --oneline с git show --no-patch v0.1.0 после примера. Тег должен ссылаться на ту же версию. При совпадении имени не перезаписывайте старый тег.",
+      "In the practice copy compare git log -1 --oneline with git show --no-patch v0.1.0 afterwards. The tag should point to the same revision. Do not overwrite an existing tag."
+    ],
+    "kind": "shell",
+    "setup": "mkdir lab\ncd lab\ngit init -q -b main\ngit config --local user.name \"Demo Student\"\ngit config --local user.email student@example.invalid\necho size=5 > note\ngit add note\ngit commit -qm \"Add note\"\ngit init -q --bare -b main ../hub.git\ngit remote add origin ../hub.git\ngit push -qu origin main"
+  },
+  "01.04.04.01": {
+    "purpose": [
+      "Определите, к какому серверу принадлежит корпоративный проект.",
+      "Identify the server hosting an internal project."
+    ],
+    "walk": [
+      "На странице проекта GitLab откройте Code и найдите Clone with SSH. В примере прочтите часть между @ и двоеточием. При несовпадении адреса или отпечатка с инструкцией администратора остановитесь. Учебный домен вымышлен.",
+      "In GitLab open Code and find Clone with SSH. Read the part between @ and the colon. Stop if the address or fingerprint differs from the administrator’s instructions. The sample host is fictional."
+    ],
+    "kind": "case"
+  },
+  "01.04.04.02": {
+    "purpose": [
+      "Различайте данные, которые можно зарегистрировать на сервере, и данные, которые должны остаться у владельца.",
+      "Distinguish what can be registered on the server from what stays with its owner."
+    ],
+    "walk": [
+      "Сравните окончания имён, не открывая файлов. В форме SSH Keys используют открытый ключ с .pub. Если расширение скрыто, не угадывайте. Для ответа введите только учебное обозначение. Значения ключей и токенов здесь не нужны.",
+      "Compare filename endings without opening files. SSH Keys uses the public .pub key. If extensions are hidden, do not guess. Use the exercise label only. Key or token values are never needed here."
+    ],
+    "kind": "case"
+  },
+  "01.04.04.03": {
+    "purpose": [
+      "Выясните, откуда у участника проекта появилась роль.",
+      "Find the origin of a project member’s role."
+    ],
+    "walk": [
+      "В проекте GitLab откройте Manage → Members. Найдите источник членства и проследите путь от guide к team. При пометке inherited проверьте родительскую группу, прежде чем просить ещё раз добавить пользователя.",
+      "In a GitLab project open Manage → Members. Trace membership from guide back to team. For inherited access check the parent group before requesting duplicate membership."
+    ],
+    "kind": "case"
+  },
+  "01.04.04.04": {
+    "purpose": [
+      "Определите допустимый маршрут изменения, когда прямое обновление основной ветки запрещено.",
+      "Determine a valid delivery route when direct changes to main are blocked."
+    ],
+    "walk": [
+      "Прочтите отдельно разрешения на merge и push. В учебном правиле разработчик готовит ветку, а объединяет Maintainer. Если настройки Branch rules вам недоступны, воспользуйтесь карточкой ниже. Менять разрешения не требуется.",
+      "Read merge and push permissions separately. In this example a developer prepares the branch and a Maintainer merges. Use the card below if Branch rules is unavailable. Leave permissions untouched."
+    ],
+    "kind": "case"
+  },
+  "01.04.04.05": {
+    "purpose": [
+      "Перенесите знакомую схему обсуждения правок из GitHub в корпоративный GitLab.",
+      "Map a familiar GitHub review workflow to an internal GitLab instance."
+    ],
+    "walk": [
+      "В GitLab откройте Code → Merge requests → New merge request. Сопоставьте source с compare и target с base. Если указано main → guide, поля перепутаны. Остановитесь до отправки.",
+      "In GitLab use Code → Merge requests → New merge request. Match source with compare and target with base. If you see main → guide the fields are reversed. Stop before submitting."
+    ],
+    "kind": "case"
+  },
+  "01.04.04.06": {
+    "purpose": [
+      "Решите, готова ли последняя версия к объединению, даже если предыдущая проверка была успешной.",
+      "Decide whether the latest change is ready despite an earlier successful check."
+    ],
+    "walk": [
+      "В GitLab откройте Build → Pipelines. В учебной выгрузке найдите идентификатор последнего коммита, затем номер запуска и упавшую задачу. Передайте проверяющему expected 0, got 1. Зелёная строка относится к предыдущей версии.",
+      "In GitLab open Build → Pipelines. In the export find the latest commit ID, pipeline number and failed job. Report expected 0, got 1 to the reviewer. The green row belongs to an earlier revision."
+    ],
+    "kind": "case"
+  }
+}

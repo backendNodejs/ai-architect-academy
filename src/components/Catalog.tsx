@@ -1,3 +1,4 @@
+import { MapLinks, Linkage } from './Engineering';
 import { assessmentRoute, assessmentTitle } from '../data/assessments';
 import { ids, groups, title } from '../data/available';
 import React, { useState } from 'react';
@@ -165,6 +166,12 @@ export function Outline({ t, id }: { t: Translate; id: string }) {
             <span className="tag">{t('План курса · RU', 'Course outline · RU')}</span>
           </div>
           <h1 lang="ru">{c.title}</h1>
+          {assignment && (
+            <>
+              <MapLinks t={t} />
+              <Linkage t={t} id={c.id} />
+            </>
+          )}
           <p lang="ru">{c.skill}</p>
           <a className="link" href={assessmentRoute(c.id)}>
             <ClipboardCheck />
@@ -225,6 +232,11 @@ export function Outline({ t, id }: { t: Translate; id: string }) {
             </div>
             <p className="exercise">
               <b>{t('Практика', 'Practice')}</b> · <span lang="ru">{u.practice}</span>
+              {assignment && (
+                <a className="link" href={'#lesson/' + lessonNumber(u.id, u.lessons.length - 1)}>
+                  {t(' Открыть последний урок с практикой', ' Open last lesson with practice')} →
+                </a>
+              )}
             </p>
             {!!u.refs.length && (
               <div className="flex wrap">

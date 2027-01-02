@@ -1,3 +1,4 @@
+import { fieldwork, Orientation, Experiment, attribution } from './Fieldwork';
 import { assessmentRoute } from '../data/assessments';
 import { parallelText, ReadingTabs } from './Reading';
 import { FillPractice, Lab } from './Workshop';
@@ -43,6 +44,7 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
   const unit = group.unit,
     nav = unit.id === navigation.id;
   const workshop = 'blank' in lesson;
+  const transfer = 'transfer' in lesson ? lesson.transfer : fieldwork[id].variation;
   const courseId = unit.id.split('.').slice(0, 2).join('.');
   const courseEnd = !ids[i + 1]?.startsWith(courseId + '.');
   const last = index === group.entries.length - 1,
@@ -106,39 +108,56 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               </small>
             </div>
             <h1>{pair(title(i))}</h1>
-            <div className="launchGoal">{pair(lesson.goal)}</div>
+            <div className="launchGoal">
+              <b>{t('Чему вы научитесь', 'Learning goal')}</b>
+              {pair(lesson.goal)}
+            </div>
+            <Orientation id={id} t={t} pair={pair} />
+            <h2>{t('Как это работает', 'How it works')}</h2>
             {lesson.theory.map((p, n) => (
               <React.Fragment key={n}>
                 <p>{pair(p)}</p>
                 {id === '01.01.01.04' && n === 0 && <BeforeLaunch t={t} pair={pair} />}
               </React.Fragment>
             ))}
-            <LessonShot id={id} t={t} />
+
             <h2>{t('Разбор примера', 'Worked example')}</h2>
             <div className="launchCode">
-              <small>{workshop ? t('Пример', 'Example') : t('Введите', 'Type')}</small>
+              <small>
+                {fieldwork[id].kind === 'file'
+                  ? t('Содержимое файла · Bash', 'File content · Bash')
+                  : fieldwork[id].kind === 'case'
+                    ? t('Материал для разбора', 'Case to inspect')
+                    : t('Пример · Bash', 'Example · Bash')}
+              </small>
               <pre>
                 <code>{lesson.example}</code>
               </pre>
-              <small>
-                {workshop ? t('Пример результата', 'Sample result') : t('Пример вывода', 'Sample output')}
-              </small>
-              <pre>
-                <samp>{lesson.result}</samp>
-              </pre>
             </div>
-            <p>{pair(lesson.read)}</p>
-            {workshop && (
-              <small>
+            <p>{pair(fieldwork[id].walk)}</p>
+            <LessonShot id={id} t={t} />
+            <Experiment t={t} id={id} pair={pair} example={lesson.example} />
+            <details className="prediction">
+              <summary>
                 {t(
-                  'Пример показан для разбора. Команды для самостоятельного запуска и исходные данные — в конце раздела.',
-                  'Study the example here. Find runnable practice and sample data at the end of the unit.',
+                  'Что получится? Сначала предположите, затем раскройте разбор',
+                  'Predict the result, then reveal the explanation',
                 )}
-              </small>
-            )}
+              </summary>
+              <div className="launchCode">
+                <small>{t('Пример результата или его фрагмент', 'Sample result or excerpt')}</small>
+                <pre>
+                  <samp>{lesson.result}</samp>
+                </pre>
+              </div>
+              <p>{pair(lesson.read)}</p>
+            </details>
             {id === '01.01.01.04' && <AfterLaunch t={t} pair={pair} />}
             <details>
-              <summary>{t('Сравнить перевод с источником', 'Compare with the source')}</summary>
+              <summary>
+                {t('Источник и перевод фрагмента', 'Source and excerpt translation')} ·{' '}
+                {attribution(source[1])}
+              </summary>
               <p lang="ru">{source[3]}</p>
               <p className="paired" lang="en">
                 {source[2]}
@@ -159,11 +178,20 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
                 </p>
               )}
             </details>
+            <a className="link" href="#engineering">
+              {t('Карта модуля 01', 'Module 01 map')}
+            </a>
           </article>
           <section className="card stack">
             <h2>
               <Terminal /> {t('Попробуйте сами', 'Try it yourself')}
             </h2>
+            <small>
+              {t(
+                'На этой странице · ответ вводите в поле под заданием',
+                'On this page · enter your answer below the task',
+              )}
+            </small>
             <p>{pair(lesson.task)}</p>
             {'blank' in lesson ? (
               <FillPractice entry={lesson} t={t} pair={pair} onSuccess={() => solve(true)} />
@@ -219,8 +247,8 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
             <small>
               {workshop
                 ? t(
-                    'Проверяется фрагмент из примера с учётом регистра. Код не исполняется. Не вводите секреты.',
-                    'Case-sensitive practice checks the missing text only. No code runs. Never enter secrets.',
+                    'Нажмите «Проверить». Тренажёр сравнит текст с образцом с учётом регистра и переносов. Другие рабочие варианты могут не распознаться. Код не исполняется. Не вводите секреты.',
+                    'Press Check. Text matching respects case and line breaks. Other valid solutions may not match. No code runs. Never enter secrets.',
                   )
                 : t(
                     'Это имитация Bash. Ввод остаётся на странице. Не вводите пароли и личные данные.',
@@ -238,6 +266,14 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
                       ? t('Показать шаги с начальной позиции', 'Show steps from the start')
                       : t('Показать команду', 'Show command')}
                 </summary>
+                {'blank' in lesson && (
+                  <>
+                    <p>
+                      {t('Пропущенный фрагмент', 'Missing part')} · <code>{lesson.blank[1]}</code>
+                    </p>
+                    <b>{t('Ответ целиком', 'Complete answer')}</b>
+                  </>
+                )}
                 <div className="launchCode">
                   <pre>
                     <code>{lesson.command}</code>
@@ -288,13 +324,13 @@ export default function FirstLaunch({ t, id, mode, changeMode, journal, save }: 
               )}
             </section>
           )}
-          {'transfer' in lesson && (
+          {transfer && (
             <section className="card stack extension">
               <h2>{t('Проверьте себя на другом примере', 'Try a variation')}</h2>
-              <p>{pair(lesson.transfer[0])}</p>
+              <p>{pair(transfer[0])}</p>
               <details>
                 <summary>{t('Сравнить с разбором', 'Compare your reasoning')}</summary>
-                <p>{pair(lesson.transfer[1])}</p>
+                <p>{pair(transfer[1])}</p>
               </details>
             </section>
           )}

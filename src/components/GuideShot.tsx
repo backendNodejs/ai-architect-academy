@@ -2,6 +2,20 @@ import React from 'react';
 import type { Translate } from '../lib/course';
 
 const extra = {
+  terminal: [
+    'https://code.visualstudio.com/docs/terminal/basics',
+    1000,
+    535,
+    'Встроенный терминал VS Code. Снимок Microsoft, уменьшен.',
+    'Integrated terminal in VS Code. Microsoft screenshot, resized.',
+  ],
+  templates: [
+    'https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-from-a-template',
+    1000,
+    401,
+    'Шаблоны Codespaces на GitHub. Снимок уменьшен.',
+    'Codespaces templates on GitHub. Resized.',
+  ],
   clone: [
     'https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository',
     926,
@@ -82,11 +96,19 @@ export function GuideShot({ t, kind }: { t: Translate; kind: Kind }) {
       <figcaption>
         {caption}{' '}
         <a href={source} target="_blank" rel="noreferrer">
-          GitHub Docs
+          {kind === 'terminal' ? 'Microsoft · VS Code' : 'GitHub Docs'}
         </a>{' '}
         ·{' '}
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
-          CC BY 4.0
+        <a
+          href={
+            kind === 'terminal'
+              ? 'https://creativecommons.org/licenses/by/3.0/us/'
+              : 'https://creativecommons.org/licenses/by/4.0/'
+          }
+          target="_blank"
+          rel="noreferrer"
+        >
+          {kind === 'terminal' ? 'CC BY 3.0 US' : 'CC BY 4.0'}
         </a>
       </figcaption>
     </figure>

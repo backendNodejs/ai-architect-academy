@@ -89,7 +89,7 @@ test('Course outlines, search, last lessons and standalone assessment pages shar
       input.dispatchEvent(new w.Event('input', { bubbles: true }));
     });
     assert.equal(href('.catalog a.item'), '#assessment/01.02');
-    assert.equal(w.localStorage.getItem('academy.v2.progress'), null);
+    assert.equal(w.localStorage.getItem('academy.v2.progress8'), null);
   } finally {
     await act(async () => root.unmount());
     w.close();
