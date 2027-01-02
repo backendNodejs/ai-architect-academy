@@ -1,3 +1,4 @@
+import { matchPractice } from '../lib/practice';
 import { assessmentTitle } from '../data/assessments';
 import React, { useState } from 'react';
 import type { Pair, Translate } from '../lib/course';
@@ -13,18 +14,23 @@ export function FillPractice({
   const [before, key, after, out] = entry.blank;
   const [value, setValue] = useState('');
   const [trial, attempt] = useState('');
-  const ok = trial === key;
+  const ok = matchPractice(trial, entry.blank, 'shell');
+  const multiline = entry.command.includes('\n');
+  const Input = multiline ? 'textarea' : 'input';
   return (
     <form
       className="launchCode fillPractice"
       onSubmit={(e) => {
         e.preventDefault();
-        attempt(value.trim());
-        if (value.trim() === key) onSuccess();
+        attempt(value);
+        if (matchPractice(value, entry.blank, 'shell')) onSuccess();
       }}
     >
       <label htmlFor="part">
-        {t('Введите только пропущенный фрагмент вместо ___', 'Enter only the missing part marked ___')}
+        {t(
+          'Введите фрагмент вместо ___ или всё решение целиком',
+          'Enter the missing part marked ___ or the complete solution',
+        )}
       </label>
       <pre>
         <code>
@@ -34,32 +40,43 @@ export function FillPractice({
         </code>
       </pre>
       <div className="launchInput">
-        <input
+        <Input
           id="part"
+          rows={multiline ? Math.min(9, entry.command.split('\n').length + 1) : undefined}
+          onKeyDown={(e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+            if (multiline && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+              e.preventDefault();
+              if (value.trim()) e.currentTarget.form?.requestSubmit();
+            }
+          }}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          maxLength={100}
+          maxLength={4096}
           value={value}
-          onChange={(e) => {
+          onChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
             setValue(e.target.value);
             attempt('');
           }}
         />
-        <button disabled={!value.trim()}>{t('Проверить', 'Check')} ↵</button>
+        <button disabled={!value.trim()}>
+          {t('Проверить', 'Check')} {multiline ? 'Ctrl/⌘ + Enter' : '↵'}
+        </button>
       </div>
       <div role="status">
         {trial &&
           (ok ? (
             <>
-              <small>{t('Верно. Ожидаемый результат', 'Correct. Expected result')}</small>
+              <small>
+                {t('Верно. Результат задания или ожидаемое состояние', 'Correct. Expected output or state')}
+              </small>
               <pre>
                 <samp>{out}</samp>
               </pre>
             </>
-          ) : trial === entry.command ? (
-            t('Введите только часть на месте пропуска.', 'Enter just the missing part.')
+          ) : /^\s*(\$ |>>> )/.test(trial) ? (
+            t('Уберите знак приглашения перед командой.', 'Remove the prompt before the command.')
           ) : trial.toLowerCase() === key.toLowerCase() ? (
             t('Проверьте регистр букв.', 'Check letter case.')
           ) : (
@@ -73,6 +90,48 @@ export function FillPractice({
   );
 }
 type Lab = { task: Pair; setup: string; solution: string; check: Pair };
+const evidence: Record<string, [Pair, Pair]> = {
+  '01.01': [
+    [
+      'Приложите исходный учебный журнал, отчёт и команду проверки исходника. cmp сравнивает два файла по байтам и молчит при совпадении.',
+      'Keep the sample log, report and source check. cmp compares files byte by byte and is silent on a match.',
+    ],
+    [
+      'Добавьте в тестовую копию INFO ERROR и ERROR retry. В отчёте должна появиться ровно одна новая строка. Объясните роль пробела после ERROR.',
+      'Add INFO ERROR and ERROR retry to a test copy. Expect exactly one extra line in the report. Explain the space after ERROR.',
+    ],
+  ],
+  '01.02': [
+    [
+      'К скрипту приложите таблицу с колонками «вход», «обычный вывод», «ошибки», «код завершения». Сохраните $? сразу после запуска.',
+      'Attach a table of inputs, stdout, stderr and exit status to the script. Read $? immediately after each run.',
+    ],
+    [
+      'Передайте каталог вместо файла. Ожидается статус 2, диагностика и отсутствие числа. Если вышло 0, проверьте условие -f.',
+      'Pass a directory in place of a file. Expect status 2, a diagnostic and no count. For 0 inspect -f.',
+    ],
+  ],
+  '01.03': [
+    [
+      'Зафиксируйте идентификатор коммита, статус второй копии и способ восстановления README. Отдельно укажите локальную проверку и публикацию, если она была.',
+      'Record the commit ID, second copy status and README recovery steps. Distinguish the local check from an actual publication.',
+    ],
+    [
+      'Создайте ещё один файл run.tmp и выполните git check-ignore -v run.tmp. Найдите правило, которое охватывает оба временных файла.',
+      'Create another file run.tmp and run git check-ignore -v run.tmp. Find the rule matching both temporary files.',
+    ],
+  ],
+  '01.04': [
+    [
+      'Сообщение CONFLICT во время подготовки ожидаемо. Сохраните граф после решения, принятое ограничение и аргументы для ревью. Отметьте, какие запросы открывали в действительности.',
+      'Expect CONFLICT in setup. Keep the resolved graph, chosen limit and reasoning for review. Identify which requests you actually opened.',
+    ],
+    [
+      'Представьте, что появилась новая правка после успешного теста. Найдите проверку именно её коммита. Если проверки ещё нет, укажите, чего ждёте перед слиянием.',
+      'Imagine an edit after a passing test. Find a run for that precise commit. If none exists, identify what has to happen before merging.',
+    ],
+  ],
+};
 const labs = records as unknown as Record<string, Lab>;
 export function Lab({ id, t, pair }: TextProps & { id: string }) {
   const lab = labs[id];
@@ -127,6 +186,16 @@ export function Lab({ id, t, pair }: TextProps & { id: string }) {
       </div>
       {assessment && <h2>{t('Как проверить результат', 'How to check your work')}</h2>}
       <p>{pair(lab.check)}</p>
+      {evidence[id] && (
+        <>
+          <h3>{t('Что оставить для портфолио', 'Portfolio evidence')}</h3>
+          <p>{pair(evidence[id][0])}</p>
+          <details>
+            <summary>{t('Дополнительная проверка на новых данных', 'Extra check with new inputs')}</summary>
+            <p>{pair(evidence[id][1])}</p>
+          </details>
+        </>
+      )}
       <details>
         <summary>{t('Сверить своё решение', 'Compare your solution')}</summary>
         {blocks.map((code, i) => (

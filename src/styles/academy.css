@@ -1343,7 +1343,7 @@
 .launchInput span {
   color: #99eacf;
 }
-.aca .launchInput input {
+.aca .launchInput :is(input, textarea) {
   min-width: 0;
   width: 10ch;
   flex: 1;
@@ -1655,4 +1655,73 @@
   .aca .assessmentPage .launchLayout aside b {
     display: block;
   }
+}
+
+.aca .launchInput textarea {
+  flex-basis: 100%;
+  resize: vertical;
+  min-height: 5rem;
+}
+.aca .locationBar,
+.aca .prediction,
+.aca .experiment {
+  border-left: 3px solid var(--a);
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--a) 5%, transparent);
+  border-radius: 0 12px 12px 0;
+}
+.aca .locationBar b,
+.aca .launchGoal b {
+  display: block;
+  margin-bottom: 6px;
+}
+.aca .experiment,
+.aca .prediction {
+  min-width: 0;
+}
+.aca .experiment .launchCode,
+.aca .prediction .launchCode,
+.aca .steps li {
+  margin: 12px 0;
+}
+.aca .mapLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin: 10px 0 16px;
+}
+.aca .mapLinks a {
+  font-size: 0.96rem;
+}
+.aca .mapArea details {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.aca .mapArea summary,
+.aca .prediction summary,
+.aca .experiment summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.aca .mapArea .mapLesson {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 8px 0;
+  text-decoration: none;
+  color: var(--fg);
+}
+.aca .mapArea .mapLesson small {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.aca .mapArea .mapLesson:hover {
+  color: var(--a);
+  text-decoration: underline;
+}
+.aca .mapArea .steps {
+  padding-left: 22px;
+}
+.aca .mapArea .link {
+  white-space: normal;
 }

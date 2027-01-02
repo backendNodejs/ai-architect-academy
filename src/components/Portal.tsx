@@ -1,3 +1,4 @@
+import { Engineering, Quality, MapLinks } from './Engineering';
 import { Assessment } from './Assessment';
 import { assessmentRoute } from '../data/assessments';
 import FirstLaunch, { finished } from './FirstLaunch';
@@ -89,7 +90,9 @@ function Header({
     t('Лаборатории', 'Labs'),
     t('Памятка', 'Guide'),
   ];
-  const tab = ['module', 'outline', 'examples', 'lesson', 'assessment'].includes(view)
+  const tab = ['module', 'engineering', 'quality', 'outline', 'examples', 'lesson', 'assessment'].includes(
+    view,
+  )
     ? 'course'
     : view === 'project'
       ? 'projects'
@@ -383,6 +386,7 @@ function Dashboard({ t, journal, save, today, art, authorHref, plan }: Personal)
           <span className="tag">2027</span>
         )}
       </div>
+      <MapLinks t={t} />
       <nav className="courseJump" aria-label={t('Курсы модуля 01', 'Module 01 courses')}>
         {engineering.map((c) => {
           const keys = ids.filter((k) => k.startsWith(c.id + '.'));
@@ -553,7 +557,7 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
     if (chosen === 'both' || chosen === 'en') setMode(chosen);
     if (personal) {
       try {
-        const raw = read('progress');
+        const raw = read('progress8');
         if (raw) {
           const data = JSON.parse(raw);
           if (data.version !== 1 || !data.modules || !data.days || !data.projects) throw Error();
@@ -581,7 +585,7 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
   const today = here(journal.timeZone);
   const persist = (next: Journal) => {
     setJournal(next);
-    if (!error && !write('progress', JSON.stringify(next))) fail(true);
+    if (!error && !write('progress8', JSON.stringify(next))) fail(true);
   };
   const save = personal ? (act: Action) => persist(record(journal, act, here(journal.timeZone))) : undefined;
   const module = modules.find((m) => m.id === id),
@@ -670,6 +674,10 @@ export default function Portal({ personal = false, art = './terminal.svg', orion
           </>
         ) : view === 'labs' ? (
           <Labs t={t} index={id} />
+        ) : view === 'engineering' ? (
+          <Engineering t={t} done={finished(journal)} personal={personal} />
+        ) : view === 'quality' ? (
+          <Quality t={t} />
         ) : view === 'guide' ? (
           <Guide t={t} personal={personal} />
         ) : item ? (

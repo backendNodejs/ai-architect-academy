@@ -177,6 +177,41 @@ export function BeforeLaunch({ t, pair }: Guide) {
           'To resume, click the name of your stopped practice codespace. For the first session choose Explore quick start templates → See all → Blank → Use this template. If offered a choice, two cores suffice for Bash. Compute usage begins at creation.',
         ])}
       </p>
+      <GuideShot t={t} kind="templates" />
+      <h3>{t('Найдите редактор и терминал', 'Locate the editor and terminal')}</h3>
+      <ol className="steps">
+        <li>
+          {pair([
+            'Дождитесь открытия VS Code в браузере. Если видите список сред, у нужной откройте … → Open in Browser (Открыть в браузере). Окно редактора связано с удалённой машиной Linux.',
+            'Wait for VS Code in your browser. From the codespace list use … → Open in Browser. The editor connects to the remote Linux machine.',
+          ])}
+        </li>
+        <li>
+          {pair([
+            'Откройте View → Explorer (Вид → Проводник). В браузере меню может быть под значком ☰ слева вверху. Над деревом файлов найдите имя открытой папки, например CODESPACES-BLANK. Это рабочая папка редактора.',
+            'Open View → Explorer. Look under ☰ at the top left if the menu is collapsed. Find the folder name above the file tree, for example CODESPACES-BLANK. That is the folder open in the editor.',
+          ])}
+        </li>
+        <li>
+          {pair([
+            'Выберите Terminal → New Terminal (Терминал → Создать терминал). Внизу откроется панель Terminal. Если справа не bash, откройте стрелку у + и выберите Bash.',
+            'Select Terminal → New Terminal. Look for Terminal at the bottom. If the shell is not bash, choose Bash using the arrow by +.',
+          ])}
+        </li>
+        <li>
+          {pair([
+            'Щёлкните в панели после знака $. Наберите pwd и нажмите Enter. Увидите путь текущей папки терминала, например /workspaces/codespaces-blank. При смене папки в терминале Проводник может остаться на прежнем месте.',
+            'Click after $ in the terminal. Type pwd and press Enter. It prints the terminal folder, for example /workspaces/codespaces-blank. Changing folders in the terminal can leave Explorer at its original location.',
+          ])}
+        </li>
+      </ol>
+      <GuideShot t={t} kind="terminal" />
+      <p>
+        {pair([
+          'В следующем примере наберите всю строку в этой панели и нажмите Enter. Если вы выбрали только тренажёр, переходите к заданию «Попробуйте сами».',
+          'Type the next example as a whole in this panel and press Enter. If using the simulator only, go to Try it yourself.',
+        ])}
+      </p>
     </>
   );
 }

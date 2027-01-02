@@ -69,7 +69,7 @@ test('Public portal only links to the author from home. No personal data.', asyn
   }
   await go('module/01');
   await click('button.choice');
-  assert.equal(w.localStorage.getItem('academy.v2.progress'), null);
+  assert.equal(w.localStorage.getItem('academy.v2.progress8'), null);
 });
 
 test('Personal schedule survives remount with no owner journal or account', async () => {
@@ -81,7 +81,7 @@ test('Personal schedule survives remount with no owner journal or account', asyn
     select.dispatchEvent(new w.Event('change', { bubbles: true }));
   });
   assert.equal(JSON.parse(w.localStorage.getItem('academy.v2.workload')!).hours, 4);
-  assert.equal(w.localStorage.getItem('academy.v2.progress'), null);
+  assert.equal(w.localStorage.getItem('academy.v2.progress8'), null);
   await act(async () => root.render(createElement(Portal, { key: 'public2' })));
   assert.equal(doc.querySelector<HTMLSelectElement>('select[name="hours"]')?.value, '4');
   await go('home');
@@ -95,7 +95,25 @@ test('Personal schedule survives remount with no owner journal or account', asyn
 });
 test('Local preview can read bilingually, answer, record progress and navigate back', async () => {
   await go('home');
+  w.localStorage.setItem(
+    'academy.v2.progress',
+    JSON.stringify({
+      version: 1,
+      days: { '2026-01-01': { lessons: ['01.01.01.01'] } },
+      modules: {},
+      projects: {},
+    }),
+  );
   await act(async () => root.render(createElement(Portal, { key: 'review', personal: true })));
+  assert.equal(doc.querySelector('.hero a')?.getAttribute('href'), '#lesson/01.01.01.01');
+  await go('engineering');
+  assert.equal(doc.querySelectorAll('.mapLesson').length, 112);
+  assert.equal(doc.querySelectorAll('.mapArea a[href^="#assessment/"]').length, 4);
+  await click('.mapArea .launchInput button');
+  assert.equal(w.localStorage.getItem('academy.v2.progress8'), null);
+  await go('quality');
+  assert.equal(doc.querySelectorAll('.mapArea a[target="_blank"]').length, 5);
+  await go('home');
   assert(doc.querySelector('footer a[href="#author"]'));
   assert([365, 366].includes(doc.querySelectorAll('.cell').length));
   await go('module/23');
@@ -112,7 +130,7 @@ test('Local preview can read bilingually, answer, record progress and navigate b
   await click('.choice:nth-of-type(2)');
   assert(doc.querySelector('.correct'));
   await click('.actions .primary');
-  const j = JSON.parse(w.localStorage.getItem('academy.v2.progress')!);
+  const j = JSON.parse(w.localStorage.getItem('academy.v2.progress8')!);
   assert.equal(j.modules['23'], 'completed');
   await go('home');
   assert.equal(doc.querySelector('.ring')?.textContent, '3%');
